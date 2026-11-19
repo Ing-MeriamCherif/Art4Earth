@@ -6,6 +6,20 @@ __pycache__/
 # Raw Esri web tiles: cache only, the 640 px tiles are cut from them (re-download with scripts/download_highres.py)
 dataset/highres/xyz_cache/
 
+# Heavy data: kept on disk only, not pushed (regenerate with the scripts or share by drive/USB)
+dataset/highres/tiles/
+dataset/highres/overview.jpg
+dataset/sentinel2/
+dataset/dem/
+dataset/chirps/
+dataset/yolo_jessour/images/
+dataset/yolo_jessour.zip
+dataset/clahe_test/
+images to review by teammates/*/
+kaggle/upload/
+kaggle/jessour-yolo.zip
+models/*.pt
+
 # Editors / OS
 .vscode/
 .idea/
