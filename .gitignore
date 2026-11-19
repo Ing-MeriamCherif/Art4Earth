@@ -1,0 +1,12 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Raw Esri web tiles: cache only, the 640 px tiles are cut from them (re-download with scripts/download_highres.py)
+dataset/highres/xyz_cache/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
