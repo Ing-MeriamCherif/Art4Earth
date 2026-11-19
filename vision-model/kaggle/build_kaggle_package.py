@@ -1,6 +1,6 @@
 """Build the Kaggle upload folder + the fine-tuning notebook (2 cells: dependencies, logic).
 
-Usage:  .venv/bin/python kaggle/build_kaggle_package.py
+Usage:  ../.venv/bin/python kaggle/build_kaggle_package.py
 Output:
   kaggle/upload/jessour-yolo/         -> upload this folder as ONE Kaggle Dataset
       yolo_jessour/ (images, labels, data.yaml)
@@ -108,7 +108,8 @@ for variant in ("raw", "clahe"):
                          project=str(W / "runs"), name=name, exist_ok=True, plots=True, verbose=False)
         best = W / "runs" / name / "weights" / "best.pt"
         m = YOLO(str(best)).val(data=str(DATA / variant / "data.yaml"), imgsz=640, device=0,
-                                split="val", plots=False, verbose=False)
+                                split="val", plots=False, verbose=False,
+                                project=str(W / "runs" / "val"), name=name, exist_ok=True)  # no val2, val3... on re-runs
         r = {"run": name, "clahe": variant == "clahe", "freeze": freeze or 0,
              "mAP50": round(float(m.box.map50), 4), "mAP50-95": round(float(m.box.map), 4),
              "precision": round(float(m.box.mp), 4), "recall": round(float(m.box.mr), 4),
@@ -127,20 +128,27 @@ cfg.update({"imgsz": 640, "base": "yolov8n.pt", "epochs": EPOCHS, "suggested_con
 (W / "best_config.json").write_text(json.dumps(cfg, indent=2, default=str))
 print(json.dumps(cfg, indent=2, default=str))
 
-# ---- 5. predictions on the validation tiles
-variant = "clahe" if best["clahe"] else "raw"
-val_imgs = sorted((DATA / variant / "images/val").glob("*.jpg"))
-preds = YOLO(str(W / "best.pt")).predict([str(p) for p in val_imgs], imgsz=640, conf=0.25, device=0, verbose=False)
-fig, axes = plt.subplots(2, 4, figsize=(20, 10))
-for ax in axes.flat:
-    ax.axis("off")
-for ax, p in zip(axes.flat, preds):
-    ax.imshow(p.plot()[:, :, ::-1]); ax.set_title(f"{Path(p.path).stem}: {len(p.boxes)} jessr")
-plt.tight_layout(); plt.savefig(W / "val_predictions.jpg", dpi=80); plt.show()
+# ---- 5. predictions on the validation tiles (a plotting error must not block step 6)
+try:
+    variant = "clahe" if best["clahe"] else "raw"
+    val_imgs = sorted((DATA / variant / "images/val").glob("*.jpg"))[:8]
+    preds = YOLO(str(W / "best.pt")).predict([str(p) for p in val_imgs], imgsz=640, conf=0.25,
+                                             device=0, verbose=False, save=False)
+    fig, axes = plt.subplots(2, 4, figsize=(20, 10))
+    for ax in axes.flat:
+        ax.axis("off")
+    for ax, p in zip(axes.flat, preds):
+        ax.imshow(p.plot()[:, :, ::-1]); ax.set_title(f"{Path(p.path).stem}: {len(p.boxes)} jessr")
+    plt.tight_layout(); plt.savefig(W / "val_predictions.jpg", dpi=80); plt.show(); plt.close("all")
+except Exception as e:
+    print("preview skipped:", e)
 
-# ---- 6. everything in one zip (curves, confusion matrices, all 4 runs)
+# ---- 6. everything in one zip (curves, confusion matrices, all runs). Written next to
+# runs/, not inside it, so the zip never includes itself.
+(W / "runs_all.zip").unlink(missing_ok=True)
 shutil.make_archive(str(W / "runs_all"), "zip", W / "runs")
-print("Outputs:", sorted(p.name for p in W.iterdir()))
+print("Outputs:", sorted(p.name for p in W.iterdir() if p.name != ".virtual_documents"))
+print("DONE: download best.pt, best_config.json, results_summary.csv (and val_predictions.jpg)")
 '''
 
 cells = [code(DEPS), code(LOGIC)]

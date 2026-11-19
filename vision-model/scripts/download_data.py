@@ -1,6 +1,6 @@
 """Download the open datasets for the Mémoire de l'eau demo zone into ./dataset.
 
-Usage:  .venv/bin/python scripts/download_data.py [sentinel2|dem|chirps|osm|all]
+Usage:  ../.venv/bin/python scripts/download_data.py [sentinel2|dem|chirps|osm|all]
 
 Only the demo bounding box is read from remote Cloud-Optimized GeoTIFFs (HTTP range
 requests), so downloads stay small and memory use stays low.

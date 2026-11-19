@@ -6,7 +6,7 @@ surroundings) AND green (NDVI 2026 > 0.22), minus a penalty for built-up tiles.
 Tiles containing an OSM waterway=dam are always included. A few low-score tiles
 are added as background (negative) examples.
 
-Usage: .venv/bin/python scripts/labeling/select_tiles.py [n_total=300] [n_background=30]
+Usage: ../.venv/bin/python scripts/labeling/select_tiles.py [n_total=300] [n_background=30]
 Output: dataset/labeling/selection.json
 """
 import json

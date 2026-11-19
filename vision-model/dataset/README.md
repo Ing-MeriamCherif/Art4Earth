@@ -2,7 +2,7 @@
 
 Zone: Beni Khedache (Médenine), bbox WGS84 **10.14, 33.20, 10.25, 33.29** (~10 × 10 km).
 Rasters are in **UTM 32N (EPSG:32632)** except CHIRPS (EPSG:4326).
-Regenerate everything with `.venv/bin/python scripts/download_data.py all` (downloaded 2026-11-18).
+Regenerate everything with `../.venv/bin/python scripts/download_data.py all` (downloaded 2026-11-18).
 
 | Folder | Content | Resolution | Source | Licence / attribution |
 |---|---|---|---|---|

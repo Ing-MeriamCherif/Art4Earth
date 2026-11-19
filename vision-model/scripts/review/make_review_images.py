@@ -1,7 +1,7 @@
 """Export every labelled tile as a side-by-side JPEG (raw | with boxes) so teammates can
 swipe through them in any image viewer and check the labels.
 
-Usage:  .venv/bin/python scripts/review/make_review_images.py
+Usage:  ../.venv/bin/python scripts/review/make_review_images.py
 Output: "images to review by teammates/"
           01_labelled/   tiles with jessr boxes (numbered boxes, red)
           02_background/ tiles labelled as empty (check that they really hold no dike)

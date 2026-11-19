@@ -3,7 +3,7 @@
 Tiles already labelled keep their place at the top of selection.json; the rest
 follow best-first (not by file name), so labelling yield is highest early.
 
-Usage: .venv/bin/python scripts/labeling/valley_rank.py
+Usage: ../.venv/bin/python scripts/labeling/valley_rank.py
 """
 import json
 import math

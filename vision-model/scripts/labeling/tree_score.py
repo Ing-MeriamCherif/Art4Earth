@@ -1,7 +1,7 @@
 """Count tree crowns (round dark blobs on light soil) in every high-res tile.
 Cultivated terraces behind jessour show up as many isolated tree crowns.
 
-Usage: .venv/bin/python scripts/labeling/tree_score.py
+Usage: ../.venv/bin/python scripts/labeling/tree_score.py
 Output: dataset/labeling/tree_counts.json  {tile_file: n_crowns}
 """
 import json
