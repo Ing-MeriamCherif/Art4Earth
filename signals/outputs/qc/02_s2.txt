@@ -1,9 +1,9 @@
 QC 02_s2
-rows: 756
-unique jessr_id: 84
+rows: 25821
+unique jessr_id: 2869
   year                             missing=    0  min=2018  max=2026
-  ndvi_terrace                     missing=    0  min=0.1292  max=0.6957
-  ndvi_ring                        missing=    0  min=0.1326  max=0.5446
-  n_images                         missing=    0  min=4  max=17
+  ndvi_terrace                     missing=    0  min=0.061  max=0.8198
+  ndvi_ring                        missing=    0  min=0.1101  max=0.624
+  n_images                         missing=    0  min=4  max=18
 jessr-years below min_images=3 (set NaN): 0
-clear images per year: {2018: 6.0, 2019: 11.0, 2020: 13.0, 2021: 11.0, 2022: 7.0, 2023: 10.0, 2024: 10.0, 2025: 15.0, 2026: 5.0}
+clear images per year: {2018: 6.0, 2019: 11.0, 2020: 14.0, 2021: 12.0, 2022: 7.0, 2023: 10.0, 2024: 10.0, 2025: 16.0, 2026: 13.0}

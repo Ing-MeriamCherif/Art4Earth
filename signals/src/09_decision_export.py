@@ -13,7 +13,7 @@ import numpy as np
 import pandas as pd
 
 from common import (CHARTS, INTERIM, OUTPUTS, PROCESSED, decision, load_config, load_module,
-                    qc_report, rain_daily_path)
+                    RAIN_MAP, expand_rain, load_rain, qc_report, vision_conf)
 
 CONTRACT = [
     "jessr_id", "lon", "lat", "confidence", "source", "tile_id",
@@ -150,7 +150,8 @@ def hero_charts(cfg, hero: pd.Series) -> list[str]:
     yp = PROCESSED / "rain_yearly.csv"
     if yp.exists():
         y = pd.read_csv(yp)
-        y = y[y["jessr_id"] == jid].sort_values("hy")
+        sid = pd.read_csv(RAIN_MAP).set_index("jessr_id")["series_id"].get(jid)
+        y = y[y["series_id"] == sid].sort_values("hy")
         slope = (hero.get("rain_trend_mm_decade") or 0) / 10
         mid = y["hy"].median()
         trend = y["rain_mm"].median() + slope * (y["hy"] - mid)
@@ -168,8 +169,8 @@ def hero_charts(cfg, hero: pd.Series) -> list[str]:
 
     # 2. runoff distribution with P50 / P80
     wm = load_module("04_water_model")
-    rain = pd.read_csv(rain_daily_path())
-    rain = rain[rain["jessr_id"] == jid]
+    rain_s, smap = load_rain()
+    rain = expand_rain(rain_s, smap, [jid])
     area = pd.Series({jid: hero["catchment_area_m2"]})
     yr = wm.yearly_runoff(rain, area, cfg["water"]["p_threshold_mm"], cfg["water"]["runoff_coef"],
                           cfg["hydro_year_start_month"])
@@ -242,13 +243,17 @@ def main():
     cat.merge(df[["jessr_id", "recommended_action", "condition"]], on="jessr_id").to_file(
         OUTPUTS / "catchments.geojson", driver="GeoJSON")
 
-    pool = raw[raw["recommended_action"].isin(["restore", "repair_now"])].copy()
+    tmc = cfg["decision"]["top10_min_conf"]
+    tmc = vision_conf(cfg, "conf_precision75", 0.0) if tmc == "auto" else float(tmc)
+    decision(f"Top 10 only from detections with confidence >= {tmc:.2f} (vision team threshold where about "
+             "3 detections in 4 are real dikes), so donors are not sent to a false jessr.")
+    pool = raw[raw["recommended_action"].isin(["restore", "repair_now"]) & (raw["confidence"] >= tmc)].copy()
     if pool.empty:
         pool = raw.copy()
         decision("No restore/repair_now jessr: top10 and hero taken from all jessr.")
     pool["priority"] = pool["runoff_p80_m3"] * pool["reliability_pct"]
     top = pool.sort_values("priority", ascending=False).head(10)
-    top[["jessr_id", "lon", "lat", "recommended_action", "runoff_p50_m3", "runoff_p80_m3",
+    top[["jessr_id", "lon", "lat", "confidence", "recommended_action", "runoff_p50_m3", "runoff_p80_m3",
          "reliability_pct", "reliability_2050_pct", "condition", "priority", "pitch_sentence"]].round(
         {"runoff_p50_m3": 0, "runoff_p80_m3": 0, "reliability_pct": 1, "reliability_2050_pct": 1,
          "priority": 0}).to_csv(

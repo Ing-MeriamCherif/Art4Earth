@@ -24,7 +24,7 @@ import requests
 from shapely.geometry import Point, box
 
 from common import (INTERIM, RAW, bbox_buffered, decision, load_config, log, metric_crs,
-                    qc_report, resolve)
+                    qc_report, resolve, vision_conf)
 
 
 # ---------------------------------------------------------------- tile georeference
@@ -80,7 +80,7 @@ def from_yolo(cfg) -> gpd.GeoDataFrame:
         if "confidence" not in g:
             g["confidence"] = g.get("conf", 1.0)
         if "tile_id" not in g:
-            g["tile_id"] = None
+            g["tile_id"] = g["tile"].map(lambda t: Path(str(t)).stem) if "tile" in g else None
     g["source"] = "yolo_detection"
     return g[["tile_id", "confidence", "source", "geometry"]]
 
@@ -199,7 +199,14 @@ def build_points(cfg) -> gpd.GeoDataFrame:
                  "bbox + buffer. They stand in for jessour so the pipeline can be tested end to end; "
                  "their numbers are not jessr results.")
     g = {"yolo": from_yolo, "labels": from_labels, "osm_proxy": from_osm_proxy}[src](cfg)
-    g = g[g["confidence"] >= cfg["points"]["min_conf"]]
+    mc = cfg["points"]["min_conf"]
+    if mc == "auto":
+        mc = vision_conf(cfg, "production_conf", cfg["points"]["min_conf_default"])
+        if src == "yolo":
+            decision(f"Detections kept at confidence >= {mc:.2f} (vision team production_conf; 5-fold CV: "
+                     "about 6 in 10 detections touch a real dike and 6 in 10 dikes are found). The 0.4 of the "
+                     "spec would keep only 21 of 2,896 detections.")
+    g = g[g["confidence"] >= mc]
     n_raw = len(g)
     g = dedupe(g, cfg["points"]["dedupe_m"], metric_crs(cfg))
     # keep points inside bbox + buffer

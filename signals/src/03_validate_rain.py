@@ -164,7 +164,7 @@ def main():
         allp["month"] = allp["ym"].dt.month
         ratio = (allp.groupby("month")["gauge_mm"].sum() /
                  allp.groupby("month")["chirps_mm"].sum().replace(0, np.nan)).fillna(1.0).clip(0.2, 5)
-        rain = pd.read_csv(PROCESSED / "rain_daily.csv")
+        rain = pd.read_csv(PROCESSED / "rain_daily.csv")      # series_id,date,rain_mm
         rain["rain_mm"] = (rain["rain_mm"] * pd.to_datetime(rain["date"]).dt.month.map(ratio)).round(3)
         rain.to_csv(corr_path, index=False)
         msg = (f"CHIRPS corrected with a monthly gauge/CHIRPS ratio (mean bias {bias:.2f} outside "

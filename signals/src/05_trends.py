@@ -11,17 +11,18 @@ import numpy as np
 import pandas as pd
 import pymannkendall as mk
 
-from common import PROCESSED, hydro_year, load_config, qc_report, rain_daily_path
+from common import PROCESSED, hydro_year, load_config, load_rain, qc_report
 
 
 def yearly_indices(rain: pd.DataFrame, heavy: list[int], start_month: int) -> pd.DataFrame:
+    key = "series_id" if "series_id" in rain else "jessr_id"
     df = rain.copy()
     df["hy"] = hydro_year(df["date"], start_month)
     agg = {"rain_mm": ("rain_mm", "sum"), "n_days": ("rain_mm", "count")}
     for h in heavy:
         df[f"d{h}"] = (df["rain_mm"] > h).astype(int)
         agg[f"days_gt{h}"] = (f"d{h}", "sum")
-    y = df.groupby(["jessr_id", "hy"]).agg(**agg).reset_index()
+    y = df.groupby([key, "hy"]).agg(**agg).reset_index()
     return y[y["n_days"] >= 365].drop(columns="n_days")
 
 
@@ -40,11 +41,11 @@ def main():
     args = ap.parse_args()
     cfg = load_config(args.config)
     heavy = cfg["trends"]["heavy_mm"]
-    rain = pd.read_csv(rain_daily_path())
+    rain, smap = load_rain()
     y = yearly_indices(rain, heavy, cfg["hydro_year_start_month"])
-    y.to_csv(PROCESSED / "rain_yearly.csv", index=False)
+    y.to_csv(PROCESSED / "rain_yearly.csv", index=False)      # per series_id
     rows = []
-    for jid, g in y.groupby("jessr_id"):
+    for jid, g in y.groupby("series_id"):
         g = g.sort_values("hy")
         s, p = sen_mk(g["rain_mm"].to_numpy())
         rec = {"jessr_id": jid, "rain_trend_mm_decade": s * 10, "rain_trend_p": p,
@@ -53,10 +54,11 @@ def main():
             sh, _ = sen_mk(g[f"days_gt{h}"].to_numpy())
             rec[f"heavy{h}_trend_days_decade"] = sh * 10
         rows.append(rec)
-    out = pd.DataFrame(rows).round(4)
+    per_series = pd.DataFrame(rows).rename(columns={"jessr_id": "series_id"})
+    out = smap.merge(per_series, on="series_id").drop(columns="series_id").round(4)
     out.to_csv(PROCESSED / "trends.csv", index=False)
     qc_report("05_trends", out, list(out.columns[1:]),
-              [f"years per jessr: {y.groupby('jessr_id').size().min()}–{y.groupby('jessr_id').size().max()}",
+              [f"years per series: {y.groupby('series_id').size().min()}–{y.groupby('series_id').size().max()}",
                f"significant rain trends: {out['rain_trend_signif'].mean():.1%}"])
 
 

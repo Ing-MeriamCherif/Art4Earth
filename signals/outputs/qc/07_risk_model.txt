@@ -1,7 +1,8 @@
 QC 07_risk_model
-rows: 84
-unique jessr_id: 84
-  abandon_risk_pct                 missing=   84  min=nan  max=nan
-labelled: red=44, green=17, orange/unknown=23
+rows: 2869
+unique jessr_id: 2869
+  abandon_risk_pct                 missing=    0  min=0  max=100
+labelled: red=1614, green=601, orange/unknown=654
 features: ['slope_mean_deg', 'catchment_area_m2', 'elevation_m', 'rain_trend_mm_decade', 'reliability_pct', 'dist_village_m', 'dist_road_m']
-Risk model skipped: 44 red / 17 green labelled jessr (< 20 in a class); abandon_risk_pct = NaN.
+spatial CV ROC-AUC = 0.72 ± 0.02 (5 folds)
+top 3 drivers: catchment slope (lower -> more risk); elevation (lower -> more risk); catchment size (higher -> more risk)

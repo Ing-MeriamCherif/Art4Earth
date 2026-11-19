@@ -1,12 +1,12 @@
 QC 09_decision_export
-rows: 84
-unique jessr_id: 84
-  recommended_action               missing=    0  top={'rebuild': 32, 'restore': 19, 'maintain': 17, 'alternative': 16}
-  condition                        missing=    0  top={'red': 44, 'orange': 23, 'green': 17}
-  runoff_p80_m3                    missing=    0  min=42  max=1.691e+04
-  reliability_pct                  missing=    0  min=0  max=99.9
-  reliability_2050_pct             missing=    0  min=0  max=97.6
-recommended_action: {'rebuild': 32, 'restore': 19, 'maintain': 17, 'alternative': 16}
-hero: J0029: This jessr gives about 33,027 m³ in a normal year, at least 16,909 m³ in 8 years out of 10. It meets its need in 10 years out of 10. By 2050 that becomes 10 years out of 10. It is degrading but the water is still there: restore it.
+rows: 2869
+unique jessr_id: 2869
+  recommended_action               missing=    0  top={'alternative': 1471, 'maintain': 568, 'rebuild': 550, 'restore': 247, 'repair_now': 33}
+  condition                        missing=    0  top={'red': 1614, 'orange': 654, 'green': 601}
+  runoff_p80_m3                    missing=    0  min=6  max=1.705e+04
+  reliability_pct                  missing=    0  min=0  max=100
+  reliability_2050_pct             missing=    0  min=0  max=99.6
+recommended_action: {'alternative': 1471, 'maintain': 568, 'rebuild': 550, 'restore': 247, 'repair_now': 33}
+hero: J0993: This jessr gives about 23,402 m³ in a normal year, at least 11,573 m³ in 8 years out of 10. It meets its need in 10 years out of 10. By 2050 that becomes 10 years out of 10. It is degrading but the water is still there: restore it.
 charts: ['hero_rain_yearly', 'hero_runoff_distribution', 'hero_ndvi', 'hero_reliability']
 written: /home/yuma/Art4Earth/signals/outputs/jessour_scored.geojson

@@ -15,21 +15,24 @@ points:
   # yolo | labels | osm_proxy | auto
   source: auto
   fallback_source: osm_proxy                 # satellite module still in development (2026-11-19)
-  yolo_detections: ../dataset/detections.geojson
-  labels_dir: ../dataset/labeling/labels
-  tiles_index: ../dataset/highres/tiles_index.geojson
+  yolo_detections: ../vision-model/outputs/detections.geojson
+  labels_dir: ../vision-model/dataset/labeling/labels
+  tiles_index: ../vision-model/dataset/highres/tiles_index.geojson
   tile_size_px: 640
-  osm_dir: ../dataset/osm
+  osm_dir: ../vision-model/dataset/osm
   # OSM proxy points: dams/weirs (barrages) + agricultural land (farmland/orchards) in bbox + buffer
   osm_proxy_tags:
     waterway: [dam, weir]
     landuse: [farmland, orchard]
   osm_proxy_max_points: 400
   dedupe_m: 15
-  min_conf: 0.4
+  # "auto" = the vision team's production threshold (production_conf in vision_config), else 0.4
+  min_conf: auto
+  min_conf_default: 0.4
+  vision_config: ../vision-model/models/best_config.json
 
 dem:
-  local: ../dataset/dem/copdem_glo30_utm.tif   # used only if it covers bbox + buffer
+  local: ../vision-model/dataset/dem/copdem_glo30_utm.tif   # used only if it covers bbox + buffer
   cog_url: "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N33_00_E010_00_DEM/Copernicus_DSM_COG_10_N33_00_E010_00_DEM.tif"
   res_m: 30
 
@@ -56,6 +59,7 @@ ndvi:
   ring_inner_m: 30
   ring_outer_m: 100
   min_images: 3
+  grid_pad_m: 500                              # S2 grid = bbox + pad (fixed, cache reusable)
   scl_remove: [0, 1, 3, 8, 9, 10]              # 0/1 = no data / defective, plus spec classes 3, 8, 9, 10
   min_clear_fraction: 0.5                      # of zone pixels, for an image to count as clear
   max_scene_cloud: 80
@@ -86,6 +90,7 @@ cmip6:
   models: [ACCESS-CM2, MPI-ESM1-2-HR, MRI-ESM2-0, IPSL-CM6A-LR, EC-Earth3]
   hist: [1995, 2014]
   future: [2041, 2060]
+  near: [2021, 2040]                     # near-term window, anchors the yearly outlook
   scenarios: [ssp245, ssp585]
   main_scenario: ssp245
   s3_url: "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com"
@@ -93,3 +98,31 @@ cmip6:
 
 decision:
   reliability_ok_pct: 50
+  # Top 10 only from detections at least this confident ("auto" = conf_precision75 in vision_config:
+  # the threshold where 3 detections out of 4 are real dikes)
+  top10_min_conf: auto
+
+outlook:
+  years: [2026, 2050]                    # yearly expected odds, interpolated between window centres
+  band_every: 4                          # model-spread band computed every N years (zone level)
+
+validation:
+  backtest_split: "2011-09-01"           # fit before, test after (unseen years)
+  sensitivity_threshold_mm: [5, 8, 10]
+  sensitivity_runoff_coef: [0.1, 0.2, 0.3]
+  ndvi_threshold_jitter: 0.2             # ±20 % on condition thresholds
+  n_boot: 100
+  # traffic lights: [green if better than, orange if better than] else red
+  p80_coverage_err_pts: [5, 10]
+  p50_coverage_err_pts: [10, 15]
+  reliability_mae_pts: [10, 20]
+  p80_ci_rel_width: [0.5, 1.0]
+  cmip6_hist_bias_pct: [10, 20]
+  cmip6_sign_agreement: [0.8, 0.6]       # higher is better
+  sensitivity_years_range: [2, 4]
+  d8_share: [0.7, 0.5]                   # higher is better
+  ndvi_condition_stable: [0.8, 0.6]      # higher is better
+  gauge_r: [0.7, 0.5]                    # higher is better
+  risk_auc: [0.75, 0.65]                 # higher is better
+  overlap_factor: [1.5, 3.0]
+  recent_change_err_pts: [10, 20]

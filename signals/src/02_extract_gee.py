@@ -132,11 +132,33 @@ def chirps_open(cfg, geoms: gpd.GeoDataFrame) -> pd.DataFrame:
     with ThreadPoolExecutor(4) as ex:
         series = dict(zip(cells, ex.map(
             lambda c: climateserv_series(cfg, c[0] + cs / 2, c[1] + cs / 2, start, end, cache), cells)))
-    frames = []
+    # one series per distinct weight combination (weights rounded to 1 %)
+    combos, smap = {}, []
     for jid, w in weights.items():
-        s = sum(series[c] * wt for c, wt in w.items())
-        frames.append(pd.DataFrame({"jessr_id": jid, "date": s.index, "rain_mm": s.values}))
-    return pd.concat(frames, ignore_index=True)
+        key = tuple(sorted((c, round(wt, 2)) for c, wt in w.items() if round(wt, 2) > 0))
+        if key not in combos:
+            combos[key] = f"S{len(combos) + 1:04d}"
+        smap.append({"jessr_id": jid, "series_id": combos[key]})
+    frames = []
+    for key, sid in combos.items():
+        tot = sum(wt for _, wt in key)
+        r = sum(series[c] * (wt / tot) for c, wt in key)
+        frames.append(pd.DataFrame({"series_id": sid, "date": r.index, "rain_mm": r.values}))
+    decision("Daily rain stored once per distinct rain series (rain_daily.csv: series_id,date,rain_mm) with "
+             "rain_series_map.csv (jessr_id -> series_id); cell weights rounded to 1 %.")
+    return pd.concat(frames, ignore_index=True), pd.DataFrame(smap)
+
+
+def series_from_jessr(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Collapse a jessr_id,date,rain_mm table into distinct series + map."""
+    wide = df.pivot(index="date", columns="jessr_id", values="rain_mm").round(3)
+    keys = {j: hash(tuple(wide[j].to_numpy())) for j in wide.columns}
+    sid = {h: f"S{i + 1:04d}" for i, h in enumerate(dict.fromkeys(keys.values()))}
+    smap = pd.DataFrame({"jessr_id": list(keys), "series_id": [sid[h] for h in keys.values()]})
+    first = smap.drop_duplicates("series_id")
+    rain = wide[first["jessr_id"]].set_axis(first["series_id"], axis=1).reset_index().melt(
+        id_vars="date", var_name="series_id", value_name="rain_mm")
+    return rain, smap
 
 
 def chirps_gee(cfg, geoms: gpd.GeoDataFrame) -> pd.DataFrame:
@@ -172,44 +194,77 @@ def chirps_gee(cfg, geoms: gpd.GeoDataFrame) -> pd.DataFrame:
 
 def run_chirps(cfg):
     geoms = catchments_ll(cfg)
-    df = chirps_gee(cfg, geoms) if use_gee(cfg) else chirps_open(cfg, geoms)
-    df = df.sort_values(["jessr_id", "date"]).reset_index(drop=True)
+    if use_gee(cfg):
+        df, smap = series_from_jessr(chirps_gee(cfg, geoms))
+    else:
+        df, smap = chirps_open(cfg, geoms)
+    df = df.sort_values(["series_id", "date"]).reset_index(drop=True)
     df["date"] = pd.to_datetime(df["date"]).dt.strftime("%Y-%m-%d")
     df["rain_mm"] = df["rain_mm"].round(3)
     df.to_csv(PROCESSED / "rain_daily.csv", index=False)
+    smap.to_csv(PROCESSED / "rain_series_map.csv", index=False)
     # QC
     full = pd.date_range(cfg["period"]["start"], cfg["period"]["end"], freq="D")
-    per = df.groupby("jessr_id")["date"].nunique()
+    per = df.groupby("series_id")["date"].nunique()
     d = pd.to_datetime(df["date"])
+    ann = df.groupby("series_id")["rain_mm"].sum() / (len(full) / 365.25)
+    zone = smap["series_id"].map(ann).mean()
     qc_report("02_chirps", df, ["rain_mm"], [
-        f"expected days per jessr: {len(full)}, min/max found: {per.min()} / {per.max()}",
-        f"missing days (any jessr): {int((len(full) - per).clip(lower=0).sum())}",
+        f"jessr: {len(smap)}, distinct rain series: {df['series_id'].nunique()}",
+        f"expected days per series: {len(full)}, min/max found: {per.min()} / {per.max()}",
+        f"missing days (any series): {int((len(full) - per).clip(lower=0).sum())}",
         f"negative values: {int((df['rain_mm'] < 0).sum())}, NaN: {int(df['rain_mm'].isna().sum())}",
         f"complete hydrological years: {full[0].date()} .. {full[-1].date()} "
         f"({(full[-1].year - full[0].year)} years), data span {d.min().date()} .. {d.max().date()}",
-        f"zone mean annual rain (mm): {df['rain_mm'].sum() / df['jessr_id'].nunique() / (len(full) / 365.25):.1f}",
+        f"mean annual rain over jessr (mm): {zone:.1f}",
     ])
 
 
 # ======================================================================== Sentinel-2
 def zone_masks(cfg, pts_m: gpd.GeoDataFrame, transform, shape):
-    """Per jessr: boolean masks (terrace buffer, ring annulus) on the S2 grid."""
+    """Per jessr: (row slice, col slice, terrace mask, ring mask) in a small window around the point.
+
+    Windows keep memory small with thousands of points (a full-grid mask each would need GBs).
+    """
     from rasterio import features
+    from rasterio.transform import rowcol
+    from rasterio.windows import Window
+    from rasterio.windows import transform as win_transform
     n = cfg["ndvi"]
+    res = abs(transform.a)
+    half = int(np.ceil(n["ring_outer_m"] / res)) + 2
     out = {}
     for r in pts_m.itertuples():
+        row, col = rowcol(transform, r.geometry.x, r.geometry.y)
+        r0, c0 = max(row - half, 0), max(col - half, 0)
+        r1, c1 = min(row + half + 1, shape[0]), min(col + half + 1, shape[1])
+        if r1 <= r0 or c1 <= c0:
+            continue
+        wt = win_transform(Window(c0, r0, c1 - c0, r1 - r0), transform)
         terr = r.geometry.buffer(n["terrace_buffer_m"])
         ring = r.geometry.buffer(n["ring_outer_m"]).difference(r.geometry.buffer(n["ring_inner_m"]))
-        out[r.jessr_id] = tuple(features.geometry_mask([g], shape, transform, invert=True,
-                                                       all_touched=False) for g in (terr, ring))
+        mt, mr = (features.geometry_mask([g], (r1 - r0, c1 - c0), wt, invert=True) for g in (terr, ring))
+        out[r.jessr_id] = (slice(r0, r1), slice(c0, c1), mt, mr)
     return out
 
 
+def s2_grid(cfg):
+    """Fixed 10 m UTM grid over bbox + pad, independent of the points (so the cache is reusable)."""
+    from rasterio.transform import from_origin
+    from rasterio.warp import transform_bounds
+    res, pad = 10, cfg["ndvi"]["grid_pad_m"]
+    w, s, e, n = transform_bounds("EPSG:4326", metric_crs(cfg), *cfg["bbox"])
+    w, s, e, n = (np.floor((w - pad) / res) * res, np.floor((s - pad) / res) * res,
+                  np.ceil((e + pad) / res) * res, np.ceil((n + pad) / res) * res)
+    return from_origin(w, n, res, res), int((n - s) / res), int((e - w) / res), (w, s, e, n)
+
+
 def s2_open(cfg) -> pd.DataFrame:
+    """Cloud-masked NDVI per spring date, cached as one compressed array per date (data/raw/s2_cache),
+    then zone statistics per jessr (fast, so new points reuse the downloaded imagery)."""
     import rasterio
     from pystac_client import Client
     from rasterio.enums import Resampling
-    from rasterio.transform import from_origin
     from rasterio.vrt import WarpedVRT
     from rasterio.warp import transform_bounds
     from shapely.geometry import shape as shp
@@ -217,18 +272,16 @@ def s2_open(cfg) -> pd.DataFrame:
     decision("Sentinel-2 from Element84 Earth Search (sentinel-2-l2a COGs, scale/offset applied so "
              "pre/post-2022 baselines match) because Earth Engine is not authenticated here.")
     n = cfg["ndvi"]
-    pts = points(cfg)
-    pts_m = pts.to_crs(metric_crs(cfg))
-    res = 10
-    w, s, e, nn = pts_m.total_bounds
-    pad = n["ring_outer_m"] + 50
-    w, s, e, nn = (np.floor((w - pad) / res) * res, np.floor((s - pad) / res) * res,
-                   np.ceil((e + pad) / res) * res, np.ceil((nn + pad) / res) * res)
-    width, height = int((e - w) / res), int((nn - s) / res)
-    transform = from_origin(w, nn, res, res)
+    pts_m = points(cfg).to_crs(metric_crs(cfg))
+    transform, height, width, bounds = s2_grid(cfg)
     masks = zone_masks(cfg, pts_m, transform, (height, width))
-    aoi_ll = box(*transform_bounds(metric_crs(cfg), "EPSG:4326", w, s, e, nn))
+    if len(masks) < len(pts_m):
+        decision(f"{len(pts_m) - len(masks)} jessr outside the Sentinel-2 grid (bbox + "
+                 f"{n['grid_pad_m']} m): NDVI = NaN.")
+    aoi_ll = box(*transform_bounds(metric_crs(cfg), "EPSG:4326", *bounds))
     remove = set(n["scl_remove"])
+    cache = RAW / "s2_cache"
+    cache.mkdir(exist_ok=True)
 
     def read(href, resampling):
         with rasterio.open(href) as src, WarpedVRT(src, crs=metric_crs(cfg), transform=transform,
@@ -244,7 +297,10 @@ def s2_open(cfg) -> pd.DataFrame:
         refl[dn == 0] = np.nan
         return refl
 
-    def process(item):
+    def ndvi_for(item):
+        f = cache / f"ndvi_{item.datetime:%Y%m%d}.npz"
+        if f.exists():
+            return np.load(f)["ndvi"].astype("float32")
         try:
             scl = read(item.assets["scl"].href, Resampling.nearest)
             red, nir = scaled(item, "red"), scaled(item, "nir")
@@ -255,52 +311,64 @@ def s2_open(cfg) -> pd.DataFrame:
             ndvi = (nir - red) / (nir + red)
         # non-positive reflectance (possible with the -0.1 offset of baseline >= 04.00) -> invalid
         ndvi[np.isin(scl, list(remove)) | ~(red > 0) | ~(nir > 0) | ~(np.abs(ndvi) <= 1)] = np.nan
-        res_ = {}
-        for jid, (mt, mr) in masks.items():
-            vt, vr = ndvi[mt], ndvi[mr]
-            ok = (np.isfinite(vt).mean() >= n["min_clear_fraction"] if vt.size else False)
-            res_[jid] = (np.nanmean(vt) if ok else np.nan,
-                         np.nanmean(vr) if np.isfinite(vr).mean() >= n["min_clear_fraction"] else np.nan)
-        return item.datetime.date(), res_
+        np.savez_compressed(f, ndvi=ndvi.astype("float16"))
+        return ndvi
 
-    client = Client.open(n["stac_url"])
+    def zone_stats(ndvi):
+        res_ = {}
+        for jid, (rs, cs, mt, mr) in masks.items():
+            win = ndvi[rs, cs]
+            vt, vr = win[mt], win[mr]
+            ok_t = vt.size and np.isfinite(vt).mean() >= n["min_clear_fraction"]
+            ok_r = vr.size and np.isfinite(vr).mean() >= n["min_clear_fraction"]
+            res_[jid] = (float(np.nanmean(vt)) if ok_t else np.nan, float(np.nanmean(vr)) if ok_r else np.nan)
+        return res_
+
+    client = None
     rows = []
     for year in range(n["years"][0], n["years"][-1] + 1):
-        cache = RAW / "s2_cache" / f"ndvi_{year}.csv"
-        cache.parent.mkdir(exist_ok=True)
-        if cache.exists():
-            rows.append(pd.read_csv(cache))
-            continue
-        m0, m1 = min(n["months"]), max(n["months"])
-        dt = f"{year}-{m0:02d}-01/{(pd.Timestamp(year=year, month=m1, day=1) + pd.offsets.MonthEnd(0)).date()}"
-        items = list(client.search(collections=["sentinel-2-l2a"], intersects=aoi_ll.__geo_interface__,
-                                   datetime=dt, query={"eo:cloud_cover": {"lt": n["max_scene_cloud"]}}).items())
-        # one item per date: prefer the one whose footprint covers the whole AOI
-        by_date = {}
-        for it in items:
-            d = it.datetime.date()
-            cover = shp(it.geometry).contains(aoi_ll)
-            if d not in by_date or (cover and not by_date[d][1]):
-                by_date[d] = (it, cover)
-        sel = [v[0] for v in by_date.values()]
-        log.info("S2 %d: %d scenes (%d dates)", year, len(items), len(sel))
-        with rasterio.Env(GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR", AWS_NO_SIGN_REQUEST="YES",
-                          GDAL_HTTP_MAX_RETRY="4", GDAL_HTTP_RETRY_DELAY="2",
-                          GDAL_HTTP_TIMEOUT="60", GDAL_HTTP_CONNECTTIMEOUT="20"):
-            with ThreadPoolExecutor(4) as ex:
-                results = [r for r in ex.map(process, sel) if r]
-        recs = []
-        for jid in masks:
-            t = [r[1][jid][0] for r in results]
-            g = [r[1][jid][1] for r in results]
+        scenes = cache / f"scenes_{year}.json"
+        if scenes.exists():
+            dates = json.loads(scenes.read_text())
+            sel = None
+        else:
+            client = client or Client.open(n["stac_url"])
+            m0, m1 = min(n["months"]), max(n["months"])
+            dt = f"{year}-{m0:02d}-01/{(pd.Timestamp(year=year, month=m1, day=1) + pd.offsets.MonthEnd(0)).date()}"
+            items = list(client.search(collections=["sentinel-2-l2a"], intersects=aoi_ll.__geo_interface__,
+                                       datetime=dt, query={"eo:cloud_cover": {"lt": n["max_scene_cloud"]}}).items())
+            by_date = {}   # one item per date: prefer the one whose footprint covers the whole grid
+            for it in items:
+                d = it.datetime.date()
+                cover = shp(it.geometry).contains(aoi_ll)
+                if d not in by_date or (cover and not by_date[d][1]):
+                    by_date[d] = (it, cover)
+            sel = [v[0] for v in by_date.values()]
+            log.info("S2 %d: %d scenes (%d dates)", year, len(items), len(sel))
+        if sel is None:
+            arrays = [np.load(cache / f"ndvi_{d}.npz")["ndvi"].astype("float32") for d in dates
+                      if (cache / f"ndvi_{d}.npz").exists()]
+        else:
+            with rasterio.Env(GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR", AWS_NO_SIGN_REQUEST="YES",
+                              GDAL_HTTP_MAX_RETRY="4", GDAL_HTTP_RETRY_DELAY="2",
+                              GDAL_HTTP_TIMEOUT="60", GDAL_HTTP_CONNECTTIMEOUT="20"):
+                with ThreadPoolExecutor(4) as ex:
+                    got = list(ex.map(ndvi_for, sel))
+            if any(a is None for a in got):
+                raise RuntimeError(f"S2 {year}: some scenes failed, rerun to resume (cached dates are kept)")
+            arrays = got
+            scenes.write_text(json.dumps(sorted(f"{it.datetime:%Y%m%d}" for it in sel)))
+        stats = [zone_stats(a) for a in arrays]
+        for jid in pts_m["jessr_id"]:
+            t = [st[jid][0] for st in stats if jid in st]
+            g = [st[jid][1] for st in stats if jid in st]
             t_ok = [v for v in t if np.isfinite(v)]
-            recs.append({"jessr_id": jid, "year": year, "n_images": len(t_ok),
+            g_ok = [v for v in g if np.isfinite(v)]
+            rows.append({"jessr_id": jid, "year": year, "n_images": len(t_ok),
                          "ndvi_terrace": max(t_ok) if t_ok else np.nan,
-                         "ndvi_ring": np.nanmax(g) if np.isfinite(g).any() else np.nan})
-        df = pd.DataFrame(recs)
-        df.to_csv(cache, index=False)
-        rows.append(df)
-    return pd.concat(rows, ignore_index=True)
+                         "ndvi_ring": max(g_ok) if g_ok else np.nan})
+        log.info("S2 %d: %d images, zone stats done", year, len(arrays))
+    return pd.DataFrame(rows)
 
 
 def s2_gee(cfg) -> pd.DataFrame:
@@ -513,7 +581,9 @@ def cmip6_open(cfg) -> pd.DataFrame:
     for model in c["models"]:
         jobs += [(model, "historical", "hist", y) for y in range(c["hist"][0], c["hist"][1] + 1)]
         for sc in c["scenarios"]:
-            jobs += [(model, sc, "future", y) for y in range(c["future"][0], c["future"][1] + 1)]
+            for per in ("near", "future"):
+                if per in c:
+                    jobs += [(model, sc, per, y) for y in range(c[per][0], c[per][1] + 1)]
 
     def one(job):
         model, sc, per, y = job
@@ -537,12 +607,12 @@ def cmip6_open(cfg) -> pd.DataFrame:
             if s_ is None:
                 continue
             m = s_.groupby(s_.index.month).sum()
-            for scen in ([sc] if per == "future" else c["scenarios"]):
+            for scen in ([sc] if per != "hist" else c["scenarios"]):
                 rows += [{"model": model, "scenario": scen, "period": per, "year": y, "month": k,
                           "pr_mm": v} for k, v in m.items()]
     df = pd.DataFrame(rows)
     # drop model x scenario x period with fewer than half of the years (e.g. files missing on NEX)
-    span = {"hist": c["hist"][1] - c["hist"][0] + 1, "future": c["future"][1] - c["future"][0] + 1}
+    span = {p_: c[p_][1] - c[p_][0] + 1 for p_ in ("hist", "near", "future") if p_ in c}
     ny = df.groupby(["model", "scenario", "period"])["year"].nunique().reset_index(name="n_years")
     bad = ny[ny["n_years"] < 0.5 * ny["period"].map(span)]
     for r in bad.itertuples():
@@ -560,7 +630,10 @@ def cmip6_gee(cfg) -> pd.DataFrame:
     rows = []
     for model in c["models"]:
         for sc in c["scenarios"]:
-            for per, (y0, y1), scen in (("hist", c["hist"], "historical"), ("future", c["future"], sc)):
+            periods = [("hist", c["hist"], "historical"), ("future", c["future"], sc)]
+            if "near" in c:
+                periods.append(("near", c["near"], sc))
+            for per, (y0, y1), scen in periods:
                 sub = ic.filter(ee.Filter.eq("model", model)).filter(ee.Filter.eq("scenario", scen)) \
                     .filterDate(f"{y0}-01-01", f"{y1 + 1}-01-01")
                 bands = [sub.filter(ee.Filter.calendarRange(m, m, "month")).sum()

@@ -1,0 +1,19 @@
+area,check,value,target,status,meaning
+water,P80 reached in unseen years (%),81.2,80,GREEN,"'At least Y m³ in 8 years out of 10' held in 81% of unseen years (fit 1991-2011, tested on 14 unseen years)."
+water,P50 reached in unseen years (%),62.0,50,ORANGE,The normal-year volume was reached in 62% of unseen years.
+water,reliability error on unseen years (pts),4.1,< 10,GREEN,"'Meets its need N years out of 10' was off by 4.1 points on average (predicted 37%, observed 40%)."
+water,P80 95% interval width / P80,0.76,< 0.5,ORANGE,With 34 years of rain the P80 volume is known to about ±38% (statistical part only).
+water,years-out-of-10 range over guessed parameters,7.0,< 2,RED,"Threshold [5, 8, 10] mm × runoff coef [0.1, 0.2, 0.3]: median reliability moves between 0 and 7 /10, volumes by ×10.3. Volumes are an order of magnitude until the coefficient is calibrated in the field."
+2050,"climate models vs observed rain, 1995-2014 (|bias| %)",6.5,< 10,GREEN,"Observed 167 mm/yr; models 152–181 mm/yr. The delta method uses ratios, so this bias mostly cancels."
+2050,models agreeing on direction (ssp245),1.0,≥ 0.8,GREEN,"5/5 models say drier (change -30% to -3%). Future values are projections, they cannot be checked against observations."
+data,sites with a real D8 catchment,0.92,≥ 0.7,GREEN,92% of catchments come from the terrain model; the rest use a 300 m buffer (their volumes are rougher).
+data,sites from the detection model,1.0,1.0,GREEN,All 2869 sites come from the YOLO detections (see detection precision below).
+condition,sites keeping their colour if thresholds move ±20%,0.9,≥ 0.8,GREEN,"90% keep the same green/orange/red. Thresholds are not yet checked against sites verified by eye, so the colours are indicative."
+rain,CHIRPS vs rain gauges (r),,≥ 0.7,N/A,Not checked: gauge file missing (signals/data/raw/pluviometrie.csv).
+risk,abandonment model ROC-AUC (spatial CV),0.72,≥ 0.75,ORANGE,"On areas the model never saw, it ranks an abandoned site above a working one 72% of the time (50% = coin toss)."
+detection,detections that are real dikes (precision),0.59,≥ 0.7,ORANGE,"About 59 in 100 detected sites are real dikes (vision team 5-fold CV at conf 0.08, 'box touches a real dike'; strict box overlap (IoU 0.5): P 0.23 / R 0.36). The rest are false sites that also get a forecast."
+detection,real dikes that were found (recall),0.6,≥ 0.7,ORANGE,About 60 in 100 real dikes are on the map: zone totals are a lower bound.
+detection,sites with confidence ≥ 0.27 (≈75 % precision),0.079,info,INFO,228 of 2869 sites are high-confidence; only these can enter the Top 10.
+water,catchment double counting (sum of areas / union),10.49,< 1.5,RED,"Jessour sit in cascades, so a downstream catchment contains the upstream ones: adding all volumes counts the same rain ×10.5. Site numbers are right for each site alone; for a zone total use the union (94.7 km²), not the sum."
+outlook,models agreeing on direction 2021-2040 (ssp245),0.6,≥ 0.8,ORANGE,"3/5 models agree; near-term change -24% to +3%. Near-term years are dominated by natural variability, so yearly odds before 2035 are close to today's."
+outlook,"observed vs projected rain change, 2015-2024 (pts)",9.2,< 10,GREEN,"Observed +4% vs models -6% compared with 1995-2014. Ten years is short, so this only checks the models are not clearly off."

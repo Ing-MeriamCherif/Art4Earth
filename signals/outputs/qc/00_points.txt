@@ -1,11 +1,11 @@
 QC 00_points
-rows: 84
-unique jessr_id: 84
-  lon                              missing=    0  min=10.12  max=10.27
-  lat                              missing=    0  min=33.18  max=33.31
-  confidence                       missing=    0  min=1  max=1
-  source                           missing=    0  top={'osm_dam': 32, 'osm_weir': 27, 'osm_farmland': 24, 'osm_orchard': 1}
-  tile_id                          missing=   39  top={'r009_c003': 3, 'r009_c008': 3, 'r009_c011': 2, 'r009_c004': 2, 'r016_c009': 2}
-raw points before dedupe: 88
-points after dedupe (15 m): 84
+rows: 2869
+unique jessr_id: 2869
+  lon                              missing=    0  min=10.14  max=10.25
+  lat                              missing=    0  min=33.2  max=33.29
+  confidence                       missing=    0  min=0.08  max=0.495
+  source                           missing=    0  top={'yolo_detection': 2869}
+  tile_id                          missing=    0  top={'r026_c008': 21, 'r009_c003': 20, 'r021_c015': 20, 'r023_c014': 18, 'r029_c000': 17}
+raw points before dedupe: 2896
+points after dedupe (15 m): 2869
 written: /home/yuma/Art4Earth/signals/data/interim/jessour_points.geojson

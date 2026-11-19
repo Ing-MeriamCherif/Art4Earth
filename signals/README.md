@@ -11,14 +11,24 @@ uv venv -p 3.11 .venv && uv pip install -p .venv/bin/python -r requirements.txt
 .venv/bin/pytest -q tests    # unit tests on synthetic data (no network)
 ```
 
-## Jessr points: temporary source
+## Jessr points
 
-YOLO detections are still being produced by the satellite module. Until then step 0 uses an
-**OSM proxy**: dams/weirs (`waterway=dam|weir`) and farmland/orchards in the zone
-(`points.source: auto` → `osm_proxy`). When `../dataset/detections.geojson` (or a folder of YOLO
-prediction `.txt` files set in `points.yolo_detections`) exists, `auto` switches to it.
-`python src/00_points.py --source labels` uses the 159 hand-reviewed YOLO labels instead.
-**Numbers computed on proxy points are for testing the pipeline only.**
+Step 0 reads the YOLO detections in `../vision-model/outputs/detections.geojson` (`points.source: auto`),
+kept at the vision team's production confidence (`production_conf` in `../vision-model/models/best_config.json`).
+The Top 10 only takes detections at or above `conf_precision75` (about 3 in 4 are real dikes).
+Fallbacks: `--source labels` (159 hand-reviewed labels) or `--source osm_proxy` (OSM dams/farmland).
+
+## Extra steps
+
+- `12_yearly_outlook.py`: expected odds for every year 2026-2050 (SSP2-4.5 and SSP5-8.5): CMIP6 change
+  interpolated between 1995-2014, 2021-2040 and 2041-2060, applied to the observed rain.
+  Out: `data/processed/outlook_yearly.csv`, `outputs/outlook_zone.csv`, `charts/outlook_zone.*`, `charts/hero_outlook.*`.
+- `11_validation.py`: trust report, green/orange/red per check (backtest on unseen years, uncertainty,
+  sensitivity to guessed parameters, climate-model checks, detection precision/recall, catchment overlap).
+  Out: `outputs/qc/trust_report.csv`, `outputs/qc/11_validation.txt`.
+
+Daily rain is stored once per distinct rain series (`rain_daily.csv`: series_id,date,rain_mm) with
+`rain_series_map.csv` (jessr_id -> series_id): thousands of jessr share a few CHIRPS cells.
 
 ## Data backends
 

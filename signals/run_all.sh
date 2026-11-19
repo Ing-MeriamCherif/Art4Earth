@@ -20,4 +20,6 @@ run src/07_risk_model.py
 run src/02_extract_gee.py cmip6
 run src/08_climate_2050.py
 run src/09_decision_export.py
+run src/12_yearly_outlook.py
+run src/11_validation.py
 run src/10_acceptance.py

@@ -127,7 +127,7 @@ def test_chirps_cell_weights_sum_to_one_and_split():
 def test_zone_masks_ring_excludes_terrace():
     from rasterio.transform import from_origin
     pts = gpd.GeoDataFrame({"jessr_id": ["J1"]}, geometry=[Point(600500, 3680500)], crs=32632)
-    t, r = ex_mod.zone_masks(CFG, pts, from_origin(600000, 3681000, 10, 10), (100, 100))["J1"]
+    _, _, t, r = ex_mod.zone_masks(CFG, pts, from_origin(600000, 3681000, 10, 10), (100, 100))["J1"]
     assert t.sum() > 0 and r.sum() > t.sum() and not (t & r).any()
 
 
@@ -261,3 +261,39 @@ def test_pitch_sentence():
     s = dx_mod.pitch(row)
     assert "about 2,400 m³" in s and "at least 1,100 m³" in s and "6 years out of 10" in s
     assert s.endswith("repair now.")
+
+
+# ---------------------------------------------------------------- step 11
+def test_trust_lights_and_coverage():
+    va = load_module("11_validation")
+    assert va.light(3, [5, 10]) == "GREEN" and va.light(7, [5, 10]) == "ORANGE" and va.light(12, [5, 10]) == "RED"
+    assert va.light(0.9, [0.8, 0.6], True) == "GREEN" and va.light(0.5, [0.8, 0.6], True) == "RED"
+    assert va.light(float("nan"), [1, 2]) == "N/A"
+    t = pd.DataFrame({"runoff_m3": [10, 20, 30, 40], "runoff_p80_m3": [15, 15, 15, 15]})
+    assert va.coverage(t, "runoff_p80_m3") == 75
+
+
+# ---------------------------------------------------------------- series rain + step 12
+def test_series_rain_equals_per_jessr():
+    rain = synth_rain(("A",), years=20)
+    cat = pd.DataFrame({"jessr_id": ["J1", "J2"], "catchment_area_m2": [20000, 80000]})
+    per_j = pd.concat([rain.assign(jessr_id=j) for j in ("J1", "J2")])
+    a = wm.run(per_j, cat, CFG, n_boot=0).set_index("jessr_id")
+    smap = pd.DataFrame({"jessr_id": ["J1", "J2"], "series_id": ["S1", "S1"]})
+    b = wm.run(rain.rename(columns={"jessr_id": "series_id"}).assign(series_id="S1"), cat, CFG, 0, smap)
+    b = b.set_index("jessr_id")
+    for c in ("runoff_p50_m3", "runoff_p80_m3", "reliability_pct", "reliability_empirical_pct"):
+        assert np.allclose(a[c], b[c])
+    # volumes scale with area
+    assert b.loc["J2", "runoff_p50_m3"] == pytest.approx(4 * b.loc["J1", "runoff_p50_m3"])
+
+
+def test_outlook_year_factor_interpolation():
+    ol = load_module("12_yearly_outlook")
+    cen = {"hist": 2004.5, "near": 2030.5, "future": 2050.5}
+    r = {"near": np.full(12, 0.9), "future": np.full(12, 0.8)}
+    assert np.allclose(ol.year_factor(2004.5, r, cen), 1.0)
+    assert np.allclose(ol.year_factor(2030.5, r, cen), 0.9)
+    assert np.allclose(ol.year_factor(2040.5, r, cen), 0.85)
+    assert np.allclose(ol.year_factor(2050.5, r, cen), 0.8)
+    assert 0.9 < ol.year_factor(2027, r, cen)[0] < 1.0

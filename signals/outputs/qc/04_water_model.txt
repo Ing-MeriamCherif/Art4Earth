@@ -1,15 +1,15 @@
 QC 04_water_model
-rows: 84
-unique jessr_id: 84
+rows: 2869
+unique jessr_id: 2869
   n_years                          missing=    0  min=34  max=34
-  rain_mean_mm                     missing=    0  min=146.2  max=178.7
-  runoff_mean_m3                   missing=    0  min=100.8  max=3.87e+04
-  runoff_p50_m3                    missing=    0  min=84.6  max=3.303e+04
-  runoff_p80_m3                    missing=    0  min=41.55  max=1.691e+04
-  reliability_pct                  missing=    0  min=0  max=99.93
+  rain_mean_mm                     missing=    0  min=147.6  max=174.5
+  runoff_mean_m3                   missing=    0  min=14.99  max=3.936e+04
+  runoff_p50_m3                    missing=    0  min=12.99  max=3.283e+04
+  runoff_p80_m3                    missing=    0  min=6.393  max=1.705e+04
+  reliability_pct                  missing=    0  min=0  max=99.95
   reliability_empirical_pct        missing=    0  min=0  max=100
   dry_year_share                   missing=    0  min=0  max=0.0294
   years_out_of_10                  missing=    0  min=0  max=10
 rain input: rain_daily.csv
 P80 <= P50 everywhere: True
-|fitted - empirical reliability| < 15 pts: 100.0% of jessr
+|fitted - empirical reliability| < 15 pts: 99.8% of jessr

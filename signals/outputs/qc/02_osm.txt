@@ -1,6 +1,6 @@
 QC 02_osm
-rows: 84
-unique jessr_id: 84
-  dist_village_m                   missing=    0  min=119  max=7172
-  dist_road_m                      missing=    0  min=8  max=1844
-villages used: 9, road segments: 852
+rows: 2869
+unique jessr_id: 2869
+  dist_village_m                   missing=    0  min=35  max=4161
+  dist_road_m                      missing=    0  min=0  max=1257
+villages used: 31, road segments: 3202

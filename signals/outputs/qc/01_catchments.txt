@@ -1,11 +1,11 @@
 QC 01_catchments
-rows: 84
-unique jessr_id: 84
-  catchment_method                 missing=    0  top={'d8': 45, 'buffer': 39}
-  catchment_area_m2                missing=    0  min=1.17e+04  max=4.215e+06
-  slope_mean_deg                   missing=    0  min=1.814  max=18.75
-  elevation_m                      missing=    0  min=256.8  max=562.6
-  snap_acc_cells                   missing=    0  min=13  max=3.237e+04
-share of buffer fallbacks: 46.4%
-rejected D8 too small: 0, too large: 39
+rows: 2869
+unique jessr_id: 2869
+  catchment_method                 missing=    0  top={'d8': 2645, 'buffer': 224}
+  catchment_area_m2                missing=    0  min=1800  max=4.833e+06
+  slope_mean_deg                   missing=    0  min=0.3659  max=23.9
+  elevation_m                      missing=    0  min=382.6  max=595.5
+  snap_acc_cells                   missing=    0  min=2  max=4.303e+04
+share of buffer fallbacks: 7.8%
+rejected D8 too small: 0, too large: 224
 every jessr has a polygon: True

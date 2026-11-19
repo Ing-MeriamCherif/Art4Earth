@@ -1,0 +1,19 @@
+QC 12_yearly_outlook
+rows: 143450
+unique jessr_id: 2869
+  year                             missing=    0  min=2026  max=2050
+  runoff_p80_m3                    missing=    0  min=3  max=2.313e+04
+  reliability_pct                  missing=    0  min=0  max=100
+  years_out_of_10                  missing=    0  min=0  max=10
+ssp245 zone outlook (median jessr):
+      rain_change_pct  median_years_out_of_10  share_reliable_pct  models_min_share_pct  models_max_share_pct
+year                                                                                                         
+2026            -8.06                    0.83               36.98                 26.25                 43.01
+2027            -8.43                    0.81               36.84                   NaN                   NaN
+2028            -8.81                    0.79               36.77                   NaN                   NaN
+2029            -9.18                    0.77               36.70                   NaN                   NaN
+2030            -9.56                    0.75               36.49                 20.63                 43.57
+2035            -9.66                    0.79               36.46                   NaN                   NaN
+2040            -9.56                    0.84               36.70                   NaN                   NaN
+2045            -9.46                    0.89               36.77                   NaN                   NaN
+2050            -9.37                    0.96               36.95                 21.33                 41.83

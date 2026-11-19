@@ -36,6 +36,14 @@ def load_config(path: str | Path | None = None) -> dict:
         return yaml.safe_load(f)
 
 
+def vision_conf(cfg: dict, key: str, default: float) -> float:
+    """A confidence threshold from the vision team's best_config.json (falls back to default)."""
+    try:
+        return float(json.loads(resolve(cfg["points"]["vision_config"]).read_text())[key])
+    except Exception:  # noqa: BLE001
+        return float(default)
+
+
 def resolve(p: str | Path) -> Path:
     """Paths in config are relative to signals/."""
     p = Path(p)
@@ -68,6 +76,27 @@ def rain_daily_path() -> Path:
     """Corrected rain if step 3 produced it, else raw CHIRPS."""
     corrected = PROCESSED / "rain_daily_corrected.csv"
     return corrected if corrected.exists() else PROCESSED / "rain_daily.csv"
+
+
+RAIN_MAP = PROCESSED / "rain_series_map.csv"
+
+
+def load_rain() -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Daily rain stored once per distinct series: (rain[series_id,date,rain_mm], map[jessr_id,series_id]).
+
+    Thousands of jessr share a handful of CHIRPS cells, so a jessr_id x day table would be tens of
+    millions of rows. `expand_rain` gives the jessr_id,date,rain_mm view for a few jessr.
+    """
+    rain = pd.read_csv(rain_daily_path())
+    smap = pd.read_csv(RAIN_MAP) if RAIN_MAP.exists() else \
+        pd.DataFrame({"jessr_id": rain["series_id"].unique(), "series_id": rain["series_id"].unique()})
+    return rain, smap
+
+
+def expand_rain(rain: pd.DataFrame, smap: pd.DataFrame, jessr_ids) -> pd.DataFrame:
+    """jessr_id,date,rain_mm rows for the given jessr (small subsets only)."""
+    m = smap[smap["jessr_id"].isin(list(jessr_ids))]
+    return m.merge(rain, on="series_id")[["jessr_id", "date", "rain_mm"]]
 
 
 def hydro_year(dates: pd.Series, start_month: int) -> pd.Series:

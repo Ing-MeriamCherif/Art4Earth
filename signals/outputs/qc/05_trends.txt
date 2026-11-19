@@ -1,10 +1,10 @@
 QC 05_trends
-rows: 84
-unique jessr_id: 84
-  rain_trend_mm_decade             missing=    0  min=-7.626  max=4.181
-  rain_trend_p                     missing=    0  min=0.2356  max=1
-  rain_trend_signif                missing=    0  top={'False': 84}
-  heavy10_trend_days_decade        missing=    0  min=-0.5556  max=0
+rows: 2869
+unique jessr_id: 2869
+  rain_trend_mm_decade             missing=    0  min=-6.146  max=4.618
+  rain_trend_p                     missing=    0  min=0.4064  max=1
+  rain_trend_signif                missing=    0  top={'False': 2869}
+  heavy10_trend_days_decade        missing=    0  min=-0.5882  max=0
   heavy20_trend_days_decade        missing=    0  min=0  max=0
-years per jessr: 34–34
+years per series: 34–34
 significant rain trends: 0.0%

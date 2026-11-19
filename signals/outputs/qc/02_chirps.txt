@@ -1,9 +1,9 @@
 QC 02_chirps
-rows: 1043196
-unique jessr_id: 84
-  rain_mm                          missing=    0  min=0  max=57.56
-expected days per jessr: 12419, min/max found: 12419 / 12419
-missing days (any jessr): 0
+rows: 3899566
+  rain_mm                          missing=    0  min=0  max=56.87
+jessr: 2869, distinct rain series: 314
+expected days per series: 12419, min/max found: 12419 / 12419
+missing days (any series): 0
 negative values: 0, NaN: 0
 complete hydrological years: 1991-09-01 .. 2025-08-31 (34 years), data span 1991-09-01 .. 2025-08-31
-zone mean annual rain (mm): 169.4
+mean annual rain over jessr (mm): 168.6

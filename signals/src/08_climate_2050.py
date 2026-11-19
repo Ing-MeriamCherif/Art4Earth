@@ -13,17 +13,42 @@ import geopandas as gpd
 import numpy as np
 import pandas as pd
 
-from common import INTERIM, PROCESSED, QC, load_config, load_module, qc_report, rain_daily_path
+from common import INTERIM, PROCESSED, QC, decision, load_config, load_module, load_rain, qc_report
 
 
-def deltas(cm: pd.DataFrame) -> pd.DataFrame:
-    """Median-over-models monthly ratio future / hist, per scenario."""
+def model_ratios(cm: pd.DataFrame, period: str = "future") -> pd.DataFrame:
+    """Per model, scenario, month: ratio period / hist (1 where the historical month is ~dry)."""
     p = cm.pivot_table(index=["model", "scenario", "month"], columns="period", values="pr_mm").reset_index()
-    # a month with ~0 mm in the historical run gives an unstable ratio: use 1 (no change)
-    p["ratio"] = np.where(p["hist"] > 0.5, p["future"] / p["hist"].where(p["hist"] > 0.5), 1.0)
+    p = p.dropna(subset=["hist", period])
+    p["ratio"] = np.where(p["hist"] > 0.5, p[period] / p["hist"].where(p["hist"] > 0.5), 1.0)
+    return p[["model", "scenario", "month", "ratio"]]
+
+
+def deltas(cm: pd.DataFrame, period: str = "future", weights: np.ndarray | None = None) -> pd.DataFrame:
+    """Monthly factor period / hist per scenario: median over models per month.
+
+    With `weights` (observed rain per calendar month), the 12 medians are rescaled so their
+    rain-weighted annual change equals the median of the models' annual changes. Without it, a
+    month-by-month median picks the driest model in each month and overstates the annual change.
+    """
+    p = model_ratios(cm, period)
     d = p.groupby(["scenario", "month"])["ratio"].median().reset_index(name="delta")
     d["n_models"] = p.groupby(["scenario", "month"])["ratio"].count().values
+    d["delta_raw"] = d["delta"]
+    if weights is not None:
+        w = np.asarray(weights, float) / np.sum(weights)
+        for sc, g in d.groupby("scenario"):
+            per_model = p[p["scenario"] == sc].pivot(index="model", columns="month", values="ratio")
+            target = float(np.median(per_model.to_numpy() @ w))
+            med = g.sort_values("month")["delta"].to_numpy()
+            d.loc[g.index, "delta"] = g["delta"] * target / float(med @ w)
     return d
+
+
+def month_weights(rain: pd.DataFrame) -> np.ndarray:
+    """Share of observed rain falling in each calendar month (Jan..Dec)."""
+    m = pd.to_datetime(rain["date"]).dt.month
+    return rain.groupby(m)["rain_mm"].sum().reindex(range(1, 13), fill_value=0).to_numpy()
 
 
 def apply_delta(rain: pd.DataFrame, delta_month: pd.Series) -> pd.DataFrame:
@@ -41,18 +66,21 @@ def main():
     cfg = load_config(args.config)
     wm = load_module("04_water_model")
     cm = pd.read_csv(PROCESSED / "cmip6_monthly.csv")
-    d = deltas(cm)
+    rain, smap = load_rain()
+    d = deltas(cm, "future", month_weights(rain))
     d.round(4).to_csv(QC / "cmip6_delta.csv", index=False)
-    rain = pd.read_csv(rain_daily_path())
+    decision("2050 delta: per-month median over models, rescaled so the annual change equals the median "
+             "model's annual change (a plain month-by-month median gave -20.5 % instead of -11 % for "
+             "SSP2-4.5, because it picks the driest model in each month).")
     cat = pd.DataFrame(gpd.read_file(INTERIM / "catchments.geojson").drop(columns="geometry"))
-    out = pd.DataFrame({"jessr_id": sorted(rain["jessr_id"].unique())})
+    out = pd.DataFrame({"jessr_id": sorted(smap["jessr_id"].unique())})
     extra = []
     main_sc = cfg["cmip6"]["main_scenario"]
     for sc in cfg["cmip6"]["scenarios"]:
         dm = d[d["scenario"] == sc].set_index("month")["delta"]
         if dm.empty:
             continue
-        res = wm.run(apply_delta(rain, dm), cat, cfg, args.n_boot).set_index("jessr_id")
+        res = wm.run(apply_delta(rain, dm), cat, cfg, args.n_boot, smap).set_index("jessr_id")
         suf = "" if sc == main_sc else f"_{sc}"
         out[f"runoff_p80_2050_m3{suf}"] = out["jessr_id"].map(res["runoff_p80_m3"])
         out[f"reliability_2050_pct{suf}"] = out["jessr_id"].map(res["reliability_pct"])
