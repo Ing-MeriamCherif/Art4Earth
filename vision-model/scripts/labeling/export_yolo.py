@@ -4,7 +4,7 @@ Includes tiles with boxes and tiles confirmed empty (background). Skipped tiles
 (structures visible but not boxed) are left out so they don't teach the model
 that dikes are background.
 
-Usage: .venv/bin/python scripts/labeling/export_yolo.py
+Usage: ../.venv/bin/python scripts/labeling/export_yolo.py
 Output: dataset/yolo_jessour/ and dataset/yolo_jessour.zip
 """
 import json

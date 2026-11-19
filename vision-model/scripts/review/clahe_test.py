@@ -1,6 +1,6 @@
 """Stage 2.2: test OpenCV CLAHE contrast enhancement on 10 labelled tiles.
 
-Usage:  .venv/bin/python scripts/review/clahe_test.py
+Usage:  ../.venv/bin/python scripts/review/clahe_test.py
 Output: dataset/clahe_test/<tile>.jpg   original | CLAHE, side by side
 
 CLAHE runs on the L channel of LAB so colours are kept (vegetation stays green).

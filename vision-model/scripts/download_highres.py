@@ -1,7 +1,7 @@
 """Download Esri World Imagery (zoom 18, ~0.5 m) for the demo zone and cut it into
 640x640 YOLO tiles with overlap, keeping each tile's georeference.
 
-Usage:  .venv/bin/python scripts/download_highres.py
+Usage:  ../.venv/bin/python scripts/download_highres.py
 
 Output (dataset/highres/):
   xyz_cache/18/{x}/{y}.jpg   raw 256 px web tiles (cache, safe to delete after)

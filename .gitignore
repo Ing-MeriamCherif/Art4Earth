@@ -3,22 +3,25 @@
 __pycache__/
 *.pyc
 
-# Raw Esri web tiles: cache only, the 640 px tiles are cut from them (re-download with scripts/download_highres.py)
-dataset/highres/xyz_cache/
+# Raw Esri web tiles: cache only, the 640 px tiles are cut from them (re-download with vision-model/scripts/download_highres.py)
+vision-model/dataset/highres/xyz_cache/
 
 # Heavy data: kept on disk only, not pushed (regenerate with the scripts or share by drive/USB)
-dataset/highres/tiles/
-dataset/highres/overview.jpg
-dataset/sentinel2/
-dataset/dem/
-dataset/chirps/
-dataset/yolo_jessour/images/
-dataset/yolo_jessour.zip
-dataset/clahe_test/
-images to review by teammates/*/
-kaggle/upload/
-kaggle/jessour-yolo.zip
-models/*.pt
+vision-model/dataset/highres/tiles/
+vision-model/dataset/highres/overview.jpg
+vision-model/dataset/sentinel2/
+vision-model/dataset/dem/
+vision-model/dataset/chirps/
+vision-model/dataset/yolo_jessour/images/
+vision-model/dataset/yolo_jessour.zip
+vision-model/dataset/clahe_test/
+vision-model/images to review by teammates/*/
+vision-model/kaggle/upload/
+vision-model/kaggle/jessour-yolo.zip
+vision-model/models/*.pt
+vision-model/Kaggle-results-better-score-vision-model/*.pt
+vision-model/outputs/crops/
+vision-model/outputs/detect_preview/
 
 # Editors / OS
 .vscode/

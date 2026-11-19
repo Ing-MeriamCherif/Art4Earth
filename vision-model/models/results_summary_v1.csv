@@ -1,0 +1,5 @@
+run,clahe,freeze,mAP50,mAP50-95,precision,recall,weights
+clahe_freeze10,True,10,0.3489,0.1298,0.6075,0.3571,/kaggle/working/runs/clahe_freeze10/weights/best.pt
+raw_freeze10,False,10,0.3067,0.1154,0.4011,0.2857,/kaggle/working/runs/raw_freeze10/weights/best.pt
+clahe_freeze0,True,0,0.2994,0.102,0.4018,0.3571,/kaggle/working/runs/clahe_freeze0/weights/best.pt
+raw_freeze0,False,0,0.1871,0.0694,0.1838,0.3333,/kaggle/working/runs/raw_freeze0/weights/best.pt
