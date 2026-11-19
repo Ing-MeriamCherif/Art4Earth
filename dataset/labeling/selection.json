@@ -1,0 +1,7674 @@
+[
+ {
+  "file": "tiles/r000_c000.jpg",
+  "score": 0.3291,
+  "buildings": 0,
+  "osm_dam": false,
+  "cloud_fraction": 0.0,
+  "role": "done_first_pass",
+  "crowns": 47,
+  "tree_score": 47
+ },
+ {
+  "file": "tiles/r000_c006.jpg",
+  "score": 0.1103,
+  "buildings": 2,
+  "osm_dam": true,
+  "cloud_fraction": 0.0,
+  "role": "done_first_pass",
+  "crowns": 144,
+  "tree_score": 138
+ },
+ {
+  "file": "tiles/r000_c013.jpg",
+  "score": 0.0859,
+  "buildings": 0,
+  "osm_dam": false,
+  "cloud_fraction": 0.0,
+  "role": "done_first_pass",
+  "crowns": 67,
+  "tree_score": 67
+ },
+ {
+  "file": "tiles/r000_c019.jpg",
+  "score": 0.4434,
+  "buildings": 0,
+  "osm_dam": false,
+  "cloud_fraction": 0.0,
+  "role": "done_first_pass",
+  "crowns": 49,
+  "tree_score": 49
+ },
+ {
+  "file": "tiles/r000_c021.jpg",
+  "score": 0.2812,
+  "buildings": 0,
+  "osm_dam": false,
+  "cloud_fraction": 0.0,
+  "role": "done_first_pass",
+  "crowns": 39,
+  "tree_score": 39
+ },
+ {
+  "file": "tiles/r000_c022.jpg",
+  "score": 0.4893,
+  "buildings": 0,
+  "osm_dam": false,
+  "cloud_fraction": 0.0,
+  "role": "done_first_pass",
+  "crowns": 74,
+  "tree_score": 74
+ },
+ {
+  "file": "tiles/r000_c023.jpg",
+  "score": 0.458,
+  "buildings": 0,
+  "osm_dam": false,
+  "cloud_fraction": 0.0,
+  "role": "done_first_pass",
+  "crowns": 142,
+  "tree_score": 142
+ },
+ {
+  "file": "tiles/r000_c024.jpg",
+  "score": 0.3477,
+  "buildings": 0,
+  "osm_dam": false,
+  "cloud_fraction": 0.0,
+  "role": "done_first_pass",
+  "crowns": 73,
+  "tree_score": 73
+ },
+ {
+  "file": "tiles/r001_c004.jpg",
+  "score": 0.1494,
+  "buildings": 0,
+  "osm_dam": false,
+  "cloud_fraction": 0.0,
+  "crowns": 228,
+  "tree_score": 228,
+  "role": "candidate"
+ },
+ {
+  "file": "tiles/r001_c005.jpg",
+  "score": 0.0596,
+  "buildings": 0,
+  "osm_dam": false,
+  "cloud_fraction": 0.0,
+  "crowns": 82,
+  "tree_score": 82,
+  "role": "background"
+ },
+ {
+  "file": "tiles/r001_c012.jpg",
+  "score": 0.0059,
+  "buildings": 0,
+  "osm_dam": false,
+  "cloud_fraction": 0.0,
+  "crowns": 20,
+  "tree_score": 20,
+  "role": "background"
+ },
+ {
+  "file": "tiles/r001_c028.jpg",
+  "score": 0.5078,
+  "buildings": 0,
+  "osm_dam": false,
+  "cloud_fraction": 0.0,
+  "role": "background",
+  "crowns": 80,
+  "tree_score": 80
+ },
+ {
+  "file": "tiles/r002_c008.jpg",
+  "score": 0.123,
+  "buildings": 0,
+  "osm_dam": true,
+  "cloud_fraction": 0.0,
+  "role": "candidate",
+  "crowns": 54,
+  "tree_score": 54
+ },
+ {
+  "file": "tiles/r002_c009.jpg",
+  "score": 0.0518,
+  "buildings": 0,
+  "osm_dam": true,
+  "cloud_fraction": 0.0,
+  "role": "candidate",
+  "crowns": 41,
+  "tree_score": 41
+ },
+ {
+  "file": "tiles/r002_c018.jpg",
+  "score": 0.1591,
+  "buildings": 2,
+  "osm_dam": false,
+  "cloud_fraction": 0.0,
+  "crowns": 228,
+  "tree_score": 222,
+  "role": "candidate"
+ },
+ {
+  "file": "tiles/r003_c000.jpg",
+  "score": 0.1865,
+  "buildings": 0,
+  "osm_dam": false,
+  "cloud_fraction": 0.0,
+  "crowns": 29,
+  "tree_score": 29,
+  "role": "background"
+ },
+ {
+  "file": "tiles/r003_c003.jpg",
+  "score": 0.2538,
+  "buildings": 2,
+  "osm_dam": false,
+  "cloud_fraction": 0.001,
+  "role": "candidate",
+  "crowns": 289,
+  "tree_score": 283
+ },
+ {
+  "file": "tiles/r003_c012.jpg",
+  "score": 0.0664,
+  "buildings": 0,
+  "osm_dam": false,
+  "cloud_fraction": 0.0,
+  "crowns": 47,
+  "tree_score": 47,
+  "role": "background"
+ },
+ {
+  "file": "tiles/r003_c026.jpg",
+  "score": 0.0605,
+  "buildings": 0,
+  "osm_dam": false,
+  "cloud_fraction": 0.0,
+  "crowns": 237,
+  "tree_score": 237,
+  "role": "candidate"
+ },
+ {
+  "file": "tiles/r003_c029.jpg",
+  "score": 0.0,
+  "buildings": 0,
+  "osm_dam": false,
+  "cloud_fraction": 0.0,
+  "crowns": 355,
+  "tree_score": 355,
+  "role": "candidate"
+ },
+ {
+  "file": "tiles/r003_c030.jpg",
+  "score": 0.0907,
+  "buildings": 3,
+  "osm_dam": false,
+  "cloud_fraction": 0.0,
+  "crowns": 396,
+  "tree_score": 387,
+  "role": "candidate"
+ },
+ {
+  "file": "tiles/r003_c031.jpg",
+  "score": 0.2206,
+  "buildings": 3,
+  "osm_dam": false,
+  "cloud_fraction": 0.002,
+  "crowns": 315,
+  "tree_score": 306,
+  "role": "candidate"
+ },
+ {
+  "file": "tiles/r004_c012.jpg",
+  "score": 0.4375,
+  "buildings": 0,
+  "osm_dam": true,
+  "cloud_fraction": 0.0,
+  "role": "candidate",
+  "crowns": 105,
+  "tree_score": 105
+ },
+ {
+  "file": "tiles/r004_c020.jpg",
+  "score": 0.3152,
+  "buildings": 5,
+  "osm_dam": false,
+  "cloud_fraction": 0.0,
+  "role": "candidate",
+  "crowns": 253,
+  "tree_score": 238
+ },
+ {
+  "file": "tiles/r004_c022.jpg",
+  "score": 0.1038,
+  "buildings": 14,
+  "osm_dam": false,
+  "cloud_fraction": 0.001,
+  "crowns": 276,
+  "tree_score": 234,
+  "role": "candidate"
+ },
+ {
+  "file": "tiles/r004_c025.jpg",
+  "score": 0.0027,
+  "buildings": 5,
+  "osm_dam": false,
+  "cloud_fraction": 0.0,
+  "crowns": 253,
+  "tree_score": 238,
+  "role": "candidate"
+ },
+ {
+  "file": "tiles/r004_c026.jpg",
+  "score": -0.002,
+  "buildings": 1,
+  "osm_dam": false,
+  "cloud_fraction": 0.001,
+  "crowns": 400,
+  "tree_score": 397,
+  "role": "candidate"
+ },
+ {
+  "file": "tiles/r004_c027.jpg",
+  "score": -0.01,
+  "buildings": 5,
+  "osm_dam": false,
+  "cloud_fraction": 0.0,
+  "crowns": 406,
+  "tree_score": 391,
+  "role": "candidate"
+ },
+ {
+  "file": "tiles/r010_c008.jpg",
+  "valley_crowns": 336,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r018_c011.jpg",
+  "valley_crowns": 312,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r016_c015.jpg",
+  "valley_crowns": 311,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r009_c012.jpg",
+  "valley_crowns": 306,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r023_c013.jpg",
+  "valley_crowns": 304,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r010_c009.jpg",
+  "valley_crowns": 303,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r024_c013.jpg",
+  "valley_crowns": 297,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r009_c013.jpg",
+  "valley_crowns": 286,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r009_c004.jpg",
+  "valley_crowns": 285,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r025_c012.jpg",
+  "valley_crowns": 276,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r010_c013.jpg",
+  "valley_crowns": 273,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r011_c011.jpg",
+  "valley_crowns": 273,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r023_c014.jpg",
+  "valley_crowns": 264,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r010_c011.jpg",
+  "valley_crowns": 263,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r014_c000.jpg",
+  "valley_crowns": 261,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r017_c032.jpg",
+  "valley_crowns": 259,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r021_c022.jpg",
+  "valley_crowns": 258,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r015_c003.jpg",
+  "valley_crowns": 257,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r007_c016.jpg",
+  "valley_crowns": 255,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r009_c010.jpg",
+  "valley_crowns": 251,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r010_c007.jpg",
+  "valley_crowns": 247,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r019_c011.jpg",
+  "valley_crowns": 247,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r009_c011.jpg",
+  "valley_crowns": 244,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r006_c016.jpg",
+  "valley_crowns": 241,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r007_c011.jpg",
+  "valley_crowns": 241,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r024_c018.jpg",
+  "valley_crowns": 239,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r015_c002.jpg",
+  "valley_crowns": 236,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r017_c015.jpg",
+  "valley_crowns": 236,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r015_c028.jpg",
+  "valley_crowns": 235,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r025_c018.jpg",
+  "valley_crowns": 232,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r014_c031.jpg",
+  "valley_crowns": 231,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r010_c006.jpg",
+  "valley_crowns": 227,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r008_c015.jpg",
+  "valley_crowns": 226,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r016_c012.jpg",
+  "valley_crowns": 226,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r021_c020.jpg",
+  "valley_crowns": 225,
+  "role": "candidate",
+  "osm_dam": true
+ },
+ {
+  "file": "tiles/r009_c006.jpg",
+  "valley_crowns": 224,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r015_c026.jpg",
+  "valley_crowns": 224,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r007_c015.jpg",
+  "valley_crowns": 223,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r027_c004.jpg",
+  "valley_crowns": 223,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r015_c025.jpg",
+  "valley_crowns": 222,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r027_c005.jpg",
+  "valley_crowns": 222,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r020_c035.jpg",
+  "valley_crowns": 220,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r010_c004.jpg",
+  "valley_crowns": 219,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r015_c001.jpg",
+  "valley_crowns": 219,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r019_c021.jpg",
+  "valley_crowns": 219,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r023_c015.jpg",
+  "valley_crowns": 219,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r009_c015.jpg",
+  "valley_crowns": 218,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r022_c002.jpg",
+  "valley_crowns": 218,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r023_c007.jpg",
+  "valley_crowns": 217,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r010_c000.jpg",
+  "valley_crowns": 214,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r006_c027.jpg",
+  "valley_crowns": 213,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r009_c003.jpg",
+  "valley_crowns": 213,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r013_c033.jpg",
+  "valley_crowns": 213,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r015_c005.jpg",
+  "valley_crowns": 213,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r030_c004.jpg",
+  "valley_crowns": 213,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r010_c005.jpg",
+  "valley_crowns": 212,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r013_c034.jpg",
+  "valley_crowns": 210,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r021_c023.jpg",
+  "valley_crowns": 209,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r022_c017.jpg",
+  "valley_crowns": 209,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r009_c009.jpg",
+  "valley_crowns": 208,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r015_c004.jpg",
+  "valley_crowns": 206,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r022_c009.jpg",
+  "valley_crowns": 206,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r008_c031.jpg",
+  "valley_crowns": 205,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r013_c032.jpg",
+  "valley_crowns": 205,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r009_c005.jpg",
+  "valley_crowns": 204,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r015_c024.jpg",
+  "valley_crowns": 201,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r010_c016.jpg",
+  "valley_crowns": 200,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r015_c027.jpg",
+  "valley_crowns": 200,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r004_c002.jpg",
+  "valley_crowns": 199,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r010_c023.jpg",
+  "valley_crowns": 199,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r027_c003.jpg",
+  "valley_crowns": 199,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r017_c011.jpg",
+  "valley_crowns": 198,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r014_c001.jpg",
+  "valley_crowns": 197,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r003_c002.jpg",
+  "valley_crowns": 195,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r005_c034.jpg",
+  "valley_crowns": 195,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r017_c014.jpg",
+  "valley_crowns": 194,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r011_c008.jpg",
+  "valley_crowns": 193,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r002_c003.jpg",
+  "valley_crowns": 192,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r013_c018.jpg",
+  "valley_crowns": 192,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r021_c006.jpg",
+  "valley_crowns": 192,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r004_c021.jpg",
+  "valley_crowns": 191,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r018_c014.jpg",
+  "valley_crowns": 191,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r021_c002.jpg",
+  "valley_crowns": 190,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r025_c026.jpg",
+  "valley_crowns": 190,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r003_c004.jpg",
+  "valley_crowns": 189,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r010_c027.jpg",
+  "valley_crowns": 189,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r025_c006.jpg",
+  "valley_crowns": 189,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r021_c007.jpg",
+  "valley_crowns": 188,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r031_c005.jpg",
+  "valley_crowns": 188,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r008_c006.jpg",
+  "valley_crowns": 187,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r008_c022.jpg",
+  "valley_crowns": 187,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r000_c003.jpg",
+  "valley_crowns": 186,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r007_c027.jpg",
+  "valley_crowns": 185,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r009_c019.jpg",
+  "valley_crowns": 185,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r014_c017.jpg",
+  "valley_crowns": 185,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r015_c030.jpg",
+  "valley_crowns": 185,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r022_c018.jpg",
+  "valley_crowns": 185,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r009_c001.jpg",
+  "valley_crowns": 184,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r029_c023.jpg",
+  "valley_crowns": 184,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r006_c032.jpg",
+  "valley_crowns": 183,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r008_c010.jpg",
+  "valley_crowns": 183,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r010_c028.jpg",
+  "valley_crowns": 183,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r027_c007.jpg",
+  "valley_crowns": 183,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r010_c020.jpg",
+  "valley_crowns": 182,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r017_c027.jpg",
+  "valley_crowns": 182,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r020_c028.jpg",
+  "valley_crowns": 182,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r001_c007.jpg",
+  "valley_crowns": 181,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r023_c002.jpg",
+  "valley_crowns": 181,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r024_c002.jpg",
+  "valley_crowns": 181,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r009_c014.jpg",
+  "valley_crowns": 180,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r013_c035.jpg",
+  "valley_crowns": 180,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r014_c032.jpg",
+  "valley_crowns": 180,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r009_c023.jpg",
+  "valley_crowns": 179,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r034_c010.jpg",
+  "valley_crowns": 179,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r018_c023.jpg",
+  "valley_crowns": 178,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r014_c005.jpg",
+  "valley_crowns": 176,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r028_c014.jpg",
+  "valley_crowns": 176,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r005_c000.jpg",
+  "valley_crowns": 175,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r005_c020.jpg",
+  "valley_crowns": 175,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r011_c020.jpg",
+  "valley_crowns": 175,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r014_c009.jpg",
+  "valley_crowns": 174,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r015_c006.jpg",
+  "valley_crowns": 174,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r012_c027.jpg",
+  "valley_crowns": 172,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r015_c007.jpg",
+  "valley_crowns": 171,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r017_c033.jpg",
+  "valley_crowns": 171,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r012_c026.jpg",
+  "valley_crowns": 170,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r018_c022.jpg",
+  "valley_crowns": 170,
+  "role": "candidate",
+  "osm_dam": true
+ },
+ {
+  "file": "tiles/r022_c006.jpg",
+  "valley_crowns": 170,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r022_c015.jpg",
+  "valley_crowns": 170,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r026_c004.jpg",
+  "valley_crowns": 170,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r013_c031.jpg",
+  "valley_crowns": 169,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r030_c005.jpg",
+  "valley_crowns": 169,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r011_c026.jpg",
+  "valley_crowns": 168,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r008_c030.jpg",
+  "valley_crowns": 167,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r010_c014.jpg",
+  "valley_crowns": 167,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r014_c020.jpg",
+  "valley_crowns": 167,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r018_c033.jpg",
+  "valley_crowns": 167,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r027_c013.jpg",
+  "valley_crowns": 166,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r007_c023.jpg",
+  "valley_crowns": 165,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r021_c021.jpg",
+  "valley_crowns": 165,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r008_c013.jpg",
+  "valley_crowns": 164,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r017_c020.jpg",
+  "valley_crowns": 164,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r023_c026.jpg",
+  "valley_crowns": 164,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r024_c022.jpg",
+  "valley_crowns": 164,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r007_c018.jpg",
+  "valley_crowns": 163,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r005_c002.jpg",
+  "valley_crowns": 161,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r008_c028.jpg",
+  "valley_crowns": 161,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r024_c026.jpg",
+  "valley_crowns": 160,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r025_c011.jpg",
+  "valley_crowns": 160,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r032_c012.jpg",
+  "valley_crowns": 160,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r007_c019.jpg",
+  "valley_crowns": 159,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r014_c033.jpg",
+  "valley_crowns": 159,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r028_c033.jpg",
+  "valley_crowns": 158,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r006_c017.jpg",
+  "valley_crowns": 157,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r016_c031.jpg",
+  "valley_crowns": 156,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r025_c033.jpg",
+  "valley_crowns": 156,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r028_c032.jpg",
+  "valley_crowns": 156,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r033_c010.jpg",
+  "valley_crowns": 156,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r021_c035.jpg",
+  "valley_crowns": 155,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r012_c022.jpg",
+  "valley_crowns": 154,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r016_c033.jpg",
+  "valley_crowns": 154,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r021_c009.jpg",
+  "valley_crowns": 154,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r009_c029.jpg",
+  "valley_crowns": 153,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r014_c026.jpg",
+  "valley_crowns": 153,
+  "role": "candidate",
+  "osm_dam": true
+ },
+ {
+  "file": "tiles/r023_c033.jpg",
+  "valley_crowns": 153,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r029_c013.jpg",
+  "valley_crowns": 153,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r023_c027.jpg",
+  "valley_crowns": 152,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r024_c003.jpg",
+  "valley_crowns": 152,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r028_c008.jpg",
+  "valley_crowns": 152,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r010_c012.jpg",
+  "valley_crowns": 151,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r026_c005.jpg",
+  "valley_crowns": 151,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r007_c017.jpg",
+  "valley_crowns": 150,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r015_c023.jpg",
+  "valley_crowns": 150,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r000_c004.jpg",
+  "valley_crowns": 149,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r001_c003.jpg",
+  "valley_crowns": 149,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r008_c032.jpg",
+  "valley_crowns": 149,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r013_c022.jpg",
+  "valley_crowns": 149,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r015_c029.jpg",
+  "valley_crowns": 149,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r018_c024.jpg",
+  "valley_crowns": 149,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r023_c032.jpg",
+  "valley_crowns": 149,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r028_c010.jpg",
+  "valley_crowns": 149,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r009_c002.jpg",
+  "valley_crowns": 148,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r016_c020.jpg",
+  "valley_crowns": 148,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r025_c035.jpg",
+  "valley_crowns": 148,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r026_c018.jpg",
+  "valley_crowns": 148,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r010_c029.jpg",
+  "valley_crowns": 147,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r030_c003.jpg",
+  "valley_crowns": 147,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r006_c024.jpg",
+  "valley_crowns": 145,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r023_c022.jpg",
+  "valley_crowns": 145,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r028_c009.jpg",
+  "valley_crowns": 145,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r004_c001.jpg",
+  "valley_crowns": 144,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r017_c012.jpg",
+  "valley_crowns": 144,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r009_c007.jpg",
+  "valley_crowns": 143,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r010_c003.jpg",
+  "valley_crowns": 143,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r011_c014.jpg",
+  "valley_crowns": 143,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r011_c023.jpg",
+  "valley_crowns": 143,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r021_c027.jpg",
+  "valley_crowns": 143,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r026_c011.jpg",
+  "valley_crowns": 143,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r031_c006.jpg",
+  "valley_crowns": 143,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r025_c016.jpg",
+  "valley_crowns": 142,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r016_c022.jpg",
+  "valley_crowns": 141,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r021_c030.jpg",
+  "valley_crowns": 141,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r010_c017.jpg",
+  "valley_crowns": 140,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r011_c004.jpg",
+  "valley_crowns": 140,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r022_c028.jpg",
+  "valley_crowns": 140,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r006_c020.jpg",
+  "valley_crowns": 139,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r010_c015.jpg",
+  "valley_crowns": 138,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r014_c002.jpg",
+  "valley_crowns": 138,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r016_c032.jpg",
+  "valley_crowns": 138,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r017_c031.jpg",
+  "valley_crowns": 138,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r019_c007.jpg",
+  "valley_crowns": 138,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r010_c030.jpg",
+  "valley_crowns": 137,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r003_c001.jpg",
+  "valley_crowns": 136,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r007_c013.jpg",
+  "valley_crowns": 136,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r007_c022.jpg",
+  "valley_crowns": 136,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r014_c018.jpg",
+  "valley_crowns": 136,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r025_c013.jpg",
+  "valley_crowns": 136,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r009_c028.jpg",
+  "valley_crowns": 135,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r010_c018.jpg",
+  "valley_crowns": 135,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r015_c031.jpg",
+  "valley_crowns": 135,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r029_c003.jpg",
+  "valley_crowns": 135,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r004_c003.jpg",
+  "valley_crowns": 134,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r010_c001.jpg",
+  "valley_crowns": 134,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r003_c019.jpg",
+  "valley_crowns": 133,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r012_c020.jpg",
+  "valley_crowns": 133,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r024_c033.jpg",
+  "valley_crowns": 133,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r027_c006.jpg",
+  "valley_crowns": 133,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r011_c016.jpg",
+  "valley_crowns": 132,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r020_c007.jpg",
+  "valley_crowns": 132,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r021_c019.jpg",
+  "valley_crowns": 132,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r024_c025.jpg",
+  "valley_crowns": 132,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r031_c023.jpg",
+  "valley_crowns": 132,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r018_c018.jpg",
+  "valley_crowns": 131,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r028_c007.jpg",
+  "valley_crowns": 131,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r011_c015.jpg",
+  "valley_crowns": 130,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r009_c020.jpg",
+  "valley_crowns": 129,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r005_c035.jpg",
+  "valley_crowns": 128,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r023_c006.jpg",
+  "valley_crowns": 128,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r023_c012.jpg",
+  "valley_crowns": 128,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r024_c006.jpg",
+  "valley_crowns": 128,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r026_c034.jpg",
+  "valley_crowns": 128,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r009_c026.jpg",
+  "valley_crowns": 127,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r012_c009.jpg",
+  "valley_crowns": 127,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r032_c021.jpg",
+  "valley_crowns": 127,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r002_c002.jpg",
+  "valley_crowns": 126,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r005_c033.jpg",
+  "valley_crowns": 126,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r009_c008.jpg",
+  "valley_crowns": 126,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r009_c025.jpg",
+  "valley_crowns": 126,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r015_c017.jpg",
+  "valley_crowns": 126,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r020_c030.jpg",
+  "valley_crowns": 126,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r023_c034.jpg",
+  "valley_crowns": 126,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r028_c000.jpg",
+  "valley_crowns": 126,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r000_c007.jpg",
+  "valley_crowns": 125,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r008_c012.jpg",
+  "valley_crowns": 125,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r009_c000.jpg",
+  "valley_crowns": 125,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r013_c017.jpg",
+  "valley_crowns": 125,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r012_c032.jpg",
+  "valley_crowns": 124,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r013_c026.jpg",
+  "valley_crowns": 124,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r014_c011.jpg",
+  "valley_crowns": 124,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r015_c008.jpg",
+  "valley_crowns": 124,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r017_c003.jpg",
+  "valley_crowns": 124,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r025_c004.jpg",
+  "valley_crowns": 124,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r007_c032.jpg",
+  "valley_crowns": 123,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r011_c019.jpg",
+  "valley_crowns": 123,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r032_c009.jpg",
+  "valley_crowns": 123,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r034_c011.jpg",
+  "valley_crowns": 123,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r003_c005.jpg",
+  "valley_crowns": 122,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r015_c022.jpg",
+  "valley_crowns": 122,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r006_c033.jpg",
+  "valley_crowns": 121,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r028_c006.jpg",
+  "valley_crowns": 121,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r017_c028.jpg",
+  "valley_crowns": 120,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r023_c018.jpg",
+  "valley_crowns": 120,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r025_c002.jpg",
+  "valley_crowns": 120,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r026_c009.jpg",
+  "valley_crowns": 120,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r026_c033.jpg",
+  "valley_crowns": 120,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r027_c001.jpg",
+  "valley_crowns": 120,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r028_c001.jpg",
+  "valley_crowns": 120,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r016_c019.jpg",
+  "valley_crowns": 119,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r023_c009.jpg",
+  "valley_crowns": 119,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r027_c009.jpg",
+  "valley_crowns": 119,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r022_c032.jpg",
+  "valley_crowns": 118,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r006_c011.jpg",
+  "valley_crowns": 117,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r014_c008.jpg",
+  "valley_crowns": 117,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r014_c034.jpg",
+  "valley_crowns": 117,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r028_c013.jpg",
+  "valley_crowns": 117,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r005_c017.jpg",
+  "valley_crowns": 116,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r008_c023.jpg",
+  "valley_crowns": 116,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r009_c033.jpg",
+  "valley_crowns": 116,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r019_c022.jpg",
+  "valley_crowns": 116,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r023_c035.jpg",
+  "valley_crowns": 116,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r000_c005.jpg",
+  "valley_crowns": 115,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r004_c006.jpg",
+  "valley_crowns": 115,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r007_c034.jpg",
+  "valley_crowns": 115,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r009_c022.jpg",
+  "valley_crowns": 115,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r011_c009.jpg",
+  "valley_crowns": 115,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r012_c034.jpg",
+  "valley_crowns": 115,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r022_c033.jpg",
+  "valley_crowns": 115,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r027_c015.jpg",
+  "valley_crowns": 115,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r008_c008.jpg",
+  "valley_crowns": 114,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r017_c035.jpg",
+  "valley_crowns": 114,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r013_c016.jpg",
+  "valley_crowns": 113,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r027_c032.jpg",
+  "valley_crowns": 113,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r007_c010.jpg",
+  "valley_crowns": 112,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r016_c014.jpg",
+  "valley_crowns": 112,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r001_c026.jpg",
+  "valley_crowns": 111,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r004_c013.jpg",
+  "valley_crowns": 111,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r010_c021.jpg",
+  "valley_crowns": 111,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r013_c027.jpg",
+  "valley_crowns": 111,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r032_c013.jpg",
+  "valley_crowns": 111,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r003_c020.jpg",
+  "valley_crowns": 110,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r014_c021.jpg",
+  "valley_crowns": 110,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r015_c021.jpg",
+  "valley_crowns": 110,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r016_c023.jpg",
+  "valley_crowns": 110,
+  "role": "candidate",
+  "osm_dam": true
+ },
+ {
+  "file": "tiles/r016_c027.jpg",
+  "valley_crowns": 110,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r021_c010.jpg",
+  "valley_crowns": 110,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r029_c012.jpg",
+  "valley_crowns": 110,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r018_c010.jpg",
+  "valley_crowns": 109,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r002_c004.jpg",
+  "valley_crowns": 108,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r003_c018.jpg",
+  "valley_crowns": 108,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r021_c033.jpg",
+  "valley_crowns": 108,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r001_c010.jpg",
+  "valley_crowns": 107,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r006_c000.jpg",
+  "valley_crowns": 107,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r021_c003.jpg",
+  "valley_crowns": 107,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r022_c034.jpg",
+  "valley_crowns": 107,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r023_c030.jpg",
+  "valley_crowns": 107,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r028_c005.jpg",
+  "valley_crowns": 107,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r029_c004.jpg",
+  "valley_crowns": 107,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r004_c024.jpg",
+  "valley_crowns": 106,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r012_c018.jpg",
+  "valley_crowns": 106,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r016_c016.jpg",
+  "valley_crowns": 106,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r032_c005.jpg",
+  "valley_crowns": 106,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r010_c022.jpg",
+  "valley_crowns": 105,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r009_c017.jpg",
+  "valley_crowns": 104,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r015_c015.jpg",
+  "valley_crowns": 104,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r015_c032.jpg",
+  "valley_crowns": 104,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r026_c015.jpg",
+  "valley_crowns": 104,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r028_c012.jpg",
+  "valley_crowns": 104,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r016_c034.jpg",
+  "valley_crowns": 103,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r026_c026.jpg",
+  "valley_crowns": 103,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r026_c028.jpg",
+  "valley_crowns": 103,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r029_c002.jpg",
+  "valley_crowns": 103,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r002_c032.jpg",
+  "valley_crowns": 102,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r030_c006.jpg",
+  "valley_crowns": 102,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r007_c012.jpg",
+  "valley_crowns": 101,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r014_c010.jpg",
+  "valley_crowns": 101,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r018_c025.jpg",
+  "valley_crowns": 101,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r022_c020.jpg",
+  "valley_crowns": 101,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r033_c019.jpg",
+  "valley_crowns": 101,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r005_c023.jpg",
+  "valley_crowns": 100,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r006_c015.jpg",
+  "valley_crowns": 100,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r008_c011.jpg",
+  "valley_crowns": 100,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r009_c027.jpg",
+  "valley_crowns": 100,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r010_c010.jpg",
+  "valley_crowns": 100,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r013_c023.jpg",
+  "valley_crowns": 100,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r014_c016.jpg",
+  "valley_crowns": 100,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r014_c030.jpg",
+  "valley_crowns": 100,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r020_c034.jpg",
+  "valley_crowns": 100,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r025_c019.jpg",
+  "valley_crowns": 100,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r026_c035.jpg",
+  "valley_crowns": 100,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r005_c031.jpg",
+  "valley_crowns": 99,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r011_c013.jpg",
+  "valley_crowns": 99,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r025_c032.jpg",
+  "valley_crowns": 99,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r026_c012.jpg",
+  "valley_crowns": 99,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r030_c002.jpg",
+  "valley_crowns": 99,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r032_c022.jpg",
+  "valley_crowns": 99,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r002_c019.jpg",
+  "valley_crowns": 98,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r004_c033.jpg",
+  "valley_crowns": 98,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r018_c035.jpg",
+  "valley_crowns": 98,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r020_c024.jpg",
+  "valley_crowns": 98,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r003_c009.jpg",
+  "valley_crowns": 97,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r003_c025.jpg",
+  "valley_crowns": 97,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r004_c023.jpg",
+  "valley_crowns": 97,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r008_c027.jpg",
+  "valley_crowns": 97,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r011_c022.jpg",
+  "valley_crowns": 97,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r014_c012.jpg",
+  "valley_crowns": 97,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r014_c029.jpg",
+  "valley_crowns": 97,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r017_c022.jpg",
+  "valley_crowns": 97,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r020_c003.jpg",
+  "valley_crowns": 97,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r022_c019.jpg",
+  "valley_crowns": 97,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r027_c002.jpg",
+  "valley_crowns": 97,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r029_c000.jpg",
+  "valley_crowns": 97,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r034_c009.jpg",
+  "valley_crowns": 97,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r007_c006.jpg",
+  "valley_crowns": 96,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r008_c029.jpg",
+  "valley_crowns": 96,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r011_c018.jpg",
+  "valley_crowns": 96,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r018_c015.jpg",
+  "valley_crowns": 96,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r021_c028.jpg",
+  "valley_crowns": 96,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r024_c000.jpg",
+  "valley_crowns": 96,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r028_c024.jpg",
+  "valley_crowns": 96,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r012_c031.jpg",
+  "valley_crowns": 95,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r026_c017.jpg",
+  "valley_crowns": 95,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r011_c005.jpg",
+  "valley_crowns": 94,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r012_c023.jpg",
+  "valley_crowns": 94,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r013_c020.jpg",
+  "valley_crowns": 94,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r014_c022.jpg",
+  "valley_crowns": 94,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r019_c013.jpg",
+  "valley_crowns": 94,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r028_c028.jpg",
+  "valley_crowns": 94,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r005_c021.jpg",
+  "valley_crowns": 93,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r016_c005.jpg",
+  "valley_crowns": 93,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r024_c012.jpg",
+  "valley_crowns": 93,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r031_c022.jpg",
+  "valley_crowns": 93,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r031_c025.jpg",
+  "valley_crowns": 93,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r017_c021.jpg",
+  "valley_crowns": 92,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r019_c018.jpg",
+  "valley_crowns": 92,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r023_c017.jpg",
+  "valley_crowns": 92,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r005_c001.jpg",
+  "valley_crowns": 91,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r025_c000.jpg",
+  "valley_crowns": 91,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r000_c028.jpg",
+  "valley_crowns": 90,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r003_c010.jpg",
+  "valley_crowns": 90,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r006_c023.jpg",
+  "valley_crowns": 90,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r011_c027.jpg",
+  "valley_crowns": 90,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r014_c019.jpg",
+  "valley_crowns": 90,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r015_c000.jpg",
+  "valley_crowns": 90,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r018_c017.jpg",
+  "valley_crowns": 90,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r025_c015.jpg",
+  "valley_crowns": 90,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r002_c020.jpg",
+  "valley_crowns": 89,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r012_c033.jpg",
+  "valley_crowns": 89,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r027_c024.jpg",
+  "valley_crowns": 89,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r029_c005.jpg",
+  "valley_crowns": 89,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r029_c032.jpg",
+  "valley_crowns": 89,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r032_c004.jpg",
+  "valley_crowns": 89,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r001_c029.jpg",
+  "valley_crowns": 88,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r012_c025.jpg",
+  "valley_crowns": 88,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r014_c035.jpg",
+  "valley_crowns": 88,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r017_c017.jpg",
+  "valley_crowns": 88,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r020_c026.jpg",
+  "valley_crowns": 88,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r021_c018.jpg",
+  "valley_crowns": 88,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r027_c014.jpg",
+  "valley_crowns": 88,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r004_c000.jpg",
+  "valley_crowns": 87,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r005_c013.jpg",
+  "valley_crowns": 87,
+  "role": "candidate",
+  "osm_dam": true
+ },
+ {
+  "file": "tiles/r005_c027.jpg",
+  "valley_crowns": 87,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r009_c034.jpg",
+  "valley_crowns": 87,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r018_c012.jpg",
+  "valley_crowns": 87,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r006_c022.jpg",
+  "valley_crowns": 86,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r013_c014.jpg",
+  "valley_crowns": 86,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r019_c014.jpg",
+  "valley_crowns": 86,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r019_c035.jpg",
+  "valley_crowns": 86,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r021_c029.jpg",
+  "valley_crowns": 86,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r030_c023.jpg",
+  "valley_crowns": 86,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r003_c021.jpg",
+  "valley_crowns": 85,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r011_c028.jpg",
+  "valley_crowns": 85,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r005_c024.jpg",
+  "valley_crowns": 84,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r020_c018.jpg",
+  "valley_crowns": 84,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r033_c035.jpg",
+  "valley_crowns": 84,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r034_c003.jpg",
+  "valley_crowns": 84,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r005_c003.jpg",
+  "valley_crowns": 83,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r028_c016.jpg",
+  "valley_crowns": 83,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r031_c004.jpg",
+  "valley_crowns": 83,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r033_c002.jpg",
+  "valley_crowns": 83,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r009_c016.jpg",
+  "valley_crowns": 82,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r017_c030.jpg",
+  "valley_crowns": 82,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r020_c002.jpg",
+  "valley_crowns": 82,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r032_c010.jpg",
+  "valley_crowns": 82,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r018_c028.jpg",
+  "valley_crowns": 81,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r021_c001.jpg",
+  "valley_crowns": 81,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r028_c004.jpg",
+  "valley_crowns": 81,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r010_c026.jpg",
+  "valley_crowns": 80,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r011_c029.jpg",
+  "valley_crowns": 80,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r022_c007.jpg",
+  "valley_crowns": 80,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r032_c003.jpg",
+  "valley_crowns": 80,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r010_c034.jpg",
+  "valley_crowns": 79,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r022_c001.jpg",
+  "valley_crowns": 79,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r027_c029.jpg",
+  "valley_crowns": 79,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r028_c034.jpg",
+  "valley_crowns": 79,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r030_c007.jpg",
+  "valley_crowns": 79,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r031_c034.jpg",
+  "valley_crowns": 79,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r033_c020.jpg",
+  "valley_crowns": 79,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r003_c023.jpg",
+  "valley_crowns": 78,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r027_c025.jpg",
+  "valley_crowns": 78,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r006_c031.jpg",
+  "valley_crowns": 77,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r015_c019.jpg",
+  "valley_crowns": 77,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r024_c035.jpg",
+  "valley_crowns": 77,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r025_c028.jpg",
+  "valley_crowns": 77,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r027_c033.jpg",
+  "valley_crowns": 77,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r001_c020.jpg",
+  "valley_crowns": 76,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r005_c014.jpg",
+  "valley_crowns": 76,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r015_c034.jpg",
+  "valley_crowns": 76,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r019_c010.jpg",
+  "valley_crowns": 76,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r022_c016.jpg",
+  "valley_crowns": 76,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r032_c002.jpg",
+  "valley_crowns": 76,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r034_c005.jpg",
+  "valley_crowns": 76,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r005_c022.jpg",
+  "valley_crowns": 75,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r010_c002.jpg",
+  "valley_crowns": 75,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r014_c023.jpg",
+  "valley_crowns": 75,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r015_c009.jpg",
+  "valley_crowns": 75,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r016_c017.jpg",
+  "valley_crowns": 75,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r019_c017.jpg",
+  "valley_crowns": 75,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r024_c007.jpg",
+  "valley_crowns": 75,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r025_c010.jpg",
+  "valley_crowns": 75,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r025_c022.jpg",
+  "valley_crowns": 75,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r032_c033.jpg",
+  "valley_crowns": 75,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r006_c002.jpg",
+  "valley_crowns": 74,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r009_c024.jpg",
+  "valley_crowns": 74,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r015_c020.jpg",
+  "valley_crowns": 74,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r020_c020.jpg",
+  "valley_crowns": 74,
+  "role": "candidate",
+  "osm_dam": true
+ },
+ {
+  "file": "tiles/r023_c003.jpg",
+  "valley_crowns": 74,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r001_c015.jpg",
+  "valley_crowns": 73,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r008_c004.jpg",
+  "valley_crowns": 73,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r016_c003.jpg",
+  "valley_crowns": 73,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r025_c017.jpg",
+  "valley_crowns": 73,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r027_c028.jpg",
+  "valley_crowns": 73,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r028_c002.jpg",
+  "valley_crowns": 73,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r033_c011.jpg",
+  "valley_crowns": 73,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r020_c025.jpg",
+  "valley_crowns": 72,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r021_c016.jpg",
+  "valley_crowns": 72,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r022_c025.jpg",
+  "valley_crowns": 72,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r025_c029.jpg",
+  "valley_crowns": 72,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r026_c008.jpg",
+  "valley_crowns": 72,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r031_c033.jpg",
+  "valley_crowns": 72,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r002_c035.jpg",
+  "valley_crowns": 71,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r003_c035.jpg",
+  "valley_crowns": 71,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r013_c021.jpg",
+  "valley_crowns": 71,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r026_c006.jpg",
+  "valley_crowns": 71,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r026_c021.jpg",
+  "valley_crowns": 71,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r001_c009.jpg",
+  "valley_crowns": 70,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r006_c018.jpg",
+  "valley_crowns": 70,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r020_c027.jpg",
+  "valley_crowns": 70,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r022_c029.jpg",
+  "valley_crowns": 70,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r026_c010.jpg",
+  "valley_crowns": 70,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r030_c013.jpg",
+  "valley_crowns": 70,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r011_c021.jpg",
+  "valley_crowns": 69,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r017_c023.jpg",
+  "valley_crowns": 69,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r020_c009.jpg",
+  "valley_crowns": 69,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r028_c029.jpg",
+  "valley_crowns": 69,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r000_c033.jpg",
+  "valley_crowns": 68,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r006_c003.jpg",
+  "valley_crowns": 68,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r018_c027.jpg",
+  "valley_crowns": 68,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r019_c012.jpg",
+  "valley_crowns": 68,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r002_c027.jpg",
+  "valley_crowns": 67,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r012_c011.jpg",
+  "valley_crowns": 67,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r024_c029.jpg",
+  "valley_crowns": 67,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r002_c016.jpg",
+  "valley_crowns": 66,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r012_c015.jpg",
+  "valley_crowns": 66,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r026_c003.jpg",
+  "valley_crowns": 66,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r028_c035.jpg",
+  "valley_crowns": 66,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r034_c019.jpg",
+  "valley_crowns": 66,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r008_c021.jpg",
+  "valley_crowns": 65,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r015_c014.jpg",
+  "valley_crowns": 65,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r018_c021.jpg",
+  "valley_crowns": 65,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r026_c032.jpg",
+  "valley_crowns": 65,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r004_c019.jpg",
+  "valley_crowns": 64,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r005_c007.jpg",
+  "valley_crowns": 64,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r016_c013.jpg",
+  "valley_crowns": 64,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r018_c007.jpg",
+  "valley_crowns": 64,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r027_c008.jpg",
+  "valley_crowns": 64,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r027_c031.jpg",
+  "valley_crowns": 64,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r002_c034.jpg",
+  "valley_crowns": 63,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r012_c021.jpg",
+  "valley_crowns": 63,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r015_c033.jpg",
+  "valley_crowns": 63,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r018_c003.jpg",
+  "valley_crowns": 63,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r020_c021.jpg",
+  "valley_crowns": 63,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r025_c025.jpg",
+  "valley_crowns": 63,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r001_c027.jpg",
+  "valley_crowns": 62,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r012_c028.jpg",
+  "valley_crowns": 62,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r023_c029.jpg",
+  "valley_crowns": 62,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r025_c003.jpg",
+  "valley_crowns": 62,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r032_c025.jpg",
+  "valley_crowns": 62,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r032_c034.jpg",
+  "valley_crowns": 62,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r001_c024.jpg",
+  "valley_crowns": 61,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r003_c006.jpg",
+  "valley_crowns": 61,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r007_c031.jpg",
+  "valley_crowns": 61,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r022_c035.jpg",
+  "valley_crowns": 61,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r025_c005.jpg",
+  "valley_crowns": 61,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r033_c033.jpg",
+  "valley_crowns": 61,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r007_c014.jpg",
+  "valley_crowns": 60,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r010_c033.jpg",
+  "valley_crowns": 60,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r011_c001.jpg",
+  "valley_crowns": 60,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r011_c025.jpg",
+  "valley_crowns": 60,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r013_c013.jpg",
+  "valley_crowns": 60,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r018_c008.jpg",
+  "valley_crowns": 60,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r019_c002.jpg",
+  "valley_crowns": 60,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r020_c029.jpg",
+  "valley_crowns": 60,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r024_c032.jpg",
+  "valley_crowns": 60,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r031_c002.jpg",
+  "valley_crowns": 60,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r000_c012.jpg",
+  "valley_crowns": 59,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r004_c011.jpg",
+  "valley_crowns": 59,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r014_c013.jpg",
+  "valley_crowns": 59,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r018_c026.jpg",
+  "valley_crowns": 59,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r021_c025.jpg",
+  "valley_crowns": 59,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r022_c027.jpg",
+  "valley_crowns": 59,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r028_c011.jpg",
+  "valley_crowns": 59,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r001_c002.jpg",
+  "valley_crowns": 58,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r004_c004.jpg",
+  "valley_crowns": 58,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r009_c018.jpg",
+  "valley_crowns": 58,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r011_c017.jpg",
+  "valley_crowns": 58,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r015_c018.jpg",
+  "valley_crowns": 58,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r024_c004.jpg",
+  "valley_crowns": 58,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r024_c027.jpg",
+  "valley_crowns": 58,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r032_c001.jpg",
+  "valley_crowns": 58,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r007_c028.jpg",
+  "valley_crowns": 57,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r008_c016.jpg",
+  "valley_crowns": 57,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r013_c005.jpg",
+  "valley_crowns": 57,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r020_c031.jpg",
+  "valley_crowns": 57,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r033_c003.jpg",
+  "valley_crowns": 57,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r000_c029.jpg",
+  "valley_crowns": 56,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r001_c025.jpg",
+  "valley_crowns": 56,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r006_c012.jpg",
+  "valley_crowns": 56,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r009_c030.jpg",
+  "valley_crowns": 56,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r016_c002.jpg",
+  "valley_crowns": 56,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r024_c024.jpg",
+  "valley_crowns": 56,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r026_c025.jpg",
+  "valley_crowns": 56,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r030_c014.jpg",
+  "valley_crowns": 56,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r034_c004.jpg",
+  "valley_crowns": 56,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r001_c006.jpg",
+  "valley_crowns": 55,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r002_c001.jpg",
+  "valley_crowns": 55,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r012_c012.jpg",
+  "valley_crowns": 55,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r019_c033.jpg",
+  "valley_crowns": 55,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r020_c011.jpg",
+  "valley_crowns": 55,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r002_c022.jpg",
+  "valley_crowns": 54,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r008_c035.jpg",
+  "valley_crowns": 54,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r010_c031.jpg",
+  "valley_crowns": 54,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r021_c031.jpg",
+  "valley_crowns": 54,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r024_c021.jpg",
+  "valley_crowns": 54,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r032_c027.jpg",
+  "valley_crowns": 54,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r009_c031.jpg",
+  "valley_crowns": 53,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r014_c004.jpg",
+  "valley_crowns": 53,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r020_c023.jpg",
+  "valley_crowns": 53,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r020_c033.jpg",
+  "valley_crowns": 53,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r033_c031.jpg",
+  "valley_crowns": 53,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r002_c007.jpg",
+  "valley_crowns": 52,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r016_c008.jpg",
+  "valley_crowns": 52,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r017_c004.jpg",
+  "valley_crowns": 52,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r017_c024.jpg",
+  "valley_crowns": 52,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r024_c015.jpg",
+  "valley_crowns": 52,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r026_c007.jpg",
+  "valley_crowns": 52,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r002_c005.jpg",
+  "valley_crowns": 51,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r016_c009.jpg",
+  "valley_crowns": 51,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r017_c025.jpg",
+  "valley_crowns": 51,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r021_c017.jpg",
+  "valley_crowns": 51,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r024_c014.jpg",
+  "valley_crowns": 51,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r024_c030.jpg",
+  "valley_crowns": 51,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r027_c018.jpg",
+  "valley_crowns": 51,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r000_c026.jpg",
+  "valley_crowns": 50,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r001_c019.jpg",
+  "valley_crowns": 50,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r014_c006.jpg",
+  "valley_crowns": 50,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r025_c027.jpg",
+  "valley_crowns": 50,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r000_c016.jpg",
+  "valley_crowns": 49,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r008_c033.jpg",
+  "valley_crowns": 49,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r016_c024.jpg",
+  "valley_crowns": 49,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r016_c025.jpg",
+  "valley_crowns": 49,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r017_c019.jpg",
+  "valley_crowns": 49,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r026_c030.jpg",
+  "valley_crowns": 49,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r030_c011.jpg",
+  "valley_crowns": 49,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r002_c011.jpg",
+  "valley_crowns": 48,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r007_c035.jpg",
+  "valley_crowns": 48,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r012_c008.jpg",
+  "valley_crowns": 48,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r012_c035.jpg",
+  "valley_crowns": 48,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r016_c001.jpg",
+  "valley_crowns": 48,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r016_c011.jpg",
+  "valley_crowns": 48,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r019_c034.jpg",
+  "valley_crowns": 48,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r020_c010.jpg",
+  "valley_crowns": 48,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r025_c021.jpg",
+  "valley_crowns": 48,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r002_c029.jpg",
+  "valley_crowns": 47,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r006_c001.jpg",
+  "valley_crowns": 47,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r008_c003.jpg",
+  "valley_crowns": 47,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r017_c018.jpg",
+  "valley_crowns": 47,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r026_c014.jpg",
+  "valley_crowns": 47,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r026_c029.jpg",
+  "valley_crowns": 47,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r028_c031.jpg",
+  "valley_crowns": 47,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r002_c017.jpg",
+  "valley_crowns": 46,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r013_c029.jpg",
+  "valley_crowns": 46,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r020_c016.jpg",
+  "valley_crowns": 46,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r003_c011.jpg",
+  "valley_crowns": 45,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r004_c005.jpg",
+  "valley_crowns": 45,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r008_c019.jpg",
+  "valley_crowns": 45,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r013_c024.jpg",
+  "valley_crowns": 45,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r034_c002.jpg",
+  "valley_crowns": 45,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r034_c030.jpg",
+  "valley_crowns": 45,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r001_c031.jpg",
+  "valley_crowns": 44,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r002_c031.jpg",
+  "valley_crowns": 44,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r003_c022.jpg",
+  "valley_crowns": 44,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r007_c030.jpg",
+  "valley_crowns": 44,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r008_c017.jpg",
+  "valley_crowns": 44,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r011_c033.jpg",
+  "valley_crowns": 44,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r029_c028.jpg",
+  "valley_crowns": 44,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r034_c018.jpg",
+  "valley_crowns": 44,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r000_c027.jpg",
+  "valley_crowns": 43,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r002_c025.jpg",
+  "valley_crowns": 43,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r008_c005.jpg",
+  "valley_crowns": 43,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r013_c000.jpg",
+  "valley_crowns": 43,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r013_c012.jpg",
+  "valley_crowns": 43,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r013_c019.jpg",
+  "valley_crowns": 43,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r014_c028.jpg",
+  "valley_crowns": 43,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r017_c001.jpg",
+  "valley_crowns": 43,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r019_c029.jpg",
+  "valley_crowns": 43,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r024_c017.jpg",
+  "valley_crowns": 43,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r027_c034.jpg",
+  "valley_crowns": 43,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r031_c027.jpg",
+  "valley_crowns": 43,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r001_c016.jpg",
+  "valley_crowns": 42,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r001_c017.jpg",
+  "valley_crowns": 42,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r009_c021.jpg",
+  "valley_crowns": 42,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r010_c035.jpg",
+  "valley_crowns": 42,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r011_c007.jpg",
+  "valley_crowns": 42,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r023_c031.jpg",
+  "valley_crowns": 42,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r024_c019.jpg",
+  "valley_crowns": 42,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r000_c008.jpg",
+  "valley_crowns": 41,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r002_c024.jpg",
+  "valley_crowns": 41,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r005_c026.jpg",
+  "valley_crowns": 41,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r011_c010.jpg",
+  "valley_crowns": 41,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r013_c006.jpg",
+  "valley_crowns": 41,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r019_c019.jpg",
+  "valley_crowns": 41,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r019_c020.jpg",
+  "valley_crowns": 41,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r019_c024.jpg",
+  "valley_crowns": 41,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r029_c014.jpg",
+  "valley_crowns": 41,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r031_c024.jpg",
+  "valley_crowns": 41,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r034_c012.jpg",
+  "valley_crowns": 41,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r034_c013.jpg",
+  "valley_crowns": 41,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r010_c032.jpg",
+  "valley_crowns": 40,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r012_c019.jpg",
+  "valley_crowns": 40,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r018_c032.jpg",
+  "valley_crowns": 40,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r019_c028.jpg",
+  "valley_crowns": 40,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r022_c026.jpg",
+  "valley_crowns": 40,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r027_c010.jpg",
+  "valley_crowns": 40,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r033_c001.jpg",
+  "valley_crowns": 40,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r033_c006.jpg",
+  "valley_crowns": 40,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r034_c006.jpg",
+  "valley_crowns": 40,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r034_c031.jpg",
+  "valley_crowns": 40,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r018_c034.jpg",
+  "valley_crowns": 39,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r029_c001.jpg",
+  "valley_crowns": 39,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r032_c011.jpg",
+  "valley_crowns": 39,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r004_c035.jpg",
+  "valley_crowns": 38,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r005_c004.jpg",
+  "valley_crowns": 38,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r011_c003.jpg",
+  "valley_crowns": 38,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r033_c005.jpg",
+  "valley_crowns": 38,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r004_c031.jpg",
+  "valley_crowns": 37,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r015_c013.jpg",
+  "valley_crowns": 37,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r018_c030.jpg",
+  "valley_crowns": 37,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r021_c034.jpg",
+  "valley_crowns": 37,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r023_c004.jpg",
+  "valley_crowns": 37,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r030_c001.jpg",
+  "valley_crowns": 37,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r030_c018.jpg",
+  "valley_crowns": 37,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r001_c011.jpg",
+  "valley_crowns": 36,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r006_c013.jpg",
+  "valley_crowns": 36,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r008_c020.jpg",
+  "valley_crowns": 36,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r017_c034.jpg",
+  "valley_crowns": 36,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r024_c011.jpg",
+  "valley_crowns": 36,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r029_c027.jpg",
+  "valley_crowns": 36,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r002_c000.jpg",
+  "valley_crowns": 35,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r002_c033.jpg",
+  "valley_crowns": 35,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r011_c034.jpg",
+  "valley_crowns": 35,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r013_c030.jpg",
+  "valley_crowns": 35,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r015_c016.jpg",
+  "valley_crowns": 35,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r027_c016.jpg",
+  "valley_crowns": 35,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r030_c012.jpg",
+  "valley_crowns": 35,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r031_c030.jpg",
+  "valley_crowns": 35,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r033_c027.jpg",
+  "valley_crowns": 35,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r001_c030.jpg",
+  "valley_crowns": 34,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r002_c021.jpg",
+  "valley_crowns": 34,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r006_c004.jpg",
+  "valley_crowns": 34,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r007_c000.jpg",
+  "valley_crowns": 34,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r019_c030.jpg",
+  "valley_crowns": 34,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r020_c006.jpg",
+  "valley_crowns": 34,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r020_c015.jpg",
+  "valley_crowns": 34,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r023_c019.jpg",
+  "valley_crowns": 34,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r032_c006.jpg",
+  "valley_crowns": 34,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r024_c031.jpg",
+  "valley_crowns": 33,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r026_c031.jpg",
+  "valley_crowns": 33,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r031_c029.jpg",
+  "valley_crowns": 33,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r001_c000.jpg",
+  "valley_crowns": 32,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r001_c023.jpg",
+  "valley_crowns": 32,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r002_c028.jpg",
+  "valley_crowns": 32,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r003_c027.jpg",
+  "valley_crowns": 32,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r011_c002.jpg",
+  "valley_crowns": 32,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r012_c014.jpg",
+  "valley_crowns": 32,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r013_c011.jpg",
+  "valley_crowns": 32,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r017_c013.jpg",
+  "valley_crowns": 32,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r019_c023.jpg",
+  "valley_crowns": 32,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r023_c025.jpg",
+  "valley_crowns": 32,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r025_c024.jpg",
+  "valley_crowns": 32,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r027_c017.jpg",
+  "valley_crowns": 32,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r027_c030.jpg",
+  "valley_crowns": 32,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r028_c023.jpg",
+  "valley_crowns": 32,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r029_c033.jpg",
+  "valley_crowns": 32,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r032_c032.jpg",
+  "valley_crowns": 32,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r002_c012.jpg",
+  "valley_crowns": 31,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r008_c014.jpg",
+  "valley_crowns": 31,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r014_c015.jpg",
+  "valley_crowns": 31,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r016_c007.jpg",
+  "valley_crowns": 31,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r018_c013.jpg",
+  "valley_crowns": 31,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r025_c007.jpg",
+  "valley_crowns": 31,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r027_c012.jpg",
+  "valley_crowns": 31,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r028_c026.jpg",
+  "valley_crowns": 31,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r029_c006.jpg",
+  "valley_crowns": 31,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r030_c016.jpg",
+  "valley_crowns": 31,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r033_c009.jpg",
+  "valley_crowns": 31,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r004_c007.jpg",
+  "valley_crowns": 30,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r005_c025.jpg",
+  "valley_crowns": 30,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r006_c021.jpg",
+  "valley_crowns": 30,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r008_c007.jpg",
+  "valley_crowns": 30,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r008_c025.jpg",
+  "valley_crowns": 30,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r008_c034.jpg",
+  "valley_crowns": 30,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r013_c007.jpg",
+  "valley_crowns": 30,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r014_c003.jpg",
+  "valley_crowns": 30,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r017_c005.jpg",
+  "valley_crowns": 30,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r018_c000.jpg",
+  "valley_crowns": 30,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r022_c022.jpg",
+  "valley_crowns": 30,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r028_c015.jpg",
+  "valley_crowns": 30,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r028_c018.jpg",
+  "valley_crowns": 30,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r032_c000.jpg",
+  "valley_crowns": 30,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r034_c014.jpg",
+  "valley_crowns": 30,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r000_c011.jpg",
+  "valley_crowns": 29,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r000_c015.jpg",
+  "valley_crowns": 29,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r001_c021.jpg",
+  "valley_crowns": 29,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r001_c032.jpg",
+  "valley_crowns": 29,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r005_c006.jpg",
+  "valley_crowns": 29,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r011_c000.jpg",
+  "valley_crowns": 29,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r013_c003.jpg",
+  "valley_crowns": 29,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r016_c018.jpg",
+  "valley_crowns": 29,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r016_c030.jpg",
+  "valley_crowns": 29,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r018_c031.jpg",
+  "valley_crowns": 29,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r032_c020.jpg",
+  "valley_crowns": 29,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r002_c015.jpg",
+  "valley_crowns": 28,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r006_c014.jpg",
+  "valley_crowns": 28,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r011_c032.jpg",
+  "valley_crowns": 28,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r013_c028.jpg",
+  "valley_crowns": 28,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r015_c012.jpg",
+  "valley_crowns": 28,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r019_c026.jpg",
+  "valley_crowns": 28,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r020_c032.jpg",
+  "valley_crowns": 28,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r024_c001.jpg",
+  "valley_crowns": 28,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r032_c035.jpg",
+  "valley_crowns": 28,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r000_c030.jpg",
+  "valley_crowns": 27,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r001_c013.jpg",
+  "valley_crowns": 27,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r006_c026.jpg",
+  "valley_crowns": 27,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r016_c026.jpg",
+  "valley_crowns": 27,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r023_c023.jpg",
+  "valley_crowns": 27,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r025_c030.jpg",
+  "valley_crowns": 27,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r030_c008.jpg",
+  "valley_crowns": 27,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r000_c002.jpg",
+  "valley_crowns": 26,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r008_c026.jpg",
+  "valley_crowns": 26,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r012_c024.jpg",
+  "valley_crowns": 26,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r017_c002.jpg",
+  "valley_crowns": 26,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r024_c028.jpg",
+  "valley_crowns": 26,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r029_c016.jpg",
+  "valley_crowns": 26,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r031_c014.jpg",
+  "valley_crowns": 26,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r001_c014.jpg",
+  "valley_crowns": 25,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r006_c035.jpg",
+  "valley_crowns": 25,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r009_c035.jpg",
+  "valley_crowns": 25,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r013_c001.jpg",
+  "valley_crowns": 25,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r018_c029.jpg",
+  "valley_crowns": 25,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r023_c008.jpg",
+  "valley_crowns": 25,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r026_c023.jpg",
+  "valley_crowns": 25,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r000_c032.jpg",
+  "valley_crowns": 24,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r005_c016.jpg",
+  "valley_crowns": 24,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r007_c007.jpg",
+  "valley_crowns": 24,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r011_c024.jpg",
+  "valley_crowns": 24,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r012_c029.jpg",
+  "valley_crowns": 24,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r013_c002.jpg",
+  "valley_crowns": 24,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r027_c021.jpg",
+  "valley_crowns": 24,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r002_c023.jpg",
+  "valley_crowns": 23,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r003_c013.jpg",
+  "valley_crowns": 23,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r005_c019.jpg",
+  "valley_crowns": 23,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r010_c024.jpg",
+  "valley_crowns": 23,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r012_c005.jpg",
+  "valley_crowns": 23,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r015_c035.jpg",
+  "valley_crowns": 23,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r022_c013.jpg",
+  "valley_crowns": 23,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r029_c031.jpg",
+  "valley_crowns": 23,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r033_c000.jpg",
+  "valley_crowns": 23,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r033_c022.jpg",
+  "valley_crowns": 23,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r002_c026.jpg",
+  "valley_crowns": 22,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r004_c009.jpg",
+  "valley_crowns": 22,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r004_c010.jpg",
+  "valley_crowns": 22,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r008_c009.jpg",
+  "valley_crowns": 22,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r010_c019.jpg",
+  "valley_crowns": 22,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r011_c035.jpg",
+  "valley_crowns": 22,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r000_c017.jpg",
+  "valley_crowns": 21,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r003_c015.jpg",
+  "valley_crowns": 21,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r013_c004.jpg",
+  "valley_crowns": 21,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r019_c031.jpg",
+  "valley_crowns": 21,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r023_c000.jpg",
+  "valley_crowns": 21,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r023_c001.jpg",
+  "valley_crowns": 21,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r031_c001.jpg",
+  "valley_crowns": 21,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r031_c007.jpg",
+  "valley_crowns": 21,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r033_c013.jpg",
+  "valley_crowns": 21,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r000_c014.jpg",
+  "valley_crowns": 20,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r001_c008.jpg",
+  "valley_crowns": 20,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r001_c035.jpg",
+  "valley_crowns": 20,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r005_c015.jpg",
+  "valley_crowns": 20,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r011_c012.jpg",
+  "valley_crowns": 20,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r017_c029.jpg",
+  "valley_crowns": 20,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r024_c016.jpg",
+  "valley_crowns": 20,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r003_c033.jpg",
+  "valley_crowns": 19,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r007_c021.jpg",
+  "valley_crowns": 19,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r012_c010.jpg",
+  "valley_crowns": 19,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r015_c010.jpg",
+  "valley_crowns": 19,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r018_c005.jpg",
+  "valley_crowns": 19,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r019_c008.jpg",
+  "valley_crowns": 19,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r020_c005.jpg",
+  "valley_crowns": 19,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r030_c025.jpg",
+  "valley_crowns": 19,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r034_c033.jpg",
+  "valley_crowns": 19,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r005_c005.jpg",
+  "valley_crowns": 18,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r008_c018.jpg",
+  "valley_crowns": 18,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r016_c029.jpg",
+  "valley_crowns": 18,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r018_c004.jpg",
+  "valley_crowns": 18,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r019_c006.jpg",
+  "valley_crowns": 18,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r021_c026.jpg",
+  "valley_crowns": 18,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r028_c003.jpg",
+  "valley_crowns": 18,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r030_c034.jpg",
+  "valley_crowns": 18,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r032_c031.jpg",
+  "valley_crowns": 18,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r034_c027.jpg",
+  "valley_crowns": 18,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r001_c018.jpg",
+  "valley_crowns": 17,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r002_c030.jpg",
+  "valley_crowns": 17,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r005_c008.jpg",
+  "valley_crowns": 17,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r006_c030.jpg",
+  "valley_crowns": 17,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r012_c006.jpg",
+  "valley_crowns": 17,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r016_c021.jpg",
+  "valley_crowns": 17,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r016_c035.jpg",
+  "valley_crowns": 17,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r020_c004.jpg",
+  "valley_crowns": 17,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r023_c028.jpg",
+  "valley_crowns": 17,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r025_c020.jpg",
+  "valley_crowns": 17,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r026_c022.jpg",
+  "valley_crowns": 17,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r027_c035.jpg",
+  "valley_crowns": 17,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r029_c011.jpg",
+  "valley_crowns": 17,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r030_c029.jpg",
+  "valley_crowns": 17,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r031_c000.jpg",
+  "valley_crowns": 17,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r031_c012.jpg",
+  "valley_crowns": 17,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r033_c034.jpg",
+  "valley_crowns": 17,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r000_c031.jpg",
+  "valley_crowns": 16,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r002_c010.jpg",
+  "valley_crowns": 16,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r004_c034.jpg",
+  "valley_crowns": 16,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r005_c018.jpg",
+  "valley_crowns": 16,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r006_c034.jpg",
+  "valley_crowns": 16,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r017_c007.jpg",
+  "valley_crowns": 16,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r022_c023.jpg",
+  "valley_crowns": 16,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r025_c001.jpg",
+  "valley_crowns": 16,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r028_c030.jpg",
+  "valley_crowns": 16,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r029_c022.jpg",
+  "valley_crowns": 16,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r029_c026.jpg",
+  "valley_crowns": 16,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r033_c021.jpg",
+  "valley_crowns": 16,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r011_c006.jpg",
+  "valley_crowns": 15,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r016_c028.jpg",
+  "valley_crowns": 15,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r025_c009.jpg",
+  "valley_crowns": 15,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r032_c014.jpg",
+  "valley_crowns": 15,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r032_c019.jpg",
+  "valley_crowns": 15,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r034_c023.jpg",
+  "valley_crowns": 15,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r004_c018.jpg",
+  "valley_crowns": 14,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r004_c030.jpg",
+  "valley_crowns": 14,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r007_c025.jpg",
+  "valley_crowns": 14,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r021_c024.jpg",
+  "valley_crowns": 14,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r021_c032.jpg",
+  "valley_crowns": 14,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r030_c027.jpg",
+  "valley_crowns": 14,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r031_c013.jpg",
+  "valley_crowns": 14,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r003_c016.jpg",
+  "valley_crowns": 13,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r007_c029.jpg",
+  "valley_crowns": 13,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r022_c014.jpg",
+  "valley_crowns": 13,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r028_c027.jpg",
+  "valley_crowns": 13,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r031_c019.jpg",
+  "valley_crowns": 13,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r033_c012.jpg",
+  "valley_crowns": 13,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r000_c010.jpg",
+  "valley_crowns": 12,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r000_c034.jpg",
+  "valley_crowns": 12,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r018_c020.jpg",
+  "valley_crowns": 12,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r019_c001.jpg",
+  "valley_crowns": 12,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r019_c015.jpg",
+  "valley_crowns": 12,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r019_c025.jpg",
+  "valley_crowns": 12,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r022_c003.jpg",
+  "valley_crowns": 12,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r026_c024.jpg",
+  "valley_crowns": 12,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r030_c035.jpg",
+  "valley_crowns": 12,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r033_c030.jpg",
+  "valley_crowns": 12,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r007_c008.jpg",
+  "valley_crowns": 11,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r007_c024.jpg",
+  "valley_crowns": 11,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r012_c030.jpg",
+  "valley_crowns": 11,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r013_c008.jpg",
+  "valley_crowns": 11,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r016_c010.jpg",
+  "valley_crowns": 11,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r017_c008.jpg",
+  "valley_crowns": 11,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r022_c030.jpg",
+  "valley_crowns": 11,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r023_c005.jpg",
+  "valley_crowns": 11,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r025_c014.jpg",
+  "valley_crowns": 11,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r026_c013.jpg",
+  "valley_crowns": 11,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r029_c035.jpg",
+  "valley_crowns": 11,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r030_c030.jpg",
+  "valley_crowns": 11,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r031_c026.jpg",
+  "valley_crowns": 11,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r034_c034.jpg",
+  "valley_crowns": 11,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r000_c020.jpg",
+  "valley_crowns": 10,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r000_c035.jpg",
+  "valley_crowns": 10,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r003_c032.jpg",
+  "valley_crowns": 10,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r007_c026.jpg",
+  "valley_crowns": 10,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r012_c017.jpg",
+  "valley_crowns": 10,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r017_c026.jpg",
+  "valley_crowns": 10,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r020_c001.jpg",
+  "valley_crowns": 10,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r024_c020.jpg",
+  "valley_crowns": 10,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r024_c023.jpg",
+  "valley_crowns": 10,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r030_c000.jpg",
+  "valley_crowns": 10,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r030_c022.jpg",
+  "valley_crowns": 10,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r030_c026.jpg",
+  "valley_crowns": 10,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r030_c031.jpg",
+  "valley_crowns": 10,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r002_c006.jpg",
+  "valley_crowns": 9,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r007_c020.jpg",
+  "valley_crowns": 9,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r016_c006.jpg",
+  "valley_crowns": 9,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r017_c010.jpg",
+  "valley_crowns": 9,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r019_c000.jpg",
+  "valley_crowns": 9,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r021_c011.jpg",
+  "valley_crowns": 9,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r027_c023.jpg",
+  "valley_crowns": 9,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r031_c009.jpg",
+  "valley_crowns": 9,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r032_c023.jpg",
+  "valley_crowns": 9,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r033_c032.jpg",
+  "valley_crowns": 9,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r034_c024.jpg",
+  "valley_crowns": 9,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r001_c022.jpg",
+  "valley_crowns": 8,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r003_c008.jpg",
+  "valley_crowns": 8,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r005_c032.jpg",
+  "valley_crowns": 8,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r006_c010.jpg",
+  "valley_crowns": 8,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r007_c009.jpg",
+  "valley_crowns": 8,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r008_c002.jpg",
+  "valley_crowns": 8,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r009_c032.jpg",
+  "valley_crowns": 8,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r011_c030.jpg",
+  "valley_crowns": 8,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r013_c015.jpg",
+  "valley_crowns": 8,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r019_c016.jpg",
+  "valley_crowns": 8,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r020_c013.jpg",
+  "valley_crowns": 8,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r020_c017.jpg",
+  "valley_crowns": 8,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r021_c015.jpg",
+  "valley_crowns": 8,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r022_c008.jpg",
+  "valley_crowns": 8,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r025_c023.jpg",
+  "valley_crowns": 8,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r027_c011.jpg",
+  "valley_crowns": 8,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r029_c008.jpg",
+  "valley_crowns": 8,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r029_c018.jpg",
+  "valley_crowns": 8,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r032_c029.jpg",
+  "valley_crowns": 8,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r001_c001.jpg",
+  "valley_crowns": 7,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r003_c017.jpg",
+  "valley_crowns": 7,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r003_c034.jpg",
+  "valley_crowns": 7,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r006_c025.jpg",
+  "valley_crowns": 7,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r006_c028.jpg",
+  "valley_crowns": 7,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r008_c024.jpg",
+  "valley_crowns": 7,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r014_c007.jpg",
+  "valley_crowns": 7,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r023_c021.jpg",
+  "valley_crowns": 7,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r029_c009.jpg",
+  "valley_crowns": 7,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r034_c029.jpg",
+  "valley_crowns": 7,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r000_c025.jpg",
+  "valley_crowns": 6,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r005_c012.jpg",
+  "valley_crowns": 6,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r007_c001.jpg",
+  "valley_crowns": 6,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r007_c002.jpg",
+  "valley_crowns": 6,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r012_c016.jpg",
+  "valley_crowns": 6,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r016_c004.jpg",
+  "valley_crowns": 6,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r017_c006.jpg",
+  "valley_crowns": 6,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r018_c001.jpg",
+  "valley_crowns": 6,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r019_c032.jpg",
+  "valley_crowns": 6,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r020_c022.jpg",
+  "valley_crowns": 6,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r022_c004.jpg",
+  "valley_crowns": 6,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r022_c010.jpg",
+  "valley_crowns": 6,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r027_c000.jpg",
+  "valley_crowns": 6,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r029_c007.jpg",
+  "valley_crowns": 6,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r029_c024.jpg",
+  "valley_crowns": 6,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r031_c011.jpg",
+  "valley_crowns": 6,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r031_c032.jpg",
+  "valley_crowns": 6,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r032_c028.jpg",
+  "valley_crowns": 6,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r000_c018.jpg",
+  "valley_crowns": 5,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r001_c033.jpg",
+  "valley_crowns": 5,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r003_c014.jpg",
+  "valley_crowns": 5,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r008_c001.jpg",
+  "valley_crowns": 5,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r012_c001.jpg",
+  "valley_crowns": 5,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r012_c004.jpg",
+  "valley_crowns": 5,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r017_c016.jpg",
+  "valley_crowns": 5,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r022_c031.jpg",
+  "valley_crowns": 5,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r029_c029.jpg",
+  "valley_crowns": 5,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r030_c032.jpg",
+  "valley_crowns": 5,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r031_c003.jpg",
+  "valley_crowns": 5,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r032_c030.jpg",
+  "valley_crowns": 5,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r034_c022.jpg",
+  "valley_crowns": 5,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r034_c032.jpg",
+  "valley_crowns": 5,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r002_c014.jpg",
+  "valley_crowns": 4,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r003_c028.jpg",
+  "valley_crowns": 4,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r004_c015.jpg",
+  "valley_crowns": 4,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r004_c016.jpg",
+  "valley_crowns": 4,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r006_c005.jpg",
+  "valley_crowns": 4,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r006_c007.jpg",
+  "valley_crowns": 4,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r006_c019.jpg",
+  "valley_crowns": 4,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r013_c010.jpg",
+  "valley_crowns": 4,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r014_c014.jpg",
+  "valley_crowns": 4,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r017_c000.jpg",
+  "valley_crowns": 4,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r021_c000.jpg",
+  "valley_crowns": 4,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r024_c010.jpg",
+  "valley_crowns": 4,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r025_c031.jpg",
+  "valley_crowns": 4,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r034_c026.jpg",
+  "valley_crowns": 4,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r000_c009.jpg",
+  "valley_crowns": 3,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r003_c024.jpg",
+  "valley_crowns": 3,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r007_c033.jpg",
+  "valley_crowns": 3,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r012_c003.jpg",
+  "valley_crowns": 3,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r016_c000.jpg",
+  "valley_crowns": 3,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r017_c009.jpg",
+  "valley_crowns": 3,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r018_c006.jpg",
+  "valley_crowns": 3,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r019_c005.jpg",
+  "valley_crowns": 3,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r019_c027.jpg",
+  "valley_crowns": 3,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r020_c008.jpg",
+  "valley_crowns": 3,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r023_c011.jpg",
+  "valley_crowns": 3,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r025_c008.jpg",
+  "valley_crowns": 3,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r025_c034.jpg",
+  "valley_crowns": 3,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r029_c015.jpg",
+  "valley_crowns": 3,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r029_c025.jpg",
+  "valley_crowns": 3,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r029_c034.jpg",
+  "valley_crowns": 3,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r031_c021.jpg",
+  "valley_crowns": 3,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r033_c014.jpg",
+  "valley_crowns": 3,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r033_c023.jpg",
+  "valley_crowns": 3,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r033_c029.jpg",
+  "valley_crowns": 3,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r034_c025.jpg",
+  "valley_crowns": 3,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r004_c014.jpg",
+  "valley_crowns": 2,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r005_c010.jpg",
+  "valley_crowns": 2,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r005_c011.jpg",
+  "valley_crowns": 2,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r006_c009.jpg",
+  "valley_crowns": 2,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r006_c029.jpg",
+  "valley_crowns": 2,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r007_c005.jpg",
+  "valley_crowns": 2,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r010_c025.jpg",
+  "valley_crowns": 2,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r014_c027.jpg",
+  "valley_crowns": 2,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r018_c002.jpg",
+  "valley_crowns": 2,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r020_c000.jpg",
+  "valley_crowns": 2,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r021_c005.jpg",
+  "valley_crowns": 2,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r023_c024.jpg",
+  "valley_crowns": 2,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r030_c009.jpg",
+  "valley_crowns": 2,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r031_c028.jpg",
+  "valley_crowns": 2,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r034_c035.jpg",
+  "valley_crowns": 2,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r000_c001.jpg",
+  "valley_crowns": 1,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r003_c007.jpg",
+  "valley_crowns": 1,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r004_c008.jpg",
+  "valley_crowns": 1,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r004_c017.jpg",
+  "valley_crowns": 1,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r004_c032.jpg",
+  "valley_crowns": 1,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r005_c009.jpg",
+  "valley_crowns": 1,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r008_c000.jpg",
+  "valley_crowns": 1,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r012_c000.jpg",
+  "valley_crowns": 1,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r012_c002.jpg",
+  "valley_crowns": 1,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r012_c013.jpg",
+  "valley_crowns": 1,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r015_c011.jpg",
+  "valley_crowns": 1,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r018_c009.jpg",
+  "valley_crowns": 1,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r019_c003.jpg",
+  "valley_crowns": 1,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r019_c004.jpg",
+  "valley_crowns": 1,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r020_c012.jpg",
+  "valley_crowns": 1,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r021_c008.jpg",
+  "valley_crowns": 1,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r022_c024.jpg",
+  "valley_crowns": 1,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r024_c034.jpg",
+  "valley_crowns": 1,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r027_c027.jpg",
+  "valley_crowns": 1,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r032_c008.jpg",
+  "valley_crowns": 1,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r033_c025.jpg",
+  "valley_crowns": 1,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r001_c034.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r002_c013.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r004_c028.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r004_c029.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r005_c028.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r005_c029.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r005_c030.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r006_c006.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r006_c008.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r007_c003.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r007_c004.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r011_c031.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r012_c007.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r013_c009.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r013_c025.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r014_c024.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r014_c025.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r018_c016.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r018_c019.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r019_c009.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r020_c014.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r020_c019.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r021_c004.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r021_c012.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r021_c013.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r021_c014.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r022_c000.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r022_c005.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r022_c011.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r022_c012.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r022_c021.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r023_c010.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r023_c016.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r023_c020.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r024_c005.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r024_c008.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r024_c009.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r026_c000.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r026_c001.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r026_c002.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r026_c016.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r026_c019.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r026_c020.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r026_c027.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r027_c019.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r027_c020.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r027_c022.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r027_c026.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r028_c017.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r028_c019.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r028_c020.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r028_c021.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r028_c022.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r028_c025.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r029_c010.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r029_c017.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r029_c019.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r029_c020.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r029_c021.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r029_c030.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r030_c010.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r030_c015.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r030_c017.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r030_c019.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r030_c020.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r030_c021.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r030_c024.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r030_c028.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r030_c033.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r031_c008.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r031_c010.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r031_c015.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r031_c016.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r031_c017.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r031_c018.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r031_c020.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r031_c031.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r031_c035.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r032_c007.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r032_c015.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r032_c016.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r032_c017.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r032_c018.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r032_c024.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r032_c026.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r033_c004.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r033_c007.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r033_c008.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r033_c015.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r033_c016.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r033_c017.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r033_c018.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r033_c024.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r033_c026.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r033_c028.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r034_c000.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r034_c001.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r034_c007.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r034_c008.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r034_c015.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r034_c016.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r034_c017.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r034_c020.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r034_c021.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ },
+ {
+  "file": "tiles/r034_c028.jpg",
+  "valley_crowns": 0,
+  "role": "candidate",
+  "osm_dam": false
+ }
+]
