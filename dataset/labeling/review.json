@@ -1,0 +1,62 @@
+{
+ "tiles/r000_c006.jpg": {
+  "boxes": [
+   [
+    218,
+    236,
+    252,
+    256,
+    0.5
+   ]
+  ],
+  "note": "second box: dark wall-like line, unverified"
+ },
+ "tiles/r001_c004.jpg": {
+  "boxes": [
+   [
+    120,
+    50,
+    270,
+    100,
+    0.5
+   ]
+  ],
+  "note": "terrace banks beside wadi, no clear wall across wadi"
+ },
+ "tiles/r002_c009.jpg": {
+  "boxes": [
+   [
+    40,
+    190,
+    170,
+    275,
+    0.3
+   ]
+  ],
+  "note": "OSM dam under cloud"
+ },
+ "tiles/r003_c003.jpg": {
+  "boxes": [
+   [
+    150,
+    318,
+    330,
+    348,
+    0.55
+   ]
+  ],
+  "note": "terrace walls stepping down small valley"
+ },
+ "tiles/r004_c012.jpg": {
+  "boxes": [
+   [
+    355,
+    290,
+    430,
+    370,
+    0.4
+   ]
+  ],
+  "note": "OSM dam area, structure not visible at sheet scale"
+ }
+}
