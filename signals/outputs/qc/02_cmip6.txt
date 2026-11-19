@@ -1,0 +1,17 @@
+QC 02_cmip6
+rows: 240
+  pr_mm                            missing=    0  min=0.008  max=46.4
+models x scenarios found: {'ssp245': 5, 'ssp585': 5}
+annual totals (mm):
+period                  future   hist
+model         scenario               
+ACCESS-CM2    ssp245     169.5  181.5
+              ssp585     149.2  181.5
+EC-Earth3     ssp245     148.9  167.8
+              ssp585     118.2  167.8
+IPSL-CM6A-LR  ssp245     106.6  152.4
+              ssp585     101.4  152.4
+MPI-ESM1-2-HR ssp245     121.2  158.1
+              ssp585     131.7  158.1
+MRI-ESM2-0    ssp245     147.6  152.0
+              ssp585     119.9  152.0

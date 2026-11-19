@@ -1,0 +1,11 @@
+QC 08_climate_2050
+rows: 84
+unique jessr_id: 84
+  runoff_p80_2050_m3               missing=    0  min=14.76  max=7532
+  reliability_2050_pct             missing=    0  min=7.939e-07  max=97.56
+  years_out_of_10_2050             missing=    0  min=0  max=10
+  runoff_p80_2050_m3_ssp585        missing=    0  min=12.21  max=6353
+  reliability_2050_pct_ssp585      missing=    0  min=2.423e-12  max=97.71
+  years_out_of_10_2050_ssp585      missing=    0  min=0  max=10
+ssp245: annual rain change ≈ -20.6% (rain-weighted delta), monthly delta 0.64–1.36, models/month 5
+ssp585: annual rain change ≈ -26.3% (rain-weighted delta), monthly delta 0.46–1.20, models/month 5

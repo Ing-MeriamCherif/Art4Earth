@@ -1,0 +1,24 @@
+# Python 3.11
+earthengine-api
+geemap
+geopandas
+shapely
+rasterio
+pyproj
+pysheds
+pandas
+numpy
+scipy
+pymannkendall
+scikit-learn
+shap
+plotly
+matplotlib
+pyyaml
+requests
+pystac-client
+xarray
+netCDF4
+h5py
+cftime
+pytest

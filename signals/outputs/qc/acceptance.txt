@@ -1,0 +1,11 @@
+PASS loads with geopandas
+PASS CRS EPSG:4326
+PASS one row per jessr_id
+PASS all contract columns present
+PASS geometry = Point
+PASS no negative volumes
+PASS runoff_p80_m3 <= runoff_p50_m3
+PASS reliability in [0, 100]
+PASS fitted vs empirical reliability < 15 pts for most jessr
+PASS no null recommended_action
+PASS no empty strings in properties

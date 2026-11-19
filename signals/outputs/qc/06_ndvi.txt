@@ -1,0 +1,24 @@
+QC 06_ndvi
+rows: 84
+unique jessr_id: 84
+  ndvi_valid                       missing=    0  top={'True': 84}
+  ndvi_trend                       missing=    0  min=-0.02305  max=0.01387
+  ndvi_contrast                    missing=    0  min=-0.1026  max=0.2913
+  contrast_trend                   missing=    0  min=-0.02048  max=0.01219
+  condition                        missing=    0  top={'red': 44, 'orange': 23, 'green': 17}
+  early_warning                    missing=    0  top={'False': 84}
+condition distribution: {'red': 44, 'orange': 23, 'green': 17}
+early warnings: 0
+thresholds: {'green_min_contrast': 0.05, 'green_min_trend': -0.005, 'red_max_contrast': 0.02}
+10 examples to tune thresholds:
+jessr_id  ndvi_terrace_last  ndvi_contrast  ndvi_trend  contrast_trend condition
+   J0074             0.4642        0.13250     0.01281         0.00951     green
+   J0001             0.1914        0.00163     0.00002        -0.00176       red
+   J0059             0.2034       -0.05000    -0.00133        -0.00170       red
+   J0023             0.2383        0.03330     0.00384         0.00581    orange
+   J0013             0.2296        0.08070    -0.00293         0.00380     green
+   J0071             0.2935        0.02700     0.00956         0.00417    orange
+   J0011             0.2272        0.01160    -0.00862        -0.00486       red
+   J0019             0.1869       -0.03503    -0.00552        -0.00223       red
+   J0005             0.4184        0.08510     0.01245         0.01219     green
+   J0066             0.2631        0.02420     0.00070        -0.00634    orange

@@ -1,0 +1,2 @@
+QC 03_validate_rain
+Rain validation skipped: gauge file data/raw/pluviometrie.csv not found (agridata.tn returned HTTP 403 to scripted download). Place pluviometrie.csv in signals/data/raw/; raw CHIRPS used.

@@ -1,0 +1,95 @@
+# Mémoire de l'eau: forecasting signals layer. Every tunable number lives here.
+bbox: [10.14, 33.20, 10.25, 33.29]          # lon/lat WGS84 (min_lon, min_lat, max_lon, max_lat)
+bbox_buffer_m: 2000
+crs_metric: 32632
+period: {start: "1991-09-01", end: "2025-08-31"}   # hydrological years Sep-Aug
+hydro_year_start_month: 9
+seed: 42
+
+# Where data comes from. "auto" = Google Earth Engine if `ee` initialises with $EE_PROJECT,
+# otherwise the open-data fallbacks (ClimateSERV CHIRPS, Earth Search S2, NEX-GDDP on AWS S3).
+backend: auto
+
+points:
+  # auto = YOLO detections if `yolo_detections` exists, else `fallback_source`.
+  # yolo | labels | osm_proxy | auto
+  source: auto
+  fallback_source: osm_proxy                 # satellite module still in development (2026-11-19)
+  yolo_detections: ../dataset/detections.geojson
+  labels_dir: ../dataset/labeling/labels
+  tiles_index: ../dataset/highres/tiles_index.geojson
+  tile_size_px: 640
+  osm_dir: ../dataset/osm
+  # OSM proxy points: dams/weirs (barrages) + agricultural land (farmland/orchards) in bbox + buffer
+  osm_proxy_tags:
+    waterway: [dam, weir]
+    landuse: [farmland, orchard]
+  osm_proxy_max_points: 400
+  dedupe_m: 15
+  min_conf: 0.4
+
+dem:
+  local: ../dataset/dem/copdem_glo30_utm.tif   # used only if it covers bbox + buffer
+  cog_url: "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N33_00_E010_00_DEM/Copernicus_DSM_COG_10_N33_00_E010_00_DEM.tif"
+  res_m: 30
+
+catchment: {snap_radius_m: 45, min_area_m2: 1000, max_area_m2: 5000000, fallback_buffer_m: 300}
+
+chirps:
+  scale_m: 5566
+  cell_deg: 0.05                               # CHIRPS grid (fallback backend)
+  climateserv_url: "https://climateserv.servirglobal.net/api"
+  climateserv_datatype: 0                      # 0 = CHIRPS daily (v2.0)
+
+water:
+  p_threshold_mm: 8.0      # assumption, test 5-10
+  runoff_coef: 0.20        # assumption, calibrate from IRA Médenine literature
+  need_m3_default: 1000    # assumption
+  n_boot: 2000
+
+trends: {heavy_mm: [10, 20], alpha: 0.05}
+
+ndvi:
+  years: [2018, 2026]      # inclusive range of years
+  months: [2, 3, 4]
+  terrace_buffer_m: 30
+  ring_inner_m: 30
+  ring_outer_m: 100
+  min_images: 3
+  scl_remove: [0, 1, 3, 8, 9, 10]              # 0/1 = no data / defective, plus spec classes 3, 8, 9, 10
+  min_clear_fraction: 0.5                      # of zone pixels, for an image to count as clear
+  max_scene_cloud: 80
+  stac_url: "https://earth-search.aws.element84.com/v1"
+  min_valid_years: 5
+  condition:
+    green_min_contrast: 0.05
+    green_min_trend: -0.005
+    red_max_contrast: 0.02
+  last_years: 3
+
+gauges:
+  url: "https://catalog.agridata.tn/dataset/082abfac-7a9f-4e27-90c7-1621172737c4/resource/e93a4205-84de-47a5-bcdb-e00520b15e10/download/pluviometrie.csv"
+  file: data/raw/pluviometrie.csv
+  southern: [medenine, beni khedache, matmata, tataouine, gabes, djerba, zarzis]
+  max_missing_month: 0.20
+  bias_ok: [0.85, 1.15]
+
+risk:
+  features: [slope_mean_deg, catchment_area_m2, elevation_m, rain_trend_mm_decade,
+             reliability_pct, dist_village_m, dist_road_m]
+  n_estimators: 300
+  n_folds: 5
+  min_per_class: 20
+  grid_m: 1000
+
+cmip6:
+  models: [ACCESS-CM2, MPI-ESM1-2-HR, MRI-ESM2-0, IPSL-CM6A-LR, EC-Earth3]
+  hist: [1995, 2014]
+  future: [2041, 2060]
+  scenarios: [ssp245, ssp585]
+  main_scenario: ssp245
+  s3_url: "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com"
+  thredds_url: "https://ds.nccs.nasa.gov/thredds/ncss/grid/AMES/NEX/GDDP-CMIP6"
+
+decision:
+  reliability_ok_pct: 50
