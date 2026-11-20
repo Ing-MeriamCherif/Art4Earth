@@ -107,7 +107,7 @@ def sensitivity(cfg, wm, rain, smap, cat, v):
 def climate(cfg, rain, smap, v):
     p = PROCESSED / "cmip6_monthly.csv"
     if not p.exists():
-        add("2050", "CMIP6 checks", None, "", "N/A", "Step 2-cmip6 not run.")
+        add("horizon", "CMIP6 checks", None, "", "N/A", "Step 2-cmip6 not run.")
         return
     cm = pd.read_csv(p)
     h0, h1 = cfg["cmip6"]["hist"]
@@ -118,20 +118,21 @@ def climate(cfg, rain, smap, v):
     hist = cm[cm["period"] == "hist"].groupby(["model", "scenario"])["pr_mm"].sum().groupby("model").first()
     bias = 100 * (hist / obs - 1)
     mab = float(bias.abs().mean())
-    add("2050", "climate models vs observed rain, 1995-2014 (|bias| %)", round(mab, 1), "< 10",
+    add("climate", "climate models vs observed rain, 1995-2014 (|bias| %)", round(mab, 1), "< 10",
         light(mab, v["cmip6_hist_bias_pct"]),
         f"Observed {obs:.0f} mm/yr; models {hist.min():.0f}–{hist.max():.0f} mm/yr. "
         "The delta method uses ratios, so this bias mostly cancels.")
     main = cfg["cmip6"]["main_scenario"]
+    H, per = cfg["horizon"]["year"], cfg["horizon"]["period"]
     ann = cm[cm["scenario"] == main].groupby(["model", "period"])["pr_mm"].sum().unstack()
-    change = ann["future"] / ann["hist"] - 1
+    change = ann[per] / ann["hist"] - 1
     agree = float(max((change < 0).mean(), (change > 0).mean()))
     direction = "drier" if (change < 0).mean() >= 0.5 else "wetter"
-    add("2050", f"models agreeing on direction ({main})", round(agree, 2), "≥ 0.8",
+    add("horizon", f"models agreeing on direction to {H} ({main})", round(agree, 2), "≥ 0.8",
         light(agree, v["cmip6_sign_agreement"], higher_is_better=True),
-        f"{int(round(agree * len(change)))}/{len(change)} models say {direction} "
-        f"(change {100 * change.min():+.0f}% to {100 * change.max():+.0f}%). Future values are projections, "
-        "they cannot be checked against observations.")
+        f"{int(round(agree * len(change)))}/{len(change)} models say {direction} for {cfg['cmip6'][per][0]}-"
+        f"{cfg['cmip6'][per][1]} (change {100 * change.min():+.0f}% to {100 * change.max():+.0f}%). Near-term years are "
+        "dominated by natural variability; projections cannot be checked against observations.")
 
 
 def data_quality(v):
@@ -171,6 +172,28 @@ def condition_stability(cfg, v):
         light(s, v["ndvi_condition_stable"], higher_is_better=True),
         f"{100 * s:.0f}% keep the same green/orange/red. Thresholds are not yet checked against sites "
         "verified by eye, so the colours are indicative.")
+
+
+def visual_check(cfg, v):
+    """Agreement of the NDVI condition with dikes judged by eye on high-res tiles."""
+    p = resolve(v["visual_check"]) if "visual_check" in v else None
+    if p is None or not p.exists():
+        add("condition", "agreement with visual check", None, "≥ 0.7", "N/A", "No visually checked sites.")
+        return
+    k = pd.read_csv(p)
+    sig = pd.read_csv(PROCESSED / "ndvi_signals.csv").set_index("jessr_id")["condition"]
+    real = k[k["eye"].isin(["green", "orange", "red"])]
+    agree = float((real["jessr_id"].map(sig) == real["eye"]).mean())
+    wrong_red = float(((real["jessr_id"].map(sig) == "red") & (real["eye"] != "red")).mean())
+    add("condition", f"colour agrees with visual check ({len(real)} dikes)", round(agree, 2), "≥ 0.7",
+        light(agree, [0.7, 0.5], True),
+        f"{100 * agree:.0f}% match what a person sees on the high-res tiles; {100 * wrong_red:.0f}% of working or "
+        "degrading dikes are still called abandoned. Thresholds tuned on these sites (leave-one-out 57%).")
+    judged = k[k["eye"].isin(["green", "orange", "red", "fp"])]
+    prec = float((judged["eye"] != "fp").mean())
+    add("detection", f"detections that are real dikes, visual check ({len(judged)} boxes)", round(prec, 2), "≥ 0.7",
+        light(prec, [0.7, 0.5], True),
+        f"{(judged['eye'] == 'fp').sum()} of {len(judged)} boxes were houses, walls or tracks.")
 
 
 def gauges(v):
@@ -250,15 +273,6 @@ def outlook_checks(cfg, rain, smap, v):
         return
     cm = pd.read_csv(p)
     main = cfg["cmip6"]["main_scenario"]
-    if "near" in cm["period"].unique():
-        ann = cm[cm["scenario"] == main].groupby(["model", "period"])["pr_mm"].sum().unstack()
-        ch = ann["near"] / ann["hist"] - 1
-        agree = float(max((ch < 0).mean(), (ch > 0).mean()))
-        add("outlook", f"models agreeing on direction 2021-2040 ({main})", round(agree, 2), "≥ 0.8",
-            light(agree, v["cmip6_sign_agreement"], True),
-            f"{int(round(agree * len(ch)))}/{len(ch)} models agree; near-term change "
-            f"{100 * ch.min():+.0f}% to {100 * ch.max():+.0f}%. Near-term years are dominated by natural "
-            "variability, so yearly odds before 2035 are close to today's.")
     # has the projected drying started? observed 2015-2024 vs 1995-2014, against the interpolated models
     d = pd.to_datetime(rain["date"])
     per = lambda a, b: smap["series_id"].map(rain[(d.dt.year >= a) & (d.dt.year <= b)].groupby("series_id")
@@ -295,6 +309,7 @@ def main():
     climate(cfg, rain, smap, v)
     data_quality(v)
     condition_stability(cfg, v)
+    visual_check(cfg, v)
     gauges(v)
     risk(v)
     detection(cfg)

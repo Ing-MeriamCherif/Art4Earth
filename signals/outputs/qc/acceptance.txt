@@ -8,4 +8,6 @@ PASS runoff_p80_m3 <= runoff_p50_m3
 PASS reliability in [0, 100]
 PASS fitted vs empirical reliability < 15 pts for most jessr
 PASS no null recommended_action
+PASS forecast layer: one row per jessr, EPSG:4326
+PASS forecast years out of 10 in [0, 10]
 PASS no empty strings in properties

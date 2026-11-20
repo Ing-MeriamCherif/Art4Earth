@@ -38,10 +38,13 @@ def sen(v: np.ndarray) -> float:
     return float(mk.sens_slope(v).slope)
 
 
-def classify(contrast: float, trend: float, c: dict) -> str | None:
+def classify(contrast: float, trend: float, c: dict, terrace: float = np.nan) -> str | None:
+    """red: not greener than its surroundings AND (if red_max_terrace is set) nearly bare in absolute
+    terms; in olive plains the surroundings are orchard too, so contrast alone calls working terraces red."""
     if not np.isfinite(contrast):
         return None
-    if contrast < c["red_max_contrast"]:
+    bare = True if ("red_max_terrace" not in c or not np.isfinite(terrace)) else terrace < c["red_max_terrace"]
+    if contrast < c["red_max_contrast"] and bare:
         return "red"
     if contrast >= c["green_min_contrast"] and np.isfinite(trend) and trend >= c["green_min_trend"]:
         return "green"
@@ -64,11 +67,13 @@ def signals(ndvi: pd.DataFrame, cfg: dict) -> pd.DataFrame:
             rec["ndvi_trend"] = sen(t.to_numpy())
             rec["ndvi_contrast"] = float(d.dropna().iloc[-n["last_years"]:].mean())
             rec["contrast_trend"] = sen(d.to_numpy())
-            rec["condition"] = classify(rec["ndvi_contrast"], rec["ndvi_trend"], n["condition"])
+            rec["ndvi_terrace_recent"] = float(t.dropna().iloc[-n["last_years"]:].mean())
+            rec["condition"] = classify(rec["ndvi_contrast"], rec["ndvi_trend"], n["condition"],
+                                        rec["ndvi_terrace_recent"])
             rec["early_warning"] = bool(rec["condition"] == "green" and rec["ndvi_trend"] < 0
                                         and rec["contrast_trend"] < 0)
         else:
-            rec.update(ndvi_trend=np.nan, ndvi_contrast=np.nan, contrast_trend=np.nan,
+            rec.update(ndvi_trend=np.nan, ndvi_contrast=np.nan, contrast_trend=np.nan, ndvi_terrace_recent=np.nan,
                        condition=None, early_warning=False)
         rows.append(rec)
     return pd.DataFrame(rows)

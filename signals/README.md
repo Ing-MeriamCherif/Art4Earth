@@ -1,7 +1,7 @@
 # Signals layer: Mémoire de l'eau
 
 For each jessr: water (P50 / P80 runoff, reliability), rainfall trend, vegetation condition,
-abandonment risk, 2050 outlook and a recommended action. Final file:
+abandonment risk, outlook to 2030 and a recommended action. Final file:
 `outputs/jessour_scored.geojson` (EPSG:4326, one Point per jessr; the app reads it).
 
 ```bash
@@ -20,8 +20,8 @@ Fallbacks: `--source labels` (159 hand-reviewed labels) or `--source osm_proxy` 
 
 ## Extra steps
 
-- `12_yearly_outlook.py`: expected odds for every year 2026-2050 (SSP2-4.5 and SSP5-8.5): CMIP6 change
-  interpolated between 1995-2014, 2021-2040 and 2041-2060, applied to the observed rain.
+- `12_yearly_outlook.py`: expected odds for every year 2026-2030 (SSP2-4.5 and SSP5-8.5): CMIP6 change
+  interpolated between 1995-2014 and 2021-2040, applied to the observed rain. No forecast beyond 2030 (config `horizon`).
   Out: `data/processed/outlook_yearly.csv`, `outputs/outlook_zone.csv`, `charts/outlook_zone.*`, `charts/hero_outlook.*`.
 - `11_validation.py`: trust report, green/orange/red per check (backtest on unseen years, uncertainty,
   sensitivity to guessed parameters, climate-model checks, detection precision/recall, catchment overlap).

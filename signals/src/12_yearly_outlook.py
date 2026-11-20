@@ -1,4 +1,4 @@
-"""Step 12: yearly outlook 2026-2050 (expected odds for each coming year).
+"""Step 12: yearly outlook 2026 to the horizon year, 2030 (expected odds for each coming year).
 
 Rain in one given year cannot be predicted years ahead (it depends on a few storms). What can
 be forecast is how the odds shift as the climate changes. For each year Y:
@@ -124,13 +124,66 @@ def main():
     z = z.round(2)
     z.to_csv(OUTPUTS / "outlook_zone.csv", index=False)
     charts(cfg, z, out)
+    # the map layer is assembled in step 14 (export_map + ML + decision + finance)
     main_sc = cfg["cmip6"]["main_scenario"]
     zm = z[z["scenario"] == main_sc].set_index("year")
-    pick = [y for y in (2026, 2027, 2028, 2029, 2030, 2035, 2040, 2045, 2050) if y in zm.index]
+    pick = list(zm.index)
     qc_report("12_yearly_outlook", out, ["year", "runoff_p80_m3", "reliability_pct", "years_out_of_10"],
               [f"{main_sc} zone outlook (median jessr):\n" +
                zm.loc[pick, ["rain_change_pct", "median_years_out_of_10", "share_reliable_pct"]
                       + [c for c in zm.columns if c.startswith("models_")]].to_string()])
+
+
+def trend_word(a: float, b: float, tol: float = 0.5) -> str:
+    """Plain trend between two 'years out of 10' values."""
+    if not (np.isfinite(a) and np.isfinite(b)):
+        return None
+    return "improving" if b - a > tol else "declining" if a - b > tol else "stable"
+
+
+def export_map(cfg, out: pd.DataFrame):
+    """outputs/jessour_forecast.geojson: one Point per jessr with the future signals as columns."""
+    oc = cfg["outlook"]
+    nd = load_module("06_ndvi")
+    pts = gpd.read_file(INTERIM / "jessour_points.geojson")[["jessr_id", "lon", "lat", "confidence", "geometry"]]
+    main = cfg["cmip6"]["main_scenario"]
+    yrs = [y for y in oc["map_years"] if y in set(out["year"])]
+    wide = pts.copy()
+    for sc in sorted(out["scenario"].unique()):
+        o = out[(out["scenario"] == sc) & out["year"].isin(yrs)]
+        suf = "" if sc == main else f"_{sc}"
+        for col, name in (("years_out_of_10", "years_out_of_10"), ("reliability_pct", "reliability_pct"),
+                          ("runoff_p80_m3", "runoff_p80_m3"), ("runoff_p50_m3", "runoff_p50_m3")):
+            if sc != main and col in ("runoff_p50_m3",):
+                continue
+            pv = o.pivot(index="jessr_id", columns="year", values=col)
+            for y in yrs:
+                wide[f"{name}_{y}{suf}"] = wide["jessr_id"].map(pv[y])
+        first, last = yrs[0], yrs[-1]
+        wide[f"water_trend_{first}_{last}{suf}"] = [
+            trend_word(a, b) for a, b in zip(wide[f"years_out_of_10_{first}{suf}"], wide[f"years_out_of_10_{last}{suf}"])]
+    # vegetation condition projected by extending each terrace's own 2018-2026 trend
+    ns = PROCESSED / "ndvi_signals.csv"
+    if ns.exists():
+        sig = pd.read_csv(ns).set_index("jessr_id")
+        wide["condition_2026"] = wide["jessr_id"].map(sig["condition"])
+        for y in oc["condition_years"]:
+            dy = y - oc["ndvi_ref_year"]
+            c = sig["ndvi_contrast"] + sig["contrast_trend"] * dy
+            wide[f"condition_{y}"] = wide["jessr_id"].map(pd.Series(
+                [nd.classify(ci, ti, cfg["ndvi"]["condition"]) for ci, ti in zip(c, sig["ndvi_trend"])],
+                index=sig.index))
+        decision(f"Projected condition {oc['condition_years']} = today's NDVI contrast extended with each "
+                 "terrace's own 2018-2026 contrast trend (linear, 9 years of data): indicative only.")
+    for c in wide.columns:
+        if c.startswith(("runoff_",)):
+            wide[c] = wide[c].round(0)
+        elif c.startswith("reliability_"):
+            wide[c] = wide[c].round(1)
+    wide = wide.astype({c: "Int64" for c in wide.columns if c.startswith("years_out_of_10_")})
+    wide.to_crs("EPSG:4326").to_file(OUTPUTS / "jessour_forecast.geojson", driver="GeoJSON")
+    decision("Future signals per jessr for the map are in outputs/jessour_forecast.geojson (separate file so "
+             "jessour_scored.geojson keeps exactly the contract columns).")
 
 
 def charts(cfg, z: pd.DataFrame, out: pd.DataFrame):

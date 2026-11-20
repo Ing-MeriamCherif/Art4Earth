@@ -5,20 +5,20 @@ unique jessr_id: 2869
   ndvi_trend                       missing=    0  min=-0.02962  max=0.04018
   ndvi_contrast                    missing=    0  min=-0.1203  max=0.2891
   contrast_trend                   missing=    0  min=-0.02042  max=0.02103
-  condition                        missing=    0  top={'red': 1614, 'orange': 654, 'green': 601}
+  condition                        missing=    0  top={'orange': 1828, 'green': 601, 'red': 440}
   early_warning                    missing=    0  top={'False': 2836, 'True': 33}
-condition distribution: {'red': 1614, 'orange': 654, 'green': 601}
+condition distribution: {'orange': 1828, 'green': 601, 'red': 440}
 early warnings: 33
-thresholds: {'green_min_contrast': 0.05, 'green_min_trend': -0.005, 'red_max_contrast': 0.02}
+thresholds: {'green_min_contrast': 0.05, 'green_min_trend': -0.005, 'red_max_contrast': 0.02, 'red_max_terrace': 0.2}
 10 examples to tune thresholds:
 jessr_id  ndvi_terrace_last  ndvi_contrast  ndvi_trend  contrast_trend condition
-   J0444             0.2837        0.00043    -0.01168         0.00163       red
+   J0444             0.2837        0.00043    -0.01168         0.00163    orange
    J2395             0.3193        0.10583     0.00766        -0.00001     green
    J0762             0.3313        0.05963     0.00778         0.00015     green
-   J0652             0.2680        0.01360     0.00747        -0.00016       red
+   J0652             0.2680        0.01360     0.00747        -0.00016    orange
    J2675             0.2582        0.03600     0.00116        -0.00591    orange
    J1398             0.4279        0.07220     0.00817         0.00267     green
    J2767             0.2329       -0.03763     0.00148        -0.00248       red
-   J1685             0.2583        0.00733     0.00542         0.00322       red
-   J0790             0.2524        0.01783    -0.00351         0.00138       red
+   J1685             0.2583        0.00733     0.00542         0.00322    orange
+   J0790             0.2524        0.01783    -0.00351         0.00138    orange
    J2662             0.2519        0.09047    -0.00495         0.00898     green

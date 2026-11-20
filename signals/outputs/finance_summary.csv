@@ -1,0 +1,14 @@
+subset,action,sites,cost_tnd,upkeep_tnd_year,gain_tnd_year_first,npv_tnd,npv_p80_tnd,bcr_median,share_npv_positive_pct
+all detections,alternative,890,13350000,267000,177368,-14231077,-14311497.0,0.11,0.0
+all detections,maintain,568,0,294761,120592,-1716256,-1863453.0,0.47,0.0
+all detections,rebuild,182,265804,79050,166539,593106,450151.0,1.57,100.0
+all detections,repair_now,33,14775,17580,18982,-1960,-33736.0,1.08,84.8
+all detections,restore,1196,973041,578803,677333,-5759,-461171.0,1.0,5.2
+all detections,TOTAL,2869,14603620,1237194,1160814,-15361946,-16219706.0,0.47,9.5
+confidence >= 0.27,alternative,87,1305000,26100,17400,-1390434,-1395092.0,0.11,0.0
+confidence >= 0.27,maintain,35,0,19709,8029,-115189,-124929.0,0.47,0.0
+confidence >= 0.27,rebuild,12,19799,5887,12403,44160,23057.0,1.57,100.0
+confidence >= 0.27,repair_now,3,1229,1464,1494,-1013,-3936.0,1.08,66.7
+confidence >= 0.27,restore,91,82431,49036,57382,-473,-34575.0,1.0,2.2
+confidence >= 0.27,TOTAL,228,1408459,102196,96708,-1462949,-1535475.0,0.47,7.0
+"all, × detection precision 0.59",TOTAL,1693,8616136,729944,684880,-9063548,,,

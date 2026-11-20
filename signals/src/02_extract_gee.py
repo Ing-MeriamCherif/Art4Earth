@@ -630,9 +630,7 @@ def cmip6_gee(cfg) -> pd.DataFrame:
     rows = []
     for model in c["models"]:
         for sc in c["scenarios"]:
-            periods = [("hist", c["hist"], "historical"), ("future", c["future"], sc)]
-            if "near" in c:
-                periods.append(("near", c["near"], sc))
+            periods = [("hist", c["hist"], "historical")] + [(p_, c[p_], sc) for p_ in ("near", "future") if p_ in c]
             for per, (y0, y1), scen in periods:
                 sub = ic.filter(ee.Filter.eq("model", model)).filter(ee.Filter.eq("scenario", scen)) \
                     .filterDate(f"{y0}-01-01", f"{y1 + 1}-01-01")

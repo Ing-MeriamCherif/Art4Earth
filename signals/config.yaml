@@ -46,7 +46,8 @@ chirps:
 
 water:
   p_threshold_mm: 8.0      # assumption, test 5-10
-  runoff_coef: 0.20        # assumption, calibrate from IRA Médenine literature
+  runoff_coef: 0.70        # calibrated: reproduces the Oum Zessar mean annual runoff coefficient 0.18
+                           # (Schiettecatte et al. 2005) on our CHIRPS rain (25 % of rain falls above 8 mm/day)
   need_m3_default: 1000    # assumption
   n_boot: 2000
 
@@ -69,6 +70,7 @@ ndvi:
     green_min_contrast: 0.05
     green_min_trend: -0.005
     red_max_contrast: 0.02
+    red_max_terrace: 0.20      # calibrated on 23 visually checked dikes: red only if the terrace is also bare
   last_years: 3
 
 gauges:
@@ -89,12 +91,15 @@ risk:
 cmip6:
   models: [ACCESS-CM2, MPI-ESM1-2-HR, MRI-ESM2-0, IPSL-CM6A-LR, EC-Earth3]
   hist: [1995, 2014]
-  future: [2041, 2060]
-  near: [2021, 2040]                     # near-term window, anchors the yearly outlook
+  near: [2021, 2040]                     # near-term window (centre 2030.5); the forecast stops at 2030
   scenarios: [ssp245, ssp585]
   main_scenario: ssp245
   s3_url: "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com"
   thredds_url: "https://ds.nccs.nasa.gov/thredds/ncss/grid/AMES/NEX/GDDP-CMIP6"
+
+horizon:
+  year: 2030                             # last forecast year (no forecast beyond)
+  period: near                           # CMIP6 window used for the horizon year
 
 decision:
   reliability_ok_pct: 50
@@ -103,13 +108,17 @@ decision:
   top10_min_conf: auto
 
 outlook:
-  years: [2026, 2050]                    # yearly expected odds, interpolated between window centres
+  years: [2026, 2030]                    # yearly expected odds; the forecast stops at the horizon
   band_every: 4                          # model-spread band computed every N years (zone level)
+  map_years: [2026, 2027, 2028, 2029, 2030]   # columns in jessour_forecast.geojson
+  condition_years: [2030]                # vegetation condition projected by extending the 2018-2026 trend
+  ndvi_ref_year: 2025                    # centre of the last 3 NDVI years used for the contrast
 
 validation:
   backtest_split: "2011-09-01"           # fit before, test after (unseen years)
-  sensitivity_threshold_mm: [5, 8, 10]
-  sensitivity_runoff_coef: [0.1, 0.2, 0.3]
+  sensitivity_threshold_mm: [5, 8, 12]
+  sensitivity_runoff_coef: [0.5, 0.7, 0.9]
+  visual_check: data/calibration/visual_check.csv
   ndvi_threshold_jitter: 0.2             # ±20 % on condition thresholds
   n_boot: 100
   # traffic lights: [green if better than, orange if better than] else red
@@ -126,3 +135,65 @@ validation:
   risk_auc: [0.75, 0.65]                 # higher is better
   overlap_factor: [1.5, 3.0]
   recent_change_err_pts: [10, 20]
+
+# ---------------------------------------------------------------- water need from terrace size
+need:
+  mode: terrace                 # terrace = from dike length; fixed = water.need_m3_default
+  terrace_depth_m: 50           # calibrated: median distance between neighbouring detected dikes (54 m)
+  crop_deficit_mm: 300          # assumption: olive/fig water need not covered by rain falling on the terrace
+
+# ---------------------------------------------------------------- ML vegetation forecast (step 13)
+ndvi_ml:
+  target: contrast              # terrace NDVI - ring NDVI (what defines the condition)
+  season_months: [9, 10, 11, 12, 1, 2, 3, 4]   # rain that feeds the spring NDVI (Sep..Apr)
+  test_years: [2024, 2025, 2026]               # held out: never seen in training
+  forecast_years: [2030]
+  max_iter: 300
+  learning_rate: 0.05
+  max_depth: 6
+
+# ---------------------------------------------------------------- decision priority (step 9)
+priority:
+  weights: {water: 0.30, condition: 0.20, future_degradation: 0.10, downstream: 0.15,
+            access: 0.10, heritage: 0.05, confidence: 0.10}
+  condition_score: {repair_now: 1.0, orange: 0.8, red: 0.5, green: 0.2}
+  downstream_radius_m: 1000
+  heritage_radius_m: 500
+
+# ---------------------------------------------------------------- finance (step 14), TND
+# Cost: Method A "per hectare of terrace" (default) from the WOCAT Jessour record (IRA Médenine / CRDA,
+# data 2008), labour updated to the 2026 SMAG, materials × inflation. Method B "bill of quantities" is used
+# only when every CRDA unit price below is filled in (not null); otherwise Method A.
+# Gain: water used by the trees (min(P50 or P80, need)) -> olives -> oil -> dinars.
+# Override any value here or on the command line: python src/14_finance_layer.py --set finance.oil_price_tnd_kg=15
+finance:
+  horizon_years: 20             # 2027-2046 investment life (yearly forecast to 2030, then 2030 odds held)
+  discount_rate: 0.08
+  method_a:                     # WOCAT 2008, per hectare of terrace
+    establishment: {labour_days: 120, plants_tnd: 800, material_tnd: 1000}       # = 3,000 TD/ha at 10 TD/day
+    maintenance_year: {labour_days: 40, plants_tnd: 200, material_tnd: 300}      # = 900 TD/ha/yr at 10 TD/day
+    wage_tnd_day: 21.336        # SMAG 2026 (Decree 66/2026)
+    inflation_factor: 2.6       # user input: price level 2026 / 2008 for plants and materials (approx. CPI)
+  share_of_establishment: {rebuild: 1.0, restore: 0.5, repair_now: 0.25}   # works per action, share of a new jessr
+  maintain_share_of_maintenance: 1.0
+  method_b:                     # bill of quantities: fill in CRDA unit prices to use it
+    dike_height_m: 2.0
+    dike_top_width_m: 1.0
+    dike_base_width_m: 3.0
+    stone_share: 0.5            # of the dike volume
+    earth_price_tnd_m3: null
+    stone_price_tnd_m3: null
+    labour_days_per_m3: null
+    machinery_hours_per_m3: null
+    machinery_price_tnd_h: null
+    tree_price_tnd: null
+    trees_per_ha: 100
+  cistern_capacity_m3: 50       # "alternative": one majel/fesguia cistern
+  cistern_cost_tnd: 15000
+  cistern_upkeep_share_year: 0.02
+  water_value_tnd_m3: 4.0       # trucked water replaced by a cistern
+  olive_kg_per_m3: 0.7          # olives per m³ of water used by the trees (rainfed olive, arid south)
+  oil_yield_kg_per_kg: 0.20     # oil per kg of olives
+  oil_price_tnd_kg: 12.0        # farm-gate olive oil price, user input
+  productivity: {green: 1.0, orange: 0.5, red: 0.1}   # share of potential yield today, by condition
+  maintain_avoided_loss: 0.2    # share of yield saved by maintaining instead of letting it degrade

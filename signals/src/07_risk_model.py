@@ -23,7 +23,7 @@ PLAIN = {"slope_mean_deg": "catchment slope", "catchment_area_m2": "catchment si
 
 def load_table(cfg) -> pd.DataFrame:
     pts = gpd.read_file(INTERIM / "jessour_points.geojson")
-    cat = gpd.read_file(INTERIM / "catchments.geojson").drop(columns="geometry")
+    cat = gpd.read_file(INTERIM / "catchments.geojson").drop(columns=["geometry", "need_m3"], errors="ignore")
     df = pd.DataFrame(pts.drop(columns="geometry")).merge(cat, on="jessr_id", how="left")
     for f in (INTERIM / "context.csv", PROCESSED / "trends.csv", PROCESSED / "forecast_water.csv",
               PROCESSED / "ndvi_signals.csv"):

@@ -13,6 +13,7 @@ import argparse
 
 import geopandas as gpd
 import numpy as np
+import pandas as pd
 import rasterio
 from rasterio import features
 from rasterio.enums import Resampling
@@ -143,8 +144,20 @@ def main():
     out["catchment_area_m2"] = out.geometry.area.round(0)
     if "d8_area_m2_rejected" not in out:
         out["d8_area_m2_rejected"] = np.nan
+    # water need of the terrace behind the dike (read by the water model as need_m3)
+    nc = cfg.get("need", {"mode": "fixed"})
+    length = out["jessr_id"].map(pts.set_index("jessr_id").get("length_m", pd.Series(dtype=float)))
+    if nc["mode"] == "terrace":
+        out["terrace_area_m2"] = (length * nc["terrace_depth_m"]).round(0)
+        out["need_m3"] = (out["terrace_area_m2"] * nc["crop_deficit_mm"] / 1000).round(0)
+        decision(f"Water need per jessr = dike length × {nc['terrace_depth_m']} m terrace depth × "
+                 f"{nc['crop_deficit_mm']} mm crop deficit (olive/fig need not covered by rain on the terrace); "
+                 f"sites without a length use {cfg['water']['need_m3_default']} m³.")
+    else:
+        out["terrace_area_m2"] = np.nan
+        out["need_m3"] = np.nan
     out = out[["jessr_id", "catchment_method", "catchment_area_m2", "slope_mean_deg",
-               "elevation_m", "snap_acc_cells", "d8_area_m2_rejected", "geometry"]]
+               "elevation_m", "snap_acc_cells", "d8_area_m2_rejected", "terrace_area_m2", "need_m3", "geometry"]]
     out.to_file(INTERIM / "catchments.geojson", driver="GeoJSON")
 
     share_fb = (out["catchment_method"] == "buffer").mean()

@@ -39,6 +39,15 @@ def main():
     share = ((fw["reliability_pct"] - fw["reliability_empirical_pct"]).abs() < 15).mean()
     check("fitted vs empirical reliability < 15 pts for most jessr", share > 0.5, f"({share:.1%})")
     check("no null recommended_action", g["recommended_action"].notna().all())
+    fp = OUTPUTS / "jessour_forecast.geojson"
+    if fp.exists():
+        f = gpd.read_file(fp)
+        yc = [c for c in f.columns if c.startswith("years_out_of_10_")]
+        check("forecast layer: one row per jessr, EPSG:4326", len(f) == len(g) and f.crs.to_epsg() == 4326,
+              f"({len(yc)} years-out-of-10 columns)")
+        check("forecast years out of 10 in [0, 10]", all(f[c].dropna().between(0, 10).all() for c in yc))
+    else:
+        check("forecast layer exists", False, str(fp))
     raw = path.read_text()
     check("no empty strings in properties", '": ""' not in raw)
 

@@ -82,7 +82,9 @@ def from_yolo(cfg) -> gpd.GeoDataFrame:
         if "tile_id" not in g:
             g["tile_id"] = g["tile"].map(lambda t: Path(str(t)).stem) if "tile" in g else None
     g["source"] = "yolo_detection"
-    return g[["tile_id", "confidence", "source", "geometry"]]
+    if "length_m" not in g:
+        g["length_m"] = np.nan
+    return g[["tile_id", "confidence", "source", "length_m", "geometry"]]
 
 
 # ---------------------------------------------------------------- OSM proxy
@@ -217,7 +219,9 @@ def build_points(cfg) -> gpd.GeoDataFrame:
     g = g.sort_values(["lat", "lon"], ascending=[False, True]).reset_index(drop=True)
     g["jessr_id"] = [f"J{i + 1:04d}" for i in range(len(g))]
     g.attrs["n_raw"] = n_raw
-    return g[["jessr_id", "lon", "lat", "confidence", "source", "tile_id", "geometry"]]
+    if "length_m" not in g:
+        g["length_m"] = np.nan
+    return g[["jessr_id", "lon", "lat", "confidence", "source", "tile_id", "length_m", "geometry"]]
 
 
 def main():

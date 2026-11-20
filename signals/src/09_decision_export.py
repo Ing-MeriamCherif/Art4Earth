@@ -12,8 +12,10 @@ import geopandas as gpd
 import numpy as np
 import pandas as pd
 
-from common import (CHARTS, INTERIM, OUTPUTS, PROCESSED, decision, load_config, load_module,
+from common import (CHARTS, INTERIM, OUTPUTS, PROCESSED, QC, decision, load_config, load_module, metric_crs, resolve,
                     RAIN_MAP, expand_rain, load_rain, qc_report, vision_conf)
+
+H = load_config()["horizon"]["year"]      # forecast horizon (last forecast year)
 
 CONTRACT = [
     "jessr_id", "lon", "lat", "confidence", "source", "tile_id",
@@ -25,14 +27,14 @@ CONTRACT = [
     "need_m3", "reliability_pct", "reliability_low_pct", "reliability_high_pct", "years_out_of_10",
     "ndvi_trend", "ndvi_contrast", "contrast_trend", "condition", "early_warning",
     "abandon_risk_pct",
-    "runoff_p80_2050_m3", "reliability_2050_pct", "years_out_of_10_2050",
+    f"runoff_p80_{H}_m3", f"reliability_{H}_pct", f"years_out_of_10_{H}",
     "recommended_action", "action_reason", "pitch_sentence",
     "param_threshold_mm", "param_runoff_coef",
 ]
 INT_COLS = ["catchment_area_m2", "elevation_m", "dist_village_m", "dist_road_m", "runoff_p50_m3",
-            "runoff_p80_m3", "runoff_p80_low_m3", "runoff_p80_high_m3", "need_m3", "runoff_p80_2050_m3"]
+            "runoff_p80_m3", "runoff_p80_low_m3", "runoff_p80_high_m3", "need_m3", f"runoff_p80_{H}_m3"]
 PCT_COLS = ["reliability_pct", "reliability_low_pct", "reliability_high_pct", "abandon_risk_pct",
-            "reliability_2050_pct", "rain_mean_mm", "rain_trend_mm_decade", "slope_mean_deg"]
+            f"reliability_{H}_pct", "rain_mean_mm", "rain_trend_mm_decade", "slope_mean_deg"]
 STATUS = {
     "repair_now": "It is still working but drying: repair now.",
     "maintain": "It is working: keep maintaining it.",
@@ -44,22 +46,95 @@ STATUS = {
 
 def merge_all() -> gpd.GeoDataFrame:
     pts = gpd.read_file(INTERIM / "jessour_points.geojson")
-    cat = gpd.read_file(INTERIM / "catchments.geojson").drop(columns="geometry")
+    cat = gpd.read_file(INTERIM / "catchments.geojson").drop(columns=["geometry", "need_m3"], errors="ignore")
     df = pts.merge(cat, on="jessr_id", how="left")
     for f in (INTERIM / "context.csv", PROCESSED / "trends.csv", PROCESSED / "forecast_water.csv",
-              PROCESSED / "ndvi_signals.csv", PROCESSED / "risk.csv", PROCESSED / "climate_2050.csv"):
+              PROCESSED / "ndvi_signals.csv", PROCESSED / "risk.csv", PROCESSED / "climate_horizon.csv"):
         if f.exists():
             df = df.merge(pd.read_csv(f, dtype={"jessr_id": str}), on="jessr_id", how="left")
     return gpd.GeoDataFrame(df, geometry="geometry", crs=pts.crs)
 
 
+RANK = {"green": 0, "orange": 1, "red": 2}
+
+
+def site_factors(cfg, df: gpd.GeoDataFrame) -> pd.DataFrame:
+    """Downstream benefit (buildings nearby), heritage nearby, ML future degradation."""
+    pc = cfg["priority"]
+    pts = df.to_crs(metric_crs(cfg))[["jessr_id", "geometry"]]
+    osm = resolve(cfg["points"]["osm_dir"])
+    out = pd.DataFrame({"jessr_id": df["jessr_id"]})
+    b = osm / "buildings.geojson"
+    if b.exists():
+        bl = gpd.read_file(b).to_crs(pts.crs)
+        bl["geometry"] = bl.geometry.centroid
+        j = gpd.sjoin(gpd.GeoDataFrame(pts, geometry=pts.buffer(pc["downstream_radius_m"])), bl[["geometry"]],
+                      predicate="contains")
+        out["buildings_1km"] = out["jessr_id"].map(j.groupby("jessr_id").size()).fillna(0).astype(int).values
+    else:
+        out["buildings_1km"] = 0
+    h = osm / "heritage.geojson"
+    if h.exists():
+        hg = gpd.read_file(h).to_crs(pts.crs)
+        dist = pts.geometry.distance(hg.geometry.union_all())
+        out["heritage_near"] = (dist <= pc["heritage_radius_m"]).values
+    else:
+        out["heritage_near"] = False
+    ml = PROCESSED / "ndvi_ml_forecast.csv"
+    met = QC / "ndvi_ml_metrics.json"
+    skill = json.loads(met.read_text()).get("skill_vs_naive_pct", -1) if met.exists() else -1
+    if ml.exists():
+        m = pd.read_csv(ml).set_index("jessr_id")
+        today = m["condition_ml_today"].map(RANK)
+        out["ml_degrades_2030"] = out["jessr_id"].map(m["condition_ml_2030"].map(RANK) > today).fillna(False)
+        out["ml_degrades_horizon"] = out["jessr_id"].map(m[f"condition_ml_{H}"].map(RANK) > today).fillna(False)
+        out[f"condition_ml_{H}"] = out["jessr_id"].map(m[f"condition_ml_{H}"])
+    if not ml.exists() or skill <= 0:
+        decision(f"ML vegetation forecast not used in decisions: its skill vs the naive forecast is {skill}% "
+                 "(it must beat 'each terrace keeps its average' to be used).")
+        out["ml_degrades_2030"] = False
+        out["ml_degrades_horizon"] = False
+    return out
+
+
+def pct_rank(s: pd.Series, higher_better: bool = True) -> pd.Series:
+    r = s.rank(pct=True)
+    return (r if higher_better else 1 - r).fillna(0.5)
+
+
+def priority(cfg, df: pd.DataFrame) -> pd.DataFrame:
+    """0-100 priority score from weighted site factors (weights in config `priority`)."""
+    pc = cfg["priority"]
+    w = pc["weights"]
+    rel = df[f"reliability_{H}_pct"].fillna(df["reliability_pct"])
+    comp = pd.DataFrame(index=df.index)
+    comp["s_water"] = pct_rank(df[f"runoff_p80_{H}_m3"].fillna(df["runoff_p80_m3"]) * rel / 100)
+    cs = pc["condition_score"]
+    comp["s_condition"] = np.where(df["recommended_action"] == "repair_now", cs["repair_now"],
+                                   df["condition"].map(cs).fillna(0.5))
+    comp["s_future_degradation"] = df["ml_degrades_horizon"].astype(float)
+    comp["s_downstream"] = pct_rank(df["buildings_1km"])
+    comp["s_access"] = pct_rank(df["dist_road_m"], higher_better=False)
+    comp["s_heritage"] = df["heritage_near"].astype(float)
+    comp["s_confidence"] = pct_rank(df["confidence"])
+    score = sum(w[k] * comp[f"s_{k}"] for k in w) / sum(w.values())
+    comp["priority_score"] = (100 * score).round(1)
+    # an "alternative" site is not a jessr investment: rank it last
+    comp.loc[df["recommended_action"] == "alternative", "priority_score"] = (
+        comp["priority_score"] * 0.3).round(1)
+    return comp
+
+
 def decide(row: pd.Series, ok: float) -> tuple[str, str]:
-    rel_2050 = row.get("reliability_2050_pct")
-    rel = rel_2050 if pd.notna(rel_2050) else row.get("reliability_pct")
-    when = "by 2050" if pd.notna(rel_2050) else "today"
+    rel_h = row.get(f"reliability_{H}_pct")
+    rel = rel_h if pd.notna(rel_h) else row.get("reliability_pct")
+    when = f"by {H}" if pd.notna(rel_h) else "today"
     rel_txt = f"{rel:.0f}%" if pd.notna(rel) else "unknown"
     cond = row.get("condition")
     cond = cond if isinstance(cond, str) else None
+    if cond == "green" and bool(row.get("ml_degrades_2030")) is True:
+        return "repair_now", (f"Green today, but the ML vegetation forecast sees it degrading by 2030 under the "
+                              f"drier climate; water reliability {when} {rel_txt}.")
     if bool(row.get("early_warning")) is True:
         return "repair_now", (f"Vegetation is still green but falling on the terrace faster than around it; "
                               f"water reliability {when} {rel_txt}.")
@@ -81,8 +156,8 @@ def pitch(row: pd.Series) -> str:
     s = (f"This jessr gives about {n(row['runoff_p50_m3'])} m³ in a normal year, at least "
          f"{n(row['runoff_p80_m3'])} m³ in 8 years out of 10. It meets its need in "
          f"{n(row['years_out_of_10'])} years out of 10.")
-    if pd.notna(row.get("years_out_of_10_2050")):
-        s += f" By 2050 that becomes {n(row['years_out_of_10_2050'])} years out of 10."
+    if pd.notna(row.get(f"years_out_of_10_{H}")):
+        s += f" By {H} that becomes {n(row[f'years_out_of_10_{H}'])} years out of 10."
     return s + " " + STATUS[row["recommended_action"]]
 
 
@@ -97,7 +172,7 @@ def clean(df: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
     for c in ("ndvi_trend", "ndvi_contrast", "contrast_trend", "heavy10_trend_days_decade"):
         df[c] = df[c].astype(float).round(4)
     df["years_out_of_10"] = df["years_out_of_10"].astype("Int64")
-    df["years_out_of_10_2050"] = df["years_out_of_10_2050"].round(0).astype("Int64")
+    df[f"years_out_of_10_{H}"] = df[f"years_out_of_10_{H}"].round(0).astype("Int64")
     for c in ("rain_trend_signif", "early_warning"):
         df[c] = df[c].astype("boolean")
     for c in ("tile_id", "condition", "source", "catchment_method"):
@@ -203,9 +278,9 @@ def hero_charts(cfg, hero: pd.Series) -> list[str]:
         g.update_layout(title=f"{jid}: spring NDVI, terrace vs surroundings", yaxis_title="NDVI")
         save(f, g, "hero_ndvi")
 
-    # 4. reliability today vs 2050
+    # 4. reliability today vs the horizon
     labels, vals = ["today"], [hero["reliability_pct"]]
-    for c, lab in (("reliability_2050_pct", "2050 SSP2-4.5"), ("reliability_2050_pct_ssp585", "2050 SSP5-8.5")):
+    for c, lab in ((f"reliability_{H}_pct", f"{H} SSP2-4.5"), (f"reliability_{H}_pct_ssp585", f"{H} SSP5-8.5")):
         if pd.notna(hero.get(c)):
             labels.append(lab)
             vals.append(hero[c])
@@ -215,7 +290,7 @@ def hero_charts(cfg, hero: pd.Series) -> list[str]:
         ax.text(i, val + 1, f"{val / 10:.0f}/10 yrs", ha="center")
     ax.set(ylim=(0, 105), ylabel="years the need is met (%)", title=f"{jid}: reliability")
     g = go.Figure([go.Bar(x=labels, y=vals, text=[f"{x / 10:.0f}/10" for x in vals])])
-    g.update_layout(title=f"{jid}: reliability today vs 2050", yaxis_title="%", yaxis_range=[0, 100])
+    g.update_layout(title=f"{jid}: reliability today vs {H}", yaxis_title="%", yaxis_range=[0, 100])
     save(f, g, "hero_reliability")
     return made
 
@@ -227,12 +302,22 @@ def main():
     cfg = load_config(args.config)
     ok = cfg["decision"]["reliability_ok_pct"]
     df = merge_all()
-    if "reliability_2050_pct" not in df or df["reliability_2050_pct"].isna().all():
-        decision("2050 reliability missing: recommended_action uses today's reliability_pct.")
+    if f"reliability_{H}_pct" not in df or df[f"reliability_{H}_pct"].isna().all():
+        decision(f"{H} reliability missing: recommended_action uses today's reliability_pct.")
     decision("Jessr with unknown NDVI condition (too few clear images) get 'restore' if reliability ≥ 50 %, "
              "else 'alternative' (the spec rules do not cover them).")
+    df = df.merge(site_factors(cfg, df), on="jessr_id", how="left")
     acts = df.apply(lambda r: decide(r, ok), axis=1, result_type="expand")
     df["recommended_action"], df["action_reason"] = acts[0], acts[1]
+    pr = priority(cfg, df)
+    df = pd.concat([df, pr], axis=1)
+    df["priority_rank"] = df["priority_score"].rank(ascending=False, method="first").astype(int)
+    keep = ["jessr_id", "recommended_action", "action_reason", "priority_score", "priority_rank",
+            "buildings_1km", "heritage_near", "ml_degrades_2030", "ml_degrades_horizon"] + list(pr.columns[:-1])
+    pd.DataFrame(df[[c for c in keep if c in df]]).to_csv(PROCESSED / "decision.csv", index=False)
+    decision(f"Priority score 0-100 = weighted site factors (config `priority`: water {H}, condition, ML "
+             "future degradation, downstream buildings within 1 km, road access, heritage within 500 m, "
+             "detection confidence); 'alternative' sites ×0.3.")
     df["pitch_sentence"] = df.apply(pitch, axis=1)
     raw = df.copy()
     df = clean(df)
@@ -251,12 +336,13 @@ def main():
     if pool.empty:
         pool = raw.copy()
         decision("No restore/repair_now jessr: top10 and hero taken from all jessr.")
-    pool["priority"] = pool["runoff_p80_m3"] * pool["reliability_pct"]
+    pool["priority"] = pool["priority_score"]
     top = pool.sort_values("priority", ascending=False).head(10)
     top[["jessr_id", "lon", "lat", "confidence", "recommended_action", "runoff_p50_m3", "runoff_p80_m3",
-         "reliability_pct", "reliability_2050_pct", "condition", "priority", "pitch_sentence"]].round(
-        {"runoff_p50_m3": 0, "runoff_p80_m3": 0, "reliability_pct": 1, "reliability_2050_pct": 1,
-         "priority": 0}).to_csv(
+         "reliability_pct", f"reliability_{H}_pct", "condition", "priority", "buildings_1km", "dist_road_m",
+         "pitch_sentence"]].round(
+        {"runoff_p50_m3": 0, "runoff_p80_m3": 0, "reliability_pct": 1, f"reliability_{H}_pct": 1,
+         "priority": 1}).to_csv(
         OUTPUTS / "top10.csv", index=False)
     hero = raw.set_index("jessr_id").loc[top.iloc[0]["jessr_id"]].copy()
     hero["jessr_id"] = top.iloc[0]["jessr_id"]
@@ -264,7 +350,7 @@ def main():
     (OUTPUTS / "hero.json").write_text(json.dumps({"jessr_id": hero["jessr_id"],
                                                    "pitch_sentence": hero["pitch_sentence"]}, ensure_ascii=False))
     qc_report("09_decision_export", df, ["recommended_action", "condition", "runoff_p80_m3",
-                                         "reliability_pct", "reliability_2050_pct"],
+                                         "reliability_pct", f"reliability_{H}_pct"],
               ["recommended_action: " + str(df["recommended_action"].value_counts().to_dict()),
                f"hero: {hero['jessr_id']}: {hero['pitch_sentence']}",
                f"charts: {charts}", f"written: {out}"])

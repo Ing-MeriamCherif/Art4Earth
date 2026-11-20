@@ -1,9 +1,9 @@
-"""Step 8: 2050 water signals by the delta method on CMIP6.
+"""Step 8: water signals at the forecast horizon (config `horizon`, 2030) by the delta method on CMIP6.
 
 delta[scenario, month] = median over models of (pr_future / pr_hist).
 Each historical day of rain is multiplied by delta[month], then the water model run()
 is called again. SSP2-4.5 is the main case, SSP5-8.5 the worst case (`_ssp585` suffix).
-Out: data/processed/climate_2050.csv, outputs/qc/cmip6_delta.csv
+Out: data/processed/climate_horizon.csv, outputs/qc/cmip6_delta.csv
 """
 from __future__ import annotations
 
@@ -67,11 +67,12 @@ def main():
     wm = load_module("04_water_model")
     cm = pd.read_csv(PROCESSED / "cmip6_monthly.csv")
     rain, smap = load_rain()
-    d = deltas(cm, "future", month_weights(rain))
+    H, per = cfg["horizon"]["year"], cfg["horizon"]["period"]
+    d = deltas(cm, per, month_weights(rain))
     d.round(4).to_csv(QC / "cmip6_delta.csv", index=False)
-    decision("2050 delta: per-month median over models, rescaled so the annual change equals the median "
-             "model's annual change (a plain month-by-month median gave -20.5 % instead of -11 % for "
-             "SSP2-4.5, because it picks the driest model in each month).")
+    decision(f"{H} delta ({per} window {cfg['cmip6'][per][0]}-{cfg['cmip6'][per][1]}): per-month median over models, "
+             "rescaled so the annual change equals the median model's annual change (a plain month-by-month median "
+             "picks the driest model in each month and overstates the change). No forecast beyond the horizon.")
     cat = pd.DataFrame(gpd.read_file(INTERIM / "catchments.geojson").drop(columns="geometry"))
     out = pd.DataFrame({"jessr_id": sorted(smap["jessr_id"].unique())})
     extra = []
@@ -82,14 +83,14 @@ def main():
             continue
         res = wm.run(apply_delta(rain, dm), cat, cfg, args.n_boot, smap).set_index("jessr_id")
         suf = "" if sc == main_sc else f"_{sc}"
-        out[f"runoff_p80_2050_m3{suf}"] = out["jessr_id"].map(res["runoff_p80_m3"])
-        out[f"reliability_2050_pct{suf}"] = out["jessr_id"].map(res["reliability_pct"])
-        out[f"years_out_of_10_2050{suf}"] = out["jessr_id"].map(res["years_out_of_10"])
+        out[f"runoff_p80_{H}_m3{suf}"] = out["jessr_id"].map(res["runoff_p80_m3"])
+        out[f"reliability_{H}_pct{suf}"] = out["jessr_id"].map(res["reliability_pct"])
+        out[f"years_out_of_10_{H}{suf}"] = out["jessr_id"].map(res["years_out_of_10"])
         ann = (rain.groupby(pd.to_datetime(rain["date"]).dt.month)["rain_mm"].sum() * dm).sum() / \
             rain.groupby(pd.to_datetime(rain["date"]).dt.month)["rain_mm"].sum().sum()
         extra.append(f"{sc}: annual rain change ≈ {100 * (ann - 1):+.1f}% (rain-weighted delta), "
                      f"monthly delta {dm.min():.2f}–{dm.max():.2f}, models/month {d[d.scenario == sc].n_models.min()}")
-    out.round(2).to_csv(PROCESSED / "climate_2050.csv", index=False)
+    out.round(2).to_csv(PROCESSED / "climate_horizon.csv", index=False)
     qc_report("08_climate_2050", out, list(out.columns[1:]), extra)
 
 

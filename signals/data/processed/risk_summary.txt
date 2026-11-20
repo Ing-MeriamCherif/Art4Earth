@@ -1,2 +1,2 @@
-spatial CV ROC-AUC = 0.72 ± 0.02 (5 folds)
-top 3 drivers: catchment slope (lower -> more risk); elevation (lower -> more risk); catchment size (higher -> more risk)
+spatial CV ROC-AUC = 0.84 ± 0.02 (5 folds)
+top 3 drivers: catchment size (lower -> more risk); catchment slope (lower -> more risk); elevation (lower -> more risk)
