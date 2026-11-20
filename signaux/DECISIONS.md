@@ -8,7 +8,7 @@ One line per assumption or fallback taken while building the signals layer. Step
 - CHIRPS from the SERVIR ClimateSERV API (CHIRPS v2.0 daily, 0.05°) because Earth Engine is not authenticated here; same pixels as UCSB-CHG/CHIRPS/DAILY.
 - CHIRPS per catchment = area-weighted mean of the 0.05° cells it overlaps; a catchment inside one cell takes that cell's value (same as sampling the centroid).
 - Daily rain stored once per distinct rain series (rain_daily.csv: series_id,date,rain_mm) with rain_series_map.csv (jessr_id -> series_id); cell weights rounded to 1 %.
-- Rain validation skipped: gauge file data/raw/pluviometrie.csv not found (agridata.tn returned HTTP 403 to scripted download). Place pluviometrie.csv in signals/data/raw/; raw CHIRPS used.
+- Rain validation skipped: gauge file data/raw/pluviometrie.csv not found (agridata.tn returned HTTP 403 to scripted download). Place pluviometrie.csv in signaux/data/raw/; raw CHIRPS used.
 - Sentinel-2 from Element84 Earth Search (sentinel-2-l2a COGs, scale/offset applied so pre/post-2022 baselines match) because Earth Engine is not authenticated here.
 - NDVI pixels with red or NIR reflectance <= 0, or |NDVI| > 1, are masked (dark/shadow pixels made negative by the post-2022 -0.1 offset).
 - NDVI per jessr-year = max over clear spring images of the zone-mean NDVI; an image counts as clear for a zone if >= 50% of its pixels are unmasked.
