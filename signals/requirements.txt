@@ -22,3 +22,5 @@ netCDF4
 h5py
 cftime
 pytest
+streamlit
+pydeck

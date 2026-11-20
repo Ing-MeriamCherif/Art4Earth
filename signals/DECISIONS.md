@@ -24,3 +24,4 @@ One line per assumption or fallback taken while building the signals layer. Step
 - Projected condition [2030] = today's NDVI contrast extended with each terrace's own 2018-2026 contrast trend (linear, 9 years of data): indicative only.
 - Future signals per jessr for the map are in outputs/jessour_forecast.geojson (separate file so jessour_scored.geojson keeps exactly the contract columns).
 - Finance cost Method A (WOCAT Jessour, IRA Médenine 2008, per ha of terrace): establishment 7,240 TD/ha and maintenance 2,153 TD/ha/yr today (labour at SMAG 21.336 TD/day, plants and material × 2.6); Method B only if CRDA unit prices are given.
+- Gain (step 11_gain): terrace area = dike length × gain.terrace_depth_m (no observed terrace areas yet); water in = runoff + rain on the terrace; olive oil from water productivity; costs from cost_model.economics(); Monte Carlo on runoff, water productivity, oil yield and price.

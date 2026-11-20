@@ -176,7 +176,7 @@ finance:
     inflation_factor: 2.6       # user input: price level 2026 / 2008 for plants and materials (approx. CPI)
   share_of_establishment: {rebuild: 1.0, restore: 0.5, repair_now: 0.25}   # works per action, share of a new jessr
   maintain_share_of_maintenance: 1.0
-  method_b:                     # bill of quantities: fill in CRDA unit prices to use it
+  method_b:                     # bill of quantities: used when earth, stone and labour prices are set
     dike_height_m: 2.0
     dike_top_width_m: 1.0
     dike_base_width_m: 3.0
@@ -197,3 +197,22 @@ finance:
   oil_price_tnd_kg: 12.0        # farm-gate olive oil price, user input
   productivity: {green: 1.0, orange: 0.5, red: 0.1}   # share of potential yield today, by condition
   maintain_avoided_loss: 0.2    # share of yield saved by maintaining instead of letting it degrade
+
+# ---------------------------------------------------------------- gain per jessr (step 11_gain)
+gain:
+  terrace_depth_m: 50
+  crop_need_mm: 400
+  water_productivity_kg_m3: 1.5
+  oil_yield: 0.20
+  oil_price_tnd_kg: 10.2
+  harvest_cost_share: 0.15
+  discount_rate: 0.10
+  lifetime_years: 20
+  replant_ramp: [0, 0, 0.5]
+  repayment_share: 0.30
+  loan_years: 5
+  mc_n: 1000
+  mc_runoff_scale: [0.6, 1.4]
+  mc_water_productivity: [1.2, 2.5]
+  mc_oil_yield: [0.18, 0.22]
+  mc_oil_price: [10.2, 14.0]

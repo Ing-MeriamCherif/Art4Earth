@@ -1,0 +1,26 @@
+QC 11_gain
+rows: 2869
+unique jessr_id: 2869
+  terrace_area_m2                  missing=    0  min=620  max=5445
+  terrace_need_m3                  missing=    0  min=248  max=2178
+  usable_water_p80_m3              missing=    0  min=172  max=2178
+  limit                            missing=    0  top={'terrace': 1793, 'water': 1076}
+  oil_kg_p80                       missing=    0  min=52  max=653
+  gain_net_p80_tnd                 missing=    0  min=147  max=4885
+  gain_p10_tnd                     missing=    0  min=242  max=5334
+  gain_p90_tnd                     missing=    0  min=750  max=1.026e+04
+  npv_tnd                          missing=    0  min=-1.375e+04  max=3.558e+04
+  payback_year                     missing=  739  min=1  max=20
+  cost_per_m3_tnd                  missing=    0  min=0  max=4.36
+  max_loan_tnd                     missing=    0  min=221  max=7327
+[PASS] usable_water_p80_m3 <= terrace_need_m3
+[PASS] gain_p10 <= gain_p50 <= gain_p90
+[PASS] no negative usable water
+[PASS] doubling oil_price_tnd_kg doubles gain_gross_p80_tnd
+[PASS] every row has a gain_sentence
+jessour: 2869
+top-10 total cost: 12,550 TND
+top-10 total yearly net gain (P80): 34,153 TND
+median payback year: 4.0
+share limit == terrace: 62.5%
+top-1 J2305: Repair cost ~1,971 TND. In a safe year this jessr gives 653 kg of olive oil, about 4,492 TND/year net, and pays back in 4 years. Range: 4,688–9,812 TND/year.

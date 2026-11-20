@@ -32,30 +32,8 @@ import pandas as pd
 
 from common import (INTERIM, OUTPUTS, PROCESSED, decision, load_config, load_module, qc_report,
                     vision_conf)
-
-
-def unit_costs(cfg) -> dict:
-    """Method A costs per hectare today (TND)."""
-    m = cfg["finance"]["method_a"]
-    def cost(part):
-        return part["labour_days"] * m["wage_tnd_day"] + (part["plants_tnd"] + part["material_tnd"]) * m["inflation_factor"]
-    return {"establishment_ha": cost(m["establishment"]), "maintenance_ha_year": cost(m["maintenance_year"])}
-
-
-def boq_ready(fc) -> bool:
-    b = fc["method_b"]
-    return all(b[k] is not None for k in ("earth_price_tnd_m3", "stone_price_tnd_m3", "labour_days_per_m3",
-                                          "machinery_hours_per_m3", "machinery_price_tnd_h", "tree_price_tnd"))
-
-
-def boq_cost(fc, wage, length_m, area_ha) -> float:
-    """Method B: full cost of a new jessr from the bill of quantities."""
-    b = fc["method_b"]
-    vol = length_m * b["dike_height_m"] * (b["dike_top_width_m"] + b["dike_base_width_m"]) / 2
-    stone, earth = vol * b["stone_share"], vol * (1 - b["stone_share"])
-    return (earth * b["earth_price_tnd_m3"] + stone * b["stone_price_tnd_m3"] + vol * b["labour_days_per_m3"] * wage
-            + vol * b["machinery_hours_per_m3"] * b["machinery_price_tnd_h"]
-            + area_ha * b["trees_per_ha"] * b["tree_price_tnd"])
+from cost_model import boq_cost, boq_ready
+from cost_model import cost_per_ha as unit_costs
 
 
 def finance(cfg, sites: pd.DataFrame, outlook: pd.DataFrame) -> pd.DataFrame:

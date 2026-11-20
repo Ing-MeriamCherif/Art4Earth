@@ -23,5 +23,6 @@ run src/13_ndvi_ml.py
 run src/09_decision_export.py
 run src/12_yearly_outlook.py
 run src/14_finance_layer.py
+run src/11_gain.py
 run src/11_validation.py
 run src/10_acceptance.py
