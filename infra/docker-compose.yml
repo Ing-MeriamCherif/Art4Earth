@@ -1,0 +1,234 @@
+# Mémoire de l'eau: local stack (one container per service).
+#   cp infra/.env.example infra/.env   # first time: fill in the secrets (git-ignored)
+#   bash infra/scripts/build.sh        # host builds + images, one at a time
+#   docker compose -f infra/docker-compose.yml up -d
+#
+# Security model (README.md, "Security"):
+#   * only the frontend publishes a port (3000); everything else is reachable only inside Docker
+#   * two networks: edge (frontend <-> gateway) and backend (gateway <-> services <-> databases),
+#     so the frontend container cannot reach a database even if it is compromised
+#   * every internal HTTP call carries INTERNAL_TOKEN (x-internal-token), checked by each service
+#   * PostgreSQL and MongoDB require passwords; all secrets come from infra/.env (compose refuses to start without them)
+# Memory budget fits the Docker Desktop VM: every service has a hard limit.
+name: memoire
+
+x-secrets:
+  internal: &internal-token
+    INTERNAL_TOKEN: ${INTERNAL_TOKEN:?set INTERNAL_TOKEN in infra/.env (see infra/.env.example)}
+  pg-url: &pg-url postgres://memoire:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in infra/.env}@postgres:5432/memoire
+
+x-node-env: &node-env
+  KAFKA_BROKERS: kafka:9092
+  NODE_OPTIONS: --max-old-space-size=128
+  <<: *internal-token
+
+networks:
+  edge: {}      # frontend <-> api-gateway
+  backend: {}   # api-gateway <-> services <-> kafka / postgres / mongo (not internal: vision-service needs internet for Esri tiles)
+
+services:
+  # ------------------------------------------------------------------ infrastructure (backend network only, no published port)
+  kafka:
+    image: apache/kafka:3.9.0
+    container_name: memoire-kafka
+    networks: [backend]
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_MESSAGE_MAX_BYTES: 2097152
+      KAFKA_REPLICA_FETCH_MAX_BYTES: 2097152
+      KAFKA_LOG_RETENTION_HOURS: 72
+      KAFKA_HEAP_OPTS: -Xmx256m -Xms256m
+    volumes: [kafka-data:/var/lib/kafka/data]
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+      start_period: 20s
+    mem_limit: 512m
+    restart: unless-stopped
+
+  kafka-init:
+    image: apache/kafka:3.9.0
+    container_name: memoire-kafka-init
+    networks: [backend]
+    depends_on:
+      kafka: { condition: service_healthy }
+    volumes: ["./kafka/create-topics.sh:/create-topics.sh:ro"]
+    entrypoint: ["/bin/bash", "/create-topics.sh"]
+    mem_limit: 256m
+    restart: "no"
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: memoire-postgres
+    networks: [backend]
+    environment:
+      POSTGRES_USER: memoire
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in infra/.env}
+      POSTGRES_DB: memoire
+    command: ["postgres", "-c", "shared_buffers=32MB", "-c", "max_connections=40"]
+    volumes: [pg-data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U memoire -d memoire"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    mem_limit: 192m
+    restart: unless-stopped
+
+  mongo:
+    image: mongo:7
+    container_name: memoire-mongo
+    networks: [backend]
+    environment:
+      # creates the root user on a fresh volume; --auth below makes every connection authenticate
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USER:?set MONGO_USER in infra/.env}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD:?set MONGO_PASSWORD in infra/.env}
+    command: ["mongod", "--auth", "--wiredTigerCacheSizeGB", "0.25", "--quiet"]
+    volumes: [mongo-data:/data/db]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 15s
+    mem_limit: 384m
+    restart: unless-stopped
+
+  # ------------------------------------------------------------------ microservices (backend network only, no published port)
+  vision-service:
+    build: { context: ../services/vision-service }
+    image: memoire/vision-service:latest
+    container_name: memoire-vision
+    networks: [backend]
+    environment:
+      KAFKA_BROKERS: kafka:9092
+      <<: *internal-token
+    volumes: ["../vision-model/outputs:/data/outputs:ro"]
+    depends_on:
+      kafka-init: { condition: service_completed_successfully }
+    mem_limit: 640m
+    restart: unless-stopped
+
+  signaux-service:
+    build: { context: ../services/signaux-service }
+    image: memoire/signaux-service:latest
+    container_name: memoire-signaux
+    networks: [backend]
+    environment:
+      KAFKA_BROKERS: kafka:9092
+      <<: *internal-token
+    volumes: ["../signaux:/data/signaux:ro"]
+    depends_on:
+      kafka-init: { condition: service_completed_successfully }
+    mem_limit: 256m
+    restart: unless-stopped
+
+  auth-service:
+    build: { context: ../services/auth-service }
+    image: memoire/auth-service:latest
+    container_name: memoire-auth
+    networks: [backend]
+    environment:
+      NODE_OPTIONS: --max-old-space-size=128
+      DATABASE_URL: *pg-url
+      <<: *internal-token
+      # First account, created once at start-up (an existing account is never overwritten)
+      AUTH_SEED_EMAIL: ${AUTH_SEED_EMAIL:-}
+      AUTH_SEED_PASSWORD: ${AUTH_SEED_PASSWORD:-}
+      AUTH_SEED_NAME: ${AUTH_SEED_NAME:-Administrateur}
+      SESSION_DAYS: "7"
+    depends_on:
+      postgres: { condition: service_healthy }
+    mem_limit: 192m
+    restart: unless-stopped
+
+  jessour-service:
+    build: { context: ../services/jessour-service }
+    image: memoire/jessour-service:latest
+    container_name: memoire-jessour
+    networks: [backend]
+    environment:
+      <<: *node-env
+      DATABASE_URL: *pg-url
+      GEOJSON_PATH: /data/outputs/jessour_scored.geojson
+    volumes: ["../vision-model/outputs:/data/outputs:ro"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      kafka-init: { condition: service_completed_successfully }
+    mem_limit: 256m
+    restart: unless-stopped
+
+  reports-service:
+    build: { context: ../services/reports-service }
+    image: memoire/reports-service:latest
+    container_name: memoire-reports
+    networks: [backend]
+    environment:
+      <<: *node-env
+      MONGO_URL: mongodb://${MONGO_USER}:${MONGO_PASSWORD}@mongo:27017/?authSource=admin
+      MONGO_DB: memoire
+    depends_on:
+      mongo: { condition: service_healthy }
+      kafka-init: { condition: service_completed_successfully }
+    mem_limit: 192m
+    restart: unless-stopped
+
+  # ------------------------------------------------------------------ edge
+  api-gateway:
+    build: { context: ../services/api-gateway }
+    image: memoire/api-gateway:latest
+    container_name: memoire-gateway
+    networks: [edge, backend]
+    environment:
+      <<: *node-env
+      JESSOUR_URL: http://jessour-service:4001
+      REPORTS_URL: http://reports-service:4002
+      VISION_URL: http://vision-service:8000
+      SIGNAUX_URL: http://signaux-service:8001
+      AUTH_URL: http://auth-service:4003
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}     # true behind HTTPS
+      CORS_ORIGINS: http://localhost:3000
+      RATE_LIMIT_PER_MIN: "30"
+    depends_on:
+      kafka-init: { condition: service_completed_successfully }
+      jessour-service: { condition: service_started }
+      reports-service: { condition: service_started }
+      vision-service: { condition: service_started }
+      signaux-service: { condition: service_started }
+      auth-service: { condition: service_started }
+    mem_limit: 192m
+    restart: unless-stopped
+
+  frontend:
+    build: { context: ../frontend }
+    image: memoire/frontend:latest
+    container_name: memoire-frontend
+    networks: [edge]
+    ports: ["3000:3000"]          # the only published port
+    environment:
+      GATEWAY_URL: http://api-gateway:4000
+      NODE_OPTIONS: --max-old-space-size=192
+      <<: *internal-token
+    depends_on:
+      api-gateway: { condition: service_started }
+    mem_limit: 256m
+    restart: unless-stopped
+
+volumes:
+  kafka-data:
+  pg-data:
+  mongo-data:
