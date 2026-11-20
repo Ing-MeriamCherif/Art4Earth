@@ -1,0 +1,9 @@
+# Image ships the host-built standalone server only
+node_modules
+app
+components
+lib
+*.ts
+*.tsx
+*.mjs
+.next/cache

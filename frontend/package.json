@@ -1,0 +1,28 @@
+{
+  "name": "memoire-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "prebuild": "cp ../packages/contracts/src/index.ts lib/contracts.ts",
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "node .next/standalone/server.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "falling-leaves": "0.1.0",
+    "leaflet": "^1.9.4",
+    "next": "16.4.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.2",
+    "@types/leaflet": "^1.9.15",
+    "@types/node": "26.6.5",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.2.3",
+    "tailwindcss": "4.3.2",
+    "typescript": "6.0.3"
+  }
+}
