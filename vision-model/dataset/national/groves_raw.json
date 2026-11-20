@@ -1,0 +1,272 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-11-20T01:34:43Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "way",
+  "id": 28943767,
+  "center": {
+    "lat": 35.7503959,
+    "lon": 10.5486844
+  },
+  "tags": {
+    "landuse": "orchard",
+    "source": "bing",
+    "trees": "olive_trees"
+  }
+},
+{
+  "type": "way",
+  "id": 31740822,
+  "center": {
+    "lat": 32.9808596,
+    "lon": 9.6358959
+  },
+  "tags": {
+    "landuse": "orchard",
+    "name": "قصر غيلان",
+    "name:ar": "قصر غيلان",
+    "name:de": "Qasr Ghilan",
+    "name:en": "Qasr Ghilan",
+    "name:fr": "Ksar Ghilane",
+    "trees": "date_palms"
+  }
+},
+{
+  "type": "way",
+  "id": 31831938,
+  "center": {
+    "lat": 34.3841974,
+    "lon": 7.9316264
+  },
+  "tags": {
+    "landuse": "orchard",
+    "trees": "date_palms"
+  }
+},
+{
+  "type": "way",
+  "id": 31831943,
+  "center": {
+    "lat": 34.4109652,
+    "lon": 7.9187724
+  },
+  "tags": {
+    "landuse": "orchard",
+    "name": "واحة ميداس",
+    "name:ar": "واحة ميداس",
+    "trees": "date_palms"
+  }
+},
+{
+  "type": "way",
+  "id": 177481005,
+  "center": {
+    "lat": 33.6584989,
+    "lon": 9.0049533
+  },
+  "tags": {
+    "landuse": "orchard",
+    "trees": "date_palms"
+  }
+},
+{
+  "type": "way",
+  "id": 177706279,
+  "center": {
+    "lat": 33.6904808,
+    "lon": 8.9663126
+  },
+  "tags": {
+    "landuse": "orchard",
+    "trees": "date_palms"
+  }
+},
+{
+  "type": "way",
+  "id": 186237945,
+  "center": {
+    "lat": 35.0852600,
+    "lon": 10.7262357
+  },
+  "tags": {
+    "landuse": "orchard",
+    "trees": "olive_trees"
+  }
+},
+{
+  "type": "way",
+  "id": 204545391,
+  "center": {
+    "lat": 35.7522772,
+    "lon": 10.5665889
+  },
+  "tags": {
+    "landuse": "orchard",
+    "source": "bing",
+    "trees": "olive_trees"
+  }
+},
+{
+  "type": "way",
+  "id": 243838800,
+  "center": {
+    "lat": 35.9991283,
+    "lon": 10.4360329
+  },
+  "tags": {
+    "landuse": "orchard",
+    "trees": "olive_trees"
+  }
+},
+{
+  "type": "way",
+  "id": 243838801,
+  "center": {
+    "lat": 35.9927108,
+    "lon": 10.4058431
+  },
+  "tags": {
+    "fixme": "add inner elements",
+    "landuse": "orchard",
+    "trees": "olive_trees"
+  }
+},
+{
+  "type": "way",
+  "id": 246314104,
+  "center": {
+    "lat": 33.4095665,
+    "lon": 9.0205794
+  },
+  "tags": {
+    "landuse": "orchard",
+    "trees": "date_palms"
+  }
+},
+{
+  "type": "way",
+  "id": 330904425,
+  "center": {
+    "lat": 34.3859530,
+    "lon": 7.9499924
+  },
+  "tags": {
+    "landuse": "orchard",
+    "trees": "date_palms"
+  }
+},
+{
+  "type": "way",
+  "id": 330904428,
+  "center": {
+    "lat": 34.3901958,
+    "lon": 7.9517798
+  },
+  "tags": {
+    "landuse": "orchard",
+    "trees": "date_palms"
+  }
+},
+{
+  "type": "way",
+  "id": 330904429,
+  "center": {
+    "lat": 34.3913485,
+    "lon": 7.9558209
+  },
+  "tags": {
+    "landuse": "orchard",
+    "trees": "date_palms"
+  }
+},
+{
+  "type": "way",
+  "id": 423078224,
+  "center": {
+    "lat": 32.8967783,
+    "lon": 10.2479127
+  },
+  "tags": {
+    "landuse": "orchard",
+    "trees": "date_palms"
+  }
+},
+{
+  "type": "way",
+  "id": 1119785645,
+  "center": {
+    "lat": 34.9768953,
+    "lon": 10.6605906
+  },
+  "tags": {
+    "landuse": "orchard",
+    "name": "المنطقة الظهراوية من الحوازة",
+    "operator": "Les 3N",
+    "produce": "olive",
+    "trees": "olive_trees"
+  }
+},
+{
+  "type": "way",
+  "id": 1185049331,
+  "center": {
+    "lat": 33.2925025,
+    "lon": 10.1540725
+  },
+  "tags": {
+    "landuse": "orchard",
+    "name": "oasis of Ksar Hallouf",
+    "trees": "date_palms;pomegranate_trees;pear_trees"
+  }
+},
+{
+  "type": "way",
+  "id": 1237364561,
+  "center": {
+    "lat": 32.8985656,
+    "lon": 10.2499530
+  },
+  "tags": {
+    "landuse": "orchard",
+    "trees": "date_palms"
+  }
+},
+{
+  "type": "relation",
+  "id": 7548990,
+  "center": {
+    "lat": 34.4007016,
+    "lon": 8.7570773
+  },
+  "tags": {
+    "addr:city": "قفصة",
+    "landuse": "orchard",
+    "name": "واحة قفصة",
+    "name:ar": "واحة قفصة",
+    "name:fr": "Oasis de Gafsa",
+    "trees": "date_palms",
+    "type": "multipolygon"
+  }
+},
+{
+  "type": "relation",
+  "id": 15096084,
+  "center": {
+    "lat": 33.4003520,
+    "lon": 8.9885921
+  },
+  "tags": {
+    "landuse": "orchard",
+    "trees": "date_palms",
+    "type": "multipolygon"
+  }
+}
+
+  ]
+}

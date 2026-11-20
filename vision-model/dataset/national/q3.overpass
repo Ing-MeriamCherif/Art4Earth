@@ -1,0 +1,6 @@
+[out:json][timeout:120];
+(
+  nwr["landuse"="orchard"]["trees"~"palm",i](32.0,7.5,34.8,10.4);
+  nwr["landuse"="orchard"]["trees"~"olive",i](34.9,10.2,36.1,11.2);
+);
+out center tags;

@@ -1,0 +1,10 @@
+[out:json][timeout:170];
+area["ISO3166-1"="TN"][admin_level=2]->.t;
+(
+  nwr["landuse"="orchard"]["trees"~"date_palm|palm",i](area.t);
+  nwr["natural"="wood"]["leaf_type"="palm"](area.t);
+  nwr["landuse"="orchard"]["trees"~"olive",i](area.t);
+  nwr["landuse"="orchard"]["produce"~"olive|date",i](area.t);
+  nwr["name"~"[Oo]asis|واحة"](area.t);
+);
+out center tags;
