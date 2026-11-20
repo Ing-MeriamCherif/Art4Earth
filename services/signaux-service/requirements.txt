@@ -1,0 +1,5 @@
+# Runtime of signaux-service: no geo stack, the signaux batch pipeline already did the heavy work.
+fastapi==0.115.6
+uvicorn==0.34.0
+aiokafka==0.12.0
+pyyaml==6.0.2
