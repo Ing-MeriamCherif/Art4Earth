@@ -200,7 +200,7 @@ def gauges(v):
     p = QC / "rain_validation.csv"
     if not p.exists():
         add("rain", "CHIRPS vs rain gauges (r)", None, "≥ 0.7", "N/A",
-            "Not checked: gauge file missing (signals/data/raw/pluviometrie.csv).")
+            "Not checked: gauge file missing (signaux/data/raw/pluviometrie.csv).")
         return
     r = pd.read_csv(p)
     rr, b = float(r["r_monthly"].mean()), float(r["bias_monthly"].mean())
