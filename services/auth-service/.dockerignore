@@ -1,0 +1,5 @@
+# The image ships the host-built dist/ and production node_modules (no npm download in Docker)
+src
+tsconfig.json
+*.log
+.env
