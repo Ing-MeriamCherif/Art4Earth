@@ -27,3 +27,18 @@ vision-model/outputs/detect_preview/
 .vscode/
 .idea/
 .DS_Store
+
+# Web app build outputs / regenerable artifacts
+.playwright-mcp/
+services/*/node_modules/
+services/*/dist/
+services/*/.deps/
+services/vision-service/model/*.onnx
+services/vision-service/static/art/*.png
+frontend/node_modules/
+frontend/.next/
+
+# Secrets (seed account password, etc.): never committed, see infra/.env.example
+.env
+*.env
+!*.env.example
