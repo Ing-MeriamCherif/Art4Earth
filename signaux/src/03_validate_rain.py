@@ -88,7 +88,7 @@ def main():
     path = resolve(gc["file"])
     if not path.exists():
         finish(f"Rain validation skipped: gauge file {gc['file']} not found (agridata.tn returned HTTP 403 "
-               f"to scripted download). Place pluviometrie.csv in signals/data/raw/; raw CHIRPS used.")
+               f"to scripted download). Place pluviometrie.csv in signaux/data/raw/; raw CHIRPS used.")
     try:
         g = load_gauges(path)
     except Exception as exc:  # noqa: BLE001
