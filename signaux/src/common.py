@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 import yaml
 
-ROOT = Path(__file__).resolve().parent.parent          # signals/
+ROOT = Path(__file__).resolve().parent.parent          # signaux/
 SRC = ROOT / "src"
 RAW = ROOT / "data" / "raw"
 INTERIM = ROOT / "data" / "interim"
@@ -45,7 +45,7 @@ def vision_conf(cfg: dict, key: str, default: float) -> float:
 
 
 def resolve(p: str | Path) -> Path:
-    """Paths in config are relative to signals/."""
+    """Paths in config are relative to signaux/."""
     p = Path(p)
     return p if p.is_absolute() else (ROOT / p).resolve()
 
