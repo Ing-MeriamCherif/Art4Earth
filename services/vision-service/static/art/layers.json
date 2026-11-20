@@ -1,0 +1,19 @@
+{
+  "bounds_sw_ne": [
+    [
+      33.19890174582417,
+      10.138755118533677
+    ],
+    [
+      33.29111195253151,
+      10.25129123102059
+    ]
+  ],
+  "crs": "EPSG:4326",
+  "layers": {
+    "ndvi_2018": "Végétation printemps 2018 (rang dans la zone)",
+    "ndvi_2026": "Végétation printemps 2026 (rang dans la zone)",
+    "ndvi_change": "Évolution 2018 → 2026 : vert = gain, terre cuite = perte"
+  },
+  "source": "Contains modified Copernicus Sentinel data 2018, 2026"
+}
